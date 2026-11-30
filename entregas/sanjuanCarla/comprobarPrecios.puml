@@ -1,0 +1,20 @@
+@startuml
+title Diagrama de Estados - CU-01: Comprobar precios
+
+[*] --> EnEspera : Máquina encendida
+
+state EnEspera : Pantalla/vitrina muestra productos,\ncódigos y precios base
+
+EnEspera --> ConsultandoCatalogo : Cliente observa vitrina\no interactúa con pantalla
+ConsultandoCatalogo --> MostrandoDetalle : Selecciona producto\no consulta código [Stock > 0]
+ConsultandoCatalogo --> MostrandoAgotado : Consulta código [Stock == 0]
+
+state MostrandoDetalle : Visualiza código, precio\ny disponibilidad confirmada
+state MostrandoAgotado : Muestra aviso "Agotado"\njunto al código
+
+MostrandoDetalle --> EnEspera : Tiempo de espera agotado /\nCliente finaliza consulta
+MostrandoAgotado --> EnEspera : Tiempo de espera agotado /\nCliente finaliza consulta
+ConsultandoCatalogo --> EnEspera : Cliente se retira
+
+EnEspera --> [*] : Apagado / Modo servicio
+@enduml
