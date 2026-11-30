@@ -49,6 +49,6 @@ Solicitar la devolución cancela esta compra. Si el comprador quiere comprar des
 
 El diagrama distingue las acciones del comprador (azul) de las respuestas de la máquina (verde). Muestra cómo se acumulan las monedas, el pago con tarjeta y las alternativas de la tabla anterior. La devolución termina la compra y deja la máquina en su estado inicial.
 
-![Detalle de comprar()](modelosUML/comprar.svg)
+![Detalle de comprar()](imagenes/comprar.svg)
 
-[Ver SVG](modelosUML/comprar.svg) · [Fuente PlantUML](modelosUML/comprar.puml)
+[Ver SVG](imagenes/comprar.svg) · [Fuente PlantUML](diagramasUML/comprar.puml)

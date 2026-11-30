@@ -24,7 +24,7 @@ El sistema es la máquina expendedora completa. En esta vista se mantienen los d
 ## Documentación y diagramas
 
 - [Detalle de `comprar()`](docs/comprar.md): conversación entre comprador y máquina y alternativas básicas.
-- [Diagrama de casos de uso del comprador](docs/modelosUML/casosDeUso.svg) · [Fuente PlantUML](docs/modelosUML/casosDeUso.puml).
-- [Diagrama de estados de `comprar()`](docs/modelosUML/comprar.svg) · [Fuente PlantUML](docs/modelosUML/comprar.puml).
+- [Diagrama de casos de uso del comprador](docs/imagenes/casosDeUso.svg) · [Fuente PlantUML](docs/diagramasUML/casosDeUso.puml).
+- [Diagrama de estados de `comprar()`](docs/imagenes/comprar.svg) · [Fuente PlantUML](docs/diagramasUML/comprar.puml).
 
-![Caso de uso del comprador](docs/modelosUML/casosDeUso.svg)
+![Caso de uso del comprador](docs/imagenes/casosDeUso.svg)
