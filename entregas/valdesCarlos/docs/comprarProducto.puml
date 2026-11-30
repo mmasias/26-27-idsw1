@@ -1,23 +1,23 @@
 @startuml
 
-skinparam shadowing false
-skinparam monochrome true
 hide empty description
+skinparam shadowing false
+skinparam linetype polyline
 
 state "comprarProducto()" as Compra {
 
-    state "Esperando pago" as Pago
+    state "Esperando selección" as Seleccion
     state "Entregando producto" as Entrega
 
-    [*] --> Pago : Comprador selecciona producto\nSistema muestra precio
+    [*] --> Seleccion
 
-    Pago --> Pago : Pago insuficiente o rechazado
+    Seleccion -[#green]-> Entrega : <b>Comprador</b> selecciona producto\n[Producto disponible y saldo válido]\n<b>Sistema</b> intenta entregar producto
 
-    Pago --> Entrega : Comprador paga en efectivo o tarjeta\n[Pago válido]
+    Seleccion -[#red]-> [*] : [Producto o saldo no válido]\n<b>Sistema</b> informa del motivo
 
-    Entrega --> [*] : Sistema dispensa producto\nSistema devuelve cambio si procede
+    Entrega -[#green]-> [*] : [Producto entregado]\n<b>Sistema</b> cobra el importe\ny devuelve el cambio si procede
 
-    Pago --> [*] : Comprador cancela\nSistema devuelve saldo
+    Entrega -[#red]-> [*] : [Producto no entregado]\n<b>Sistema</b> informa del error\ny mantiene el saldo
 }
 
 @enduml

@@ -36,13 +36,42 @@ la máquina vuelve a estar disponible.
 
 ### comprarProducto()
 
-| | |
+| Atributo | Descripción |
 |---|---|
 | Actor | Comprador |
 | Objetivo | Adquirir un producto de la máquina expendedora. |
-| Precondición | La máquina se encuentra disponible. |
-| Postcondición de éxito | El producto ha sido dispensado y se ha cobrado su importe. |
-| Postcondición de fallo | La compra no se ha completado y no se mantiene ningún cobro por el producto no dispensado. |
+| Precondición | La máquina dispone de saldo en efectivo o autorizado mediante tarjeta. |
+| Postcondición de éxito | El comprador obtiene el producto y el cambio si corresponde. |
+| Postcondición de fallo | No se entrega el producto y se mantiene el saldo disponible. |
+
+![Comprar producto](valdesCarlos/docs/comprarProducto.svg)
+
+### Comportamiento del sistema
+
+| Situación | Respuesta del sistema |
+|---|---|
+| Producto disponible y saldo válido | Entrega el producto. |
+| Producto agotado o inexistente | Informa de que el producto no está disponible. |
+| Saldo en efectivo insuficiente | Informa del importe que falta. |
+| Precio distinto del saldo autorizado con tarjeta | Informa de que el precio no es válido para ese saldo. |
+| Cambio insuficiente | Informa de que no dispone de cambio. |
+| Error en la entrega | Informa del error y mantiene el saldo. |
+| Compra realizada en efectivo | Devuelve el cambio si corresponde. |
+| Compra realizada con tarjeta | Cobra el importe del producto. |
+
+### Decisiones de modelado
+
+- Se identifica un único caso de uso porque el objetivo
+  del comprador es adquirir un producto.
+- Introducir efectivo o autorizar un importe mediante
+  tarjeta son acciones previas a la ejecución del caso de uso.
+- El efectivo permite disponer de un saldo igual o superior
+  al precio del producto.
+- El saldo autorizado mediante tarjeta debe coincidir
+  con el precio del producto.
+- Si la compra falla, el comprador mantiene su saldo
+  y puede volver a ejecutar el caso de uso.
+- Cada compra permite adquirir un único producto.
 
 #### Flujo principal
 
