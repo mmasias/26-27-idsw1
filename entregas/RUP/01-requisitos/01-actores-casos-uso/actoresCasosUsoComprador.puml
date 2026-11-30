@@ -1,0 +1,13 @@
+@startuml actoresCasosUsoComprador
+
+left to right direction
+
+actor Comprador
+
+package "Máquina expendedora" {
+  usecase comprarProducto as "comprarProducto()"
+}
+
+Comprador -- comprarProducto
+
+@enduml

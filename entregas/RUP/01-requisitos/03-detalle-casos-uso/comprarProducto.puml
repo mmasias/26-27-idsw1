@@ -1,0 +1,143 @@
+    @startuml comprarProducto
+
+    skinparam linetype polyline
+
+    state MAQUINA_EN_SERVICIO
+    state MAQUINA_EN_SERVICIO_SALIDA as "MAQUINA_EN_SERVICIO"
+
+    MAQUINA_EN_SERVICIO -[#green]-> comprarProducto
+    note on link
+    <b>Comprador</b> teclea código de producto
+    end note
+
+    state comprarProducto as "comprarProducto()" {
+
+        state " " as SeleccionandoPago
+        state " " as PagandoEfectivo
+        state " " as ReconfirmandoCodigo
+        state cProducto <<choice>>
+        state cEfectivo <<choice>>
+        state cTarjeta <<choice>>
+        state cSensor <<choice>>
+
+        [*] -[#green]-> cProducto
+
+        cProducto -[#red]-> [*]
+        note on link
+        [Código inválido o producto agotado]
+        <b>Sistema</b> presenta mensaje de error
+        end note
+
+        cProducto -[#green]-> SeleccionandoPago
+        note on link
+        [Código válido y con stock]
+        <b>Sistema</b> presenta precio del producto
+        <b>Sistema</b> permite seleccionar método de pago (efectivo/tarjeta) o cancelar
+        end note
+
+        SeleccionandoPago -[#blue]-> [*]
+        note on link
+        <b>Comprador</b> solicita cancelar compra
+        end note
+
+        ' --- RAMA EFECTIVO ---
+        SeleccionandoPago -[#green]-> PagandoEfectivo
+        note on link
+        <b>Comprador</b> selecciona pago en efectivo
+        <b>Sistema</b> presenta saldo actual y precio del producto
+        <b>Sistema</b> permite introducir dinero o cancelar compra
+        end note
+
+        PagandoEfectivo -[#blue]-> [*]
+        note on link
+        <b>Comprador</b> solicita cancelar compra
+        <b>Sistema</b> devuelve el efectivo introducido
+        end note
+
+        PagandoEfectivo -[#green]-> cEfectivo
+        note on link
+        <b>Comprador</b> introduce moneda o billete
+        end note
+
+        cEfectivo -[#red]-> PagandoEfectivo
+        note on link
+        [Moneda falsa o no reconocida]
+        <b>Sistema</b> expulsa la moneda y mantiene el saldo actual
+        <b>Sistema</b> permite introducir dinero o cancelar compra
+        end note
+
+        cEfectivo -[#blue]-> PagandoEfectivo
+        note on link
+        [Moneda válida e importe < precio]
+        <b>Sistema</b> actualiza el saldo restante
+        <b>Sistema</b> permite introducir más dinero o cancelar compra
+        end note
+
+        cEfectivo -[#green]-> cSensor
+        note on link
+        [Moneda válida e importe >= precio]
+        <b>Sistema</b> acciona el mecanismo dispensador
+        end note
+
+        ' --- RAMA TARJETA ---
+        SeleccionandoPago -[#green]-> ReconfirmandoCodigo
+        note on link
+        <b>Comprador</b> selecciona pago con tarjeta
+        <b>Sistema</b> solicita teclear nuevamente el código del producto
+        <b>Sistema</b> permite reconfirmar código y acercar tarjeta, o cancelar compra
+        end note
+
+        ReconfirmandoCodigo -[#blue]-> [*]
+        note on link
+        <b>Comprador</b> solicita cancelar compra
+        end note
+
+        ReconfirmandoCodigo -[#green]-> cTarjeta
+        note on link
+        <b>Comprador</b> vuelve a teclear código y acerca tarjeta
+        end note
+
+        cTarjeta -[#red]-> [*]
+        note on link
+        [Fondos insuficientes o tarjeta denegada]
+        <b>Sistema</b> presenta mensaje de pago rechazado
+        end note
+
+        cTarjeta -[#green]-> cSensor
+        note on link
+        [Fondos suficientes]
+        <b>Sistema</b> acciona el mecanismo dispensador
+        end note
+
+        ' --- SENSOR DE CAÍDA ---
+        cSensor -[#green]-> [*]
+        note on link
+        [Producto pasa el sensor de caída]
+        <b>Sistema</b> realiza el cobro y descuenta stock
+        <b>Sistema</b> entrega producto (y vuelto si fue en efectivo)
+        end note
+
+        cSensor -[#red]-> [*]
+        note on link
+        [Producto no pasa el sensor de caída]
+        <b>Sistema</b> anula el cobro y devuelve el dinero (efectivo o tarjeta)
+        <b>Sistema</b> marca carril fuera de servicio
+        end note
+    }
+
+    comprarProducto -[#green]-> MAQUINA_EN_SERVICIO_SALIDA
+    note on link
+    producto entregado, stock actualizado
+    end note
+
+    comprarProducto -[#red]-> MAQUINA_EN_SERVICIO_SALIDA
+    note on link
+    error en compra, sin cobro / dinero devuelto
+    end note
+
+    comprarProducto -[#blue]-> MAQUINA_EN_SERVICIO_SALIDA
+    note on link
+    compra cancelada, sin cambios
+    end note
+
+    @enduml
