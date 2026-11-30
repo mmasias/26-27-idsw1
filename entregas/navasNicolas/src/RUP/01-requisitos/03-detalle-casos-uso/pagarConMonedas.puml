@@ -1,0 +1,67 @@
+@startuml pagarConMonedas
+
+skinparam linetype polyline
+
+state REPOSO
+state SALDO_CARGADO
+state SALDO_CARGADO_SALIDA as "SALDO_CARGADO"
+state REPOSO_SALIDA as "REPOSO"
+
+REPOSO -[#green]-> pagarConMonedas
+note on link
+[Máquina en servicio, saldo = 0]
+<b>Comprador</b> solicita introducir moneda
+end note
+
+SALDO_CARGADO -[#green]-> pagarConMonedas
+note on link
+[Máquina en servicio, con saldo previo cargado]
+<b>Comprador</b> solicita introducir moneda
+end note
+
+state pagarConMonedas as "pagarConMonedas()" {
+
+    state " " as EsperandoMoneda
+    state c <<choice>>
+
+    [*] -[#green]-> EsperandoMoneda
+    note on link
+    <b>Sistema</b> presenta saldo acumulado actual
+    <b>Sistema</b> permite introducir moneda
+    end note
+
+    EsperandoMoneda -[#green]-> c
+    note on link
+    <b>Comprador</b> introduce moneda
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [moneda reconocida y denominación admitida]
+    <b>Sistema</b> presenta saldo acumulado actualizado
+    <b>Sistema</b> permite introducir más monedas, seleccionar producto o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [moneda no reconocida o denominación no admitida]
+    <b>Sistema</b> presenta mensaje de moneda no válida
+    end note
+}
+
+pagarConMonedas -[#green]-> SALDO_CARGADO_SALIDA
+note on link
+moneda aceptada y saldo actualizado (si existía pago electrónico habilitado, se anula); listo para más monedas o marcar código
+end note
+
+pagarConMonedas -[#red]-> REPOSO_SALIDA
+note on link
+moneda no válida devuelta, saldo permanece en 0
+end note
+
+pagarConMonedas -[#red]-> SALDO_CARGADO_SALIDA
+note on link
+moneda no válida devuelta, conserva el saldo previo
+end note
+
+@enduml

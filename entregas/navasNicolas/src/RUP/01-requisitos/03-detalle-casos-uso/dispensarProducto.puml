@@ -1,0 +1,63 @@
+@startuml dispensarProducto
+
+skinparam linetype polyline
+
+state PAGO_COMPLETADO
+state REPOSO
+state CAMBIO_PENDIENTE
+
+PAGO_COMPLETADO -[#green]-> dispensarProducto
+note on link
+[Pago cubierto con monedas o autorizado electrónicamente]
+end note
+
+state dispensarProducto as "dispensarProducto()" {
+
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#green]-> c1
+    note on link
+    <b>Sistema</b> presenta aviso de entrega en curso
+    end note
+
+    c1 -[#green]-> c2
+    note on link
+    [entrega física del producto confirmada]
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [pago electrónico o pago con monedas exacto (saldo = precio)]
+    <b>Sistema</b> presenta aviso para retirar el producto
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [pago con monedas y saldo > precio]
+    <b>Sistema</b> presenta aviso para retirar el producto y el cambio
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    [fallo físico o entrega del producto no confirmada]
+    <b>Sistema</b> presenta mensaje de error de entrega e informa del reembolso
+    end note
+}
+
+dispensarProducto -[#green]-> REPOSO
+note on link
+producto entregado, stock - 1, venta consolidada (sin cambio pendiente)
+end note
+
+dispensarProducto -[#green]-> CAMBIO_PENDIENTE
+note on link
+producto entregado, stock - 1, venta consolidada (cambio pendiente en monedas)
+end note
+
+dispensarProducto -[#red]-> REPOSO
+note on link
+venta anulada, incidencia registrada en compartimento y reembolso aplicado (monedas o anulación de cargo)
+end note
+
+@enduml

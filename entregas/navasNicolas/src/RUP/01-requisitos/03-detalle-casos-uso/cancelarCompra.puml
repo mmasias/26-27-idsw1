@@ -1,0 +1,55 @@
+@startuml cancelarCompra
+
+skinparam linetype polyline
+
+state SALDO_CARGADO
+state REPOSO
+
+SALDO_CARGADO -[#blue]-> cancelarCompra
+note on link
+[Saldo en monedas > 0 o pago electrónico habilitado, sin dispensar]
+<b>Comprador</b> solicita cancelar compra
+end note
+
+state cancelarCompra as "cancelarCompra()" {
+
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#blue]-> c1
+
+    c1 -[#blue]-> [*]
+    note on link
+    [pago electrónico habilitado (sin monedas acumuladas)]
+    <b>Sistema</b> presenta confirmación de cancelación y anulación de preautorización
+    end note
+
+    c1 -[#blue]-> c2
+    note on link
+    [saldo en monedas acumulado > 0]
+    end note
+
+    c2 -[#blue]-> [*]
+    note on link
+    [devolución de monedas completada]
+    <b>Sistema</b> presenta confirmación de cancelación e importe devuelto
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [fallo físico en la devolución de monedas]
+    <b>Sistema</b> presenta mensaje de cancelación con importe pendiente de devolución
+    end note
+}
+
+cancelarCompra -[#blue]-> REPOSO
+note on link
+preautorización anulada o monedas devueltas, saldo de sesión en 0
+end note
+
+cancelarCompra -[#red]-> REPOSO
+note on link
+incidencia registrada por importe retenido en monedas
+end note
+
+@enduml

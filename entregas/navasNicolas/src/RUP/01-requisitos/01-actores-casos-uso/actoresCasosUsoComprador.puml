@@ -1,0 +1,34 @@
+@startuml actoresCasosUsoComprador
+
+left to right direction
+
+' Vista de Comprador -- solo actores activos (sin actores pasivos externos ni Tiempo).
+' En la identificación de casos de uso solo se listan los casos de uso por actor (sin include ni extend).
+
+actor Comprador
+
+package Catalogo {
+  usecase consultarCatalogo as "consultarCatalogo()"
+  usecase seleccionarProducto as "seleccionarProducto()"
+}
+
+package Pago {
+  usecase pagarConMonedas as "pagarConMonedas()"
+  usecase pagarConMetodoElectronico as "pagarConMetodoElectronico()"
+  usecase cancelarCompra as "cancelarCompra()"
+}
+
+package Entrega {
+  usecase dispensarProducto as "dispensarProducto()"
+  usecase devolverCambio as "devolverCambio()"
+}
+
+Comprador -- consultarCatalogo
+Comprador -- seleccionarProducto
+Comprador -- pagarConMonedas
+Comprador -- pagarConMetodoElectronico
+Comprador -- cancelarCompra
+Comprador -- dispensarProducto
+Comprador -- devolverCambio
+
+@enduml

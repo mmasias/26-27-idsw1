@@ -1,0 +1,25 @@
+@startuml diagramaContextoTecnico
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto del actor Tecnico.
+' No existe autenticación ni inicio de sesión: el técnico alterna el modo de servicio
+' y ejecuta las tareas de reposición, caja y mantenimiento en EN_MANTENIMIENTO.
+
+state EN_SERVICIO
+state EN_MANTENIMIENTO
+
+[*] --> EN_SERVICIO
+
+EN_SERVICIO --> EN_MANTENIMIENTO : cambiarModoServicio()
+EN_MANTENIMIENTO --> EN_SERVICIO : cambiarModoServicio()
+
+EN_MANTENIMIENTO --> EN_MANTENIMIENTO : reponerStock()
+EN_MANTENIMIENTO --> EN_MANTENIMIENTO : gestionarCatalogo()
+EN_MANTENIMIENTO --> EN_MANTENIMIENTO : gestionarMonedas()
+EN_MANTENIMIENTO --> EN_MANTENIMIENTO : consultarRegistros()
+EN_MANTENIMIENTO --> EN_MANTENIMIENTO : diagnosticarSistema()
+EN_MANTENIMIENTO --> EN_MANTENIMIENTO : resolverIncidencia()
+
+@enduml

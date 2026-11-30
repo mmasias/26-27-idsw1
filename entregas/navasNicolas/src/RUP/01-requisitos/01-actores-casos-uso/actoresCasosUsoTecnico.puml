@@ -1,0 +1,32 @@
+@startuml actoresCasosUsoTecnico
+
+left to right direction
+
+' Vista de Tecnico (reposición, administración y mantenimiento).
+' En la identificación de casos de uso solo se listan los casos de uso por actor (sin include ni extend).
+' Sin usuario no autenticado ni inicio/cierre de sesión.
+
+actor Tecnico
+
+package ReposicionYCaja {
+  usecase reponerStock as "reponerStock()"
+  usecase gestionarCatalogo as "gestionarCatalogo()"
+  usecase gestionarMonedas as "gestionarMonedas()"
+  usecase consultarRegistros as "consultarRegistros()"
+}
+
+package Mantenimiento {
+  usecase cambiarModoServicio as "cambiarModoServicio()"
+  usecase diagnosticarSistema as "diagnosticarSistema()"
+  usecase resolverIncidencia as "resolverIncidencia()"
+}
+
+Tecnico -- reponerStock
+Tecnico -- gestionarCatalogo
+Tecnico -- gestionarMonedas
+Tecnico -- consultarRegistros
+Tecnico -- cambiarModoServicio
+Tecnico -- diagnosticarSistema
+Tecnico -- resolverIncidencia
+
+@enduml

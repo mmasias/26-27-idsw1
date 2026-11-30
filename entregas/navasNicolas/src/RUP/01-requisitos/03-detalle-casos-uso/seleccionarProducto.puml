@@ -1,0 +1,116 @@
+@startuml seleccionarProducto
+
+skinparam linetype polyline
+
+state REPOSO
+state SALDO_CARGADO
+state PAGO_COMPLETADO
+state REPOSO_SALIDA as "REPOSO"
+state SALDO_CARGADO_SALIDA as "SALDO_CARGADO"
+
+REPOSO -[#green]-> seleccionarProducto
+note on link
+[Máquina en servicio, sin saldo cargado]
+<b>Comprador</b> solicita seleccionar producto
+end note
+
+SALDO_CARGADO -[#green]-> seleccionarProducto
+note on link
+[Máquina en servicio, con saldo en monedas o pago electrónico habilitado]
+<b>Comprador</b> solicita seleccionar producto
+end note
+
+state seleccionarProducto as "seleccionarProducto()" {
+
+    state " " as EsperandoCodigo
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#green]-> EsperandoCodigo
+    note on link
+    <b>Sistema</b> permite introducir código de producto
+    <b>Sistema</b> permite solicitar confirmar selección
+    end note
+
+    EsperandoCodigo -[#green]-> c1
+    note on link
+    <b>Comprador</b> introduce código de producto
+    <b>Comprador</b> solicita confirmar selección
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    [código no existente en el catálogo]
+    <b>Sistema</b> presenta mensaje de código no válido
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    [stock = 0 o compartimento bloqueado]
+    <b>Sistema</b> presenta mensaje de producto agotado o no disponible
+    end note
+
+    c1 -[#green]-> c2
+    note on link
+    [código existente, compartimento habilitado y stock > 0]
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [sin saldo cargado (saldo = 0 y sin pago electrónico habilitado)]
+    <b>Sistema</b> presenta nombre y precio del producto
+    <b>Sistema</b> permite introducir monedas o habilitar método de pago electrónico
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [con monedas acumuladas y saldo < precio]
+    <b>Sistema</b> presenta nombre, precio, saldo acumulado e importe restante por cubrir
+    <b>Sistema</b> permite introducir más monedas, habilitar pago electrónico o cancelar
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [saldo en monedas >= precio con cambio disponible, o pago electrónico habilitado]
+    <b>Sistema</b> presenta confirmación de compra del producto seleccionado
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [saldo en monedas > precio y fondo de cambio insuficiente]
+    <b>Sistema</b> presenta mensaje de falta de cambio exacto
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [pago electrónico habilitado pero cargo rechazado para el importe]
+    <b>Sistema</b> presenta mensaje de importe no autorizado
+    end note
+}
+
+seleccionarProducto -[#green]-> PAGO_COMPLETADO
+note on link
+producto reservado y pago cubierto o autorizado, listo para dispensar
+end note
+
+seleccionarProducto -[#green]-> REPOSO_SALIDA
+note on link
+precio mostrado sin saldo cargado; sin reserva (debe cargar saldo y volver a marcar el código)
+end note
+
+seleccionarProducto -[#green]-> SALDO_CARGADO_SALIDA
+note on link
+saldo insuficiente (< precio); sin reserva (debe completar saldo y volver a marcar el código)
+end note
+
+seleccionarProducto -[#red]-> REPOSO_SALIDA
+note on link
+código inválido o producto no disponible, sin cambios
+end note
+
+seleccionarProducto -[#red]-> SALDO_CARGADO_SALIDA
+note on link
+código inválido, producto no disponible, falta de cambio o cargo rechazado; conserva saldo cargado
+end note
+
+@enduml

@@ -1,0 +1,81 @@
+@startuml pagarConMetodoElectronico
+
+skinparam linetype polyline
+
+state REPOSO
+state SALDO_CARGADO
+state SALDO_CARGADO_SALIDA as "SALDO_CARGADO"
+state REPOSO_SALIDA as "REPOSO"
+
+REPOSO -[#green]-> pagarConMetodoElectronico
+note on link
+[Máquina en servicio, sin saldo cargado]
+<b>Comprador</b> solicita habilitar método de pago electrónico
+end note
+
+SALDO_CARGADO -[#green]-> pagarConMetodoElectronico
+note on link
+[Máquina en servicio, con monedas acumuladas]
+<b>Comprador</b> solicita habilitar método de pago electrónico
+end note
+
+state pagarConMetodoElectronico as "pagarConMetodoElectronico()" {
+
+    state " " as EsperandoMedioPago
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#green]-> EsperandoMedioPago
+    note on link
+    <b>Sistema</b> permite introducir método de pago electrónico
+    end note
+
+    EsperandoMedioPago -[#green]-> c1
+    note on link
+    <b>Comprador</b> introduce método de pago electrónico
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    [lectura fallida o tiempo de lectura expirado]
+    <b>Sistema</b> presenta mensaje de lectura no completada
+    end note
+
+    c1 -[#green]-> c2
+
+    c2 -[#green]-> [*]
+    note on link
+    [preautorización electrónica aprobada]
+    <b>Sistema</b> presenta confirmación de método de pago electrónico habilitado
+    <b>Sistema</b> permite introducir código de producto o cancelar
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [preautorización electrónica rechazada]
+    <b>Sistema</b> presenta mensaje de pago rechazado
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [servicio de autorización no disponible o tiempo agotado]
+    <b>Sistema</b> presenta mensaje de pago electrónico no disponible
+    end note
+}
+
+pagarConMetodoElectronico -[#green]-> SALDO_CARGADO_SALIDA
+note on link
+pago electrónico habilitado; monedas previas devueltas si existían, listo para marcar el código del producto
+end note
+
+pagarConMetodoElectronico -[#red]-> REPOSO_SALIDA
+note on link
+sin cargo ni preautorización aplicada, permanece en reposo
+end note
+
+pagarConMetodoElectronico -[#red]-> SALDO_CARGADO_SALIDA
+note on link
+sin cargo aplicado, conserva saldo previo en monedas
+end note
+
+@enduml

@@ -1,0 +1,51 @@
+@startuml diagramaContextoComprador
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto del actor Comprador.
+' Los estados son contextos de disponibilidad de casos de uso, no pantallas.
+' Flujo clásico: primero se consulta el precio marcando el código (sin reservar),
+' luego se carga saldo en monedas o se habilita pago electrónico (SALDO_CARGADO),
+' y finalmente se vuelve a introducir el código para confirmar la compra y dispensar.
+
+state REPOSO
+state SALDO_CARGADO
+state PAGO_COMPLETADO
+state CAMBIO_PENDIENTE
+
+[*] --> REPOSO
+
+' En REPOSO (saldo = 0, sin pago electrónico habilitado):
+' consultarCatalogo() y seleccionarProducto() solo muestran precios sin reservar
+REPOSO --> REPOSO : consultarCatalogo()
+REPOSO --> REPOSO : seleccionarProducto()
+
+' Cargar saldo en monedas o habilitar pago electrónico abre SALDO_CARGADO
+REPOSO --> SALDO_CARGADO : pagarConMonedas()
+REPOSO --> REPOSO : pagarConMonedas()
+REPOSO --> SALDO_CARGADO : pagarConMetodoElectronico()
+REPOSO --> REPOSO : pagarConMetodoElectronico()
+
+' En SALDO_CARGADO (monedas acumuladas > 0 o pago electrónico habilitado):
+' se puede consultar catálogo, seguir metiendo monedas, cambiar a pago electrónico o cancelar
+SALDO_CARGADO --> SALDO_CARGADO : consultarCatalogo()
+SALDO_CARGADO --> SALDO_CARGADO : pagarConMonedas()
+SALDO_CARGADO --> SALDO_CARGADO : pagarConMetodoElectronico()
+SALDO_CARGADO --> REPOSO : cancelarCompra()
+
+' Segundo ingreso del código ya con saldo cargado:
+' - Si saldo >= precio (con cambio disponible) o pago electrónico cubre el precio -> PAGO_COMPLETADO
+' - Si saldo < precio (muestra cuota restante) o error (código/stock/cambio) -> sigue en SALDO_CARGADO
+SALDO_CARGADO --> PAGO_COMPLETADO : seleccionarProducto()
+SALDO_CARGADO --> SALDO_CARGADO : seleccionarProducto()
+
+' Entrega del producto: vuelve a REPOSO si no hay cambio pendiente (o en error),
+' o pasa a CAMBIO_PENDIENTE si el pago fue con monedas y saldo > precio
+PAGO_COMPLETADO --> REPOSO : dispensarProducto()
+PAGO_COMPLETADO --> CAMBIO_PENDIENTE : dispensarProducto()
+
+' Devolución de cambio en monedas
+CAMBIO_PENDIENTE --> REPOSO : devolverCambio()
+
+@enduml
