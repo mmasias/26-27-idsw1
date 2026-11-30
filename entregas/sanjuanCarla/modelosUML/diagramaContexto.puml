@@ -1,0 +1,20 @@
+@startuml
+title Diagrama de Contexto - Máquina Expendedora
+
+left to right direction
+
+actor "Cliente" as Cliente
+
+rectangle "Sistema de\nMáquina Expendedora" as Sistema
+
+Cliente --> Sistema : Consulta de catálogo / código
+Cliente --> Sistema : Selección de producto (código)
+Cliente --> Sistema : Pago (efectivo / tarjeta)
+Cliente --> Sistema : Solicitud de cancelación
+
+Sistema --> Cliente : Precios y disponibilidad
+Sistema --> Cliente : Producto dispensado
+Sistema --> Cliente : Cambio / devolución
+Sistema --> Cliente : Mensajes de estado / error
+
+@enduml
