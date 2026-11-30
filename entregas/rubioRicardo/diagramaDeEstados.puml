@@ -1,0 +1,25 @@
+@startuml
+title Detalle CdU comprar()
+hide empty description
+
+[*] --> MAQUINA_CON_SALDO
+
+state "comprar()" as comprar {
+  [*] --> EsperandoSeleccion
+
+  EsperandoSeleccion --> MostrandoAviso : selecciona producto\n[no disponible / precio no válido para el saldo]
+  MostrandoAviso --> EsperandoSeleccion
+
+  EsperandoSeleccion --> EntregandoProducto : selecciona producto\n[precio válido]
+  EsperandoSeleccion --> DevolviendoDinero : solicita cambio\n[saldo de monedas]
+
+  EntregandoProducto --> DevolviendoDinero : [sobra saldo de monedas]
+  EntregandoProducto --> DevolviendoDinero : solicita devolución\n[producto no entregado]
+  EntregandoProducto --> [*] : [sin cambio]
+
+  DevolviendoDinero --> [*]
+}
+
+MAQUINA_CON_SALDO --> comprar
+comprar --> MAQUINA_DISPONIBLE
+@enduml
