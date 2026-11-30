@@ -1,0 +1,69 @@
+@startuml pagarConTarjeta
+
+skinparam linetype polyline
+
+state COMPRA_PENDIENTE
+state PAGO_COMPLETADO
+state COMPRA_PENDIENTE_SALIDA as "COMPRA_PENDIENTE"
+
+COMPRA_PENDIENTE -[#green]-> pagarConTarjeta
+note on link
+[Producto seleccionado con precio fijado]
+<b>Comprador</b> solicita pagar con tarjeta
+end note
+
+state pagarConTarjeta as "pagarConTarjeta()" {
+
+    state " " as EsperandoMedioPago
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#green]-> EsperandoMedioPago
+    note on link
+    <b>Sistema</b> presenta importe a cobrar
+    <b>Sistema</b> permite introducir medio de pago electrónico
+    end note
+
+    EsperandoMedioPago -[#green]-> c1
+    note on link
+    <b>Comprador</b> introduce medio de pago electrónico
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    [lectura fallida o tiempo de lectura expirado]
+    <b>Sistema</b> presenta mensaje de lectura no completada
+    end note
+
+    c1 -[#green]-> c2
+
+    c2 -[#green]-> [*]
+    note on link
+    [pago electrónico autorizado]
+    <b>Sistema</b> presenta confirmación de pago autorizado
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [pago electrónico rechazado]
+    <b>Sistema</b> presenta mensaje de pago rechazado
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [servicio de autorización no disponible o tiempo agotado]
+    <b>Sistema</b> presenta mensaje de pago electrónico no disponible
+    end note
+}
+
+pagarConTarjeta -[#green]-> PAGO_COMPLETADO
+note on link
+cargo autorizado; saldo en efectivo previo devuelto si existía; incluye dispensarProducto()
+end note
+
+pagarConTarjeta -[#red]-> COMPRA_PENDIENTE_SALIDA
+note on link
+sin cargo aplicado, sigue en compra pendiente
+end note
+
+@enduml

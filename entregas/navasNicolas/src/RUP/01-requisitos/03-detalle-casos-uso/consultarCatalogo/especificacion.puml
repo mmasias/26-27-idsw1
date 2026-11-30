@@ -1,0 +1,44 @@
+@startuml consultarCatalogo
+
+skinparam linetype polyline
+
+state REPOSO
+state REPOSO_SALIDA as "REPOSO"
+
+REPOSO -[#green]-> consultarCatalogo
+note on link
+[Máquina en servicio]
+<b>Comprador</b> solicita consultar catálogo
+end note
+
+state consultarCatalogo as "consultarCatalogo()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [existen productos activos en el catálogo]
+    <b>Sistema</b> presenta código, nombre, precio
+    y disponibilidad de cada producto
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [sin productos activos en el catálogo]
+    <b>Sistema</b> presenta mensaje de catálogo sin productos disponibles
+    end note
+}
+
+consultarCatalogo -[#green]-> REPOSO_SALIDA
+note on link
+catálogo presentado, sin cambios
+end note
+
+consultarCatalogo -[#red]-> REPOSO_SALIDA
+note on link
+catálogo vacío, sin cambios
+end note
+
+@enduml

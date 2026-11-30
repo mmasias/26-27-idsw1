@@ -1,0 +1,55 @@
+@startuml cancelarCompra
+
+skinparam linetype polyline
+
+state COMPRA_PENDIENTE
+state REPOSO
+
+COMPRA_PENDIENTE -[#blue]-> cancelarCompra
+note on link
+[Producto seleccionado aún sin dispensar]
+<b>Comprador</b> solicita cancelar compra
+end note
+
+state cancelarCompra as "cancelarCompra()" {
+
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#blue]-> c1
+
+    c1 -[#blue]-> [*]
+    note on link
+    [saldo en efectivo acumulado = 0]
+    <b>Sistema</b> presenta confirmación de compra cancelada
+    end note
+
+    c1 -[#blue]-> c2
+    note on link
+    [saldo en efectivo acumulado > 0]
+    end note
+
+    c2 -[#blue]-> [*]
+    note on link
+    [devolución del efectivo completada]
+    <b>Sistema</b> presenta confirmación de compra cancelada e importe devuelto
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [fallo físico en la devolución del efectivo]
+    <b>Sistema</b> presenta mensaje de compra cancelada con importe pendiente de devolución
+    end note
+}
+
+cancelarCompra -[#blue]-> REPOSO
+note on link
+reserva de producto liberada, saldo devuelto (si existía) y saldo de sesión en 0
+end note
+
+cancelarCompra -[#red]-> REPOSO
+note on link
+reserva de producto liberada e incidencia registrada por importe retenido
+end note
+
+@enduml

@@ -1,0 +1,19 @@
+@startuml diagramaContextoTecnico
+
+left to right direction
+skinparam linetype polyline
+
+state SESION_CERRADA
+state PANEL_TECNICO_ABIERTO
+
+[*] --> SESION_CERRADA
+
+SESION_CERRADA --> PANEL_TECNICO_ABIERTO : iniciarSesion()
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+PANEL_TECNICO_ABIERTO --> SESION_CERRADA : cerrarSesion()
+
+PANEL_TECNICO_ABIERTO --> PANEL_TECNICO_ABIERTO : cambiarModoServicio()
+PANEL_TECNICO_ABIERTO --> PANEL_TECNICO_ABIERTO : diagnosticarSistema()
+PANEL_TECNICO_ABIERTO --> PANEL_TECNICO_ABIERTO : resolverIncidencia()
+
+@enduml

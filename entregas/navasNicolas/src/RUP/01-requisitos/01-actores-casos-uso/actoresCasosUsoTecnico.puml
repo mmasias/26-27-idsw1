@@ -1,0 +1,31 @@
+@startuml actoresCasosUsoTecnico
+
+left to right direction
+
+' Vista de Tecnico (mantenimiento, diagnóstico e incidencias).
+' iniciarSesion() lo invoca PersonalNoAutenticado; el rol Tecnico existe tras validar credenciales.
+
+actor PersonalNoAutenticado
+actor Tecnico
+
+package Acceso {
+  usecase iniciarSesion as "iniciarSesion()"
+  usecase cerrarSesion as "cerrarSesion()"
+  usecase abrirPanelTecnico as "abrirPanelTecnico()"
+}
+
+package Mantenimiento {
+  usecase cambiarModoServicio as "cambiarModoServicio()"
+  usecase diagnosticarSistema as "diagnosticarSistema()"
+  usecase resolverIncidencia as "resolverIncidencia()"
+}
+
+PersonalNoAutenticado -- iniciarSesion
+Tecnico -- cerrarSesion
+abrirPanelTecnico ..> iniciarSesion : <<extend>>\n(condición: rol == Tecnico)\n(punto: tras validación exitosa)
+
+Tecnico -- cambiarModoServicio
+Tecnico -- diagnosticarSistema
+Tecnico -- resolverIncidencia
+
+@enduml

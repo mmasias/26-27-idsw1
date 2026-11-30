@@ -1,0 +1,37 @@
+@startuml actoresCasosUsoOperador
+
+left to right direction
+
+' Vista de Operador (reposición y administración de catálogo/efectivo).
+' iniciarSesion() lo invoca PersonalNoAutenticado; el rol Operador existe tras validar credenciales.
+
+actor PersonalNoAutenticado
+actor Operador
+
+package Acceso {
+  usecase iniciarSesion as "iniciarSesion()"
+  usecase cerrarSesion as "cerrarSesion()"
+  usecase abrirPanelOperador as "abrirPanelOperador()"
+}
+
+package Reposicion {
+  usecase reponerStock as "reponerStock()"
+  usecase gestionarCatalogo as "gestionarCatalogo()"
+}
+
+package CajaYRegistros {
+  usecase gestionarEfectivo as "gestionarEfectivo()"
+  usecase consultarRegistros as "consultarRegistros()"
+}
+
+PersonalNoAutenticado -- iniciarSesion
+Operador -- cerrarSesion
+abrirPanelOperador ..> iniciarSesion : <<extend>>\n(condición: rol == Operador)\n(punto: tras validación exitosa)
+
+reponerStock -- Operador
+gestionarCatalogo -- Operador
+
+Operador -- gestionarEfectivo
+Operador -- consultarRegistros
+
+@enduml

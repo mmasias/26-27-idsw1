@@ -1,0 +1,42 @@
+@startuml devolverCambio
+
+skinparam linetype polyline
+
+state PAGO_COMPLETADO
+state REPOSO
+
+PAGO_COMPLETADO -[#green]-> devolverCambio
+note on link
+[Extensión de dispensarProducto(): pago en efectivo y saldo > precio]
+end note
+
+state devolverCambio as "devolverCambio()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [entrega física del cambio completada]
+    <b>Sistema</b> presenta el importe de cambio entregado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [fallo físico o atasco durante la entrega del cambio]
+    <b>Sistema</b> presenta mensaje con el importe pendiente e instrucciones de reclamación
+    end note
+}
+
+devolverCambio -[#green]-> REPOSO
+note on link
+cambio entregado (saldo - precio), fondo de cambio actualizado y saldo de sesión en 0
+end note
+
+devolverCambio -[#red]-> REPOSO
+note on link
+incidencia registrada con el importe no entregado
+end note
+
+@enduml

@@ -1,0 +1,69 @@
+@startuml pagarEnEfectivo
+
+skinparam linetype polyline
+
+state COMPRA_PENDIENTE
+state PAGO_COMPLETADO
+state COMPRA_PENDIENTE_SALIDA as "COMPRA_PENDIENTE"
+
+COMPRA_PENDIENTE -[#green]-> pagarEnEfectivo
+note on link
+[Producto seleccionado con precio fijado]
+<b>Comprador</b> solicita pagar en efectivo
+end note
+
+state pagarEnEfectivo as "pagarEnEfectivo()" {
+
+    state " " as EsperandoEfectivo
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#green]-> EsperandoEfectivo
+    note on link
+    <b>Sistema</b> presenta importe pendiente por cubrir
+    <b>Sistema</b> permite introducir moneda o billete
+    end note
+
+    EsperandoEfectivo -[#green]-> c1
+    note on link
+    <b>Comprador</b> introduce moneda o billete
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    [efectivo no reconocido o denominación no admitida]
+    <b>Sistema</b> presenta mensaje de efectivo no válido
+    end note
+
+    c1 -[#green]-> c2
+
+    c2 -[#green]-> [*]
+    note on link
+    [saldo acumulado >= precio y fondo de cambio suficiente para la diferencia]
+    <b>Sistema</b> presenta confirmación de importe cubierto
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [saldo acumulado < precio]
+    <b>Sistema</b> presenta saldo acumulado e importe restante por cubrir
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [saldo acumulado > precio y fondo de cambio insuficiente para la diferencia]
+    <b>Sistema</b> presenta mensaje de falta de cambio exacto
+    end note
+}
+
+pagarEnEfectivo -[#green]-> PAGO_COMPLETADO
+note on link
+importe cubierto; incluye dispensarProducto()
+end note
+
+pagarEnEfectivo -[#red]-> COMPRA_PENDIENTE_SALIDA
+note on link
+efectivo rechazado devuelto, saldo parcial acumulado o falta de cambio (último efectivo devuelto)
+end note
+
+@enduml

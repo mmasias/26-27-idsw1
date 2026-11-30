@@ -1,0 +1,62 @@
+@startuml seleccionarProducto
+
+skinparam linetype polyline
+
+state REPOSO
+state COMPRA_PENDIENTE
+state REPOSO_SALIDA as "REPOSO"
+
+REPOSO -[#green]-> seleccionarProducto
+note on link
+[Máquina en servicio]
+<b>Comprador</b> solicita seleccionar producto
+end note
+
+state seleccionarProducto as "seleccionarProducto()" {
+
+    state " " as EsperandoCodigo
+    state c <<choice>>
+
+    [*] -[#green]-> EsperandoCodigo
+    note on link
+    <b>Sistema</b> permite introducir código de producto
+    <b>Sistema</b> permite solicitar confirmar selección
+    end note
+
+    EsperandoCodigo -[#green]-> c
+    note on link
+    <b>Comprador</b> introduce código de producto
+    <b>Comprador</b> solicita confirmar selección
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [código existente, compartimento habilitado y stock > 0]
+    <b>Sistema</b> presenta nombre y precio del producto seleccionado
+    <b>Sistema</b> permite solicitar pago en efectivo, pago con tarjeta o cancelación
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [código no existente en el catálogo]
+    <b>Sistema</b> presenta mensaje de código no válido
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [stock = 0 o compartimento bloqueado]
+    <b>Sistema</b> presenta mensaje de producto agotado o no disponible
+    end note
+}
+
+seleccionarProducto -[#green]-> COMPRA_PENDIENTE
+note on link
+producto reservado para la sesión de compra
+end note
+
+seleccionarProducto -[#red]-> REPOSO_SALIDA
+note on link
+código inválido o producto no disponible, sin cambios
+end note
+
+@enduml

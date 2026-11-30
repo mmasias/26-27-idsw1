@@ -1,0 +1,39 @@
+@startuml diagramaContextoComprador
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto del actor Comprador.
+' Los estados son contextos de disponibilidad de casos de uso, no pantallas.
+' Cada rama de fallo con destino distinto al de éxito tiene su transición explícita.
+
+state REPOSO
+state COMPRA_PENDIENTE
+state PAGO_COMPLETADO
+
+[*] --> REPOSO
+
+' Consulta de catálogo: siempre vuelve a REPOSO
+REPOSO --> REPOSO : consultarCatalogo()
+
+' Selección de producto: éxito abre COMPRA_PENDIENTE; código inválido o sin stock hace self-loop
+REPOSO --> COMPRA_PENDIENTE : seleccionarProducto()
+REPOSO --> REPOSO : seleccionarProducto()
+
+' Pago en efectivo: si cubre el precio con cambio disponible pasa a PAGO_COMPLETADO;
+' si el saldo es parcial, el efectivo no es válido o falta cambio, self-loop en COMPRA_PENDIENTE
+COMPRA_PENDIENTE --> PAGO_COMPLETADO : pagarEnEfectivo()
+COMPRA_PENDIENTE --> COMPRA_PENDIENTE : pagarEnEfectivo()
+
+' Pago con tarjeta: si es autorizado pasa a PAGO_COMPLETADO;
+' si es rechazado o falla la lectura/servicio, self-loop en COMPRA_PENDIENTE
+COMPRA_PENDIENTE --> PAGO_COMPLETADO : pagarConTarjeta()
+COMPRA_PENDIENTE --> COMPRA_PENDIENTE : pagarConTarjeta()
+
+' Cancelación explícita del Comprador antes de dispensar
+COMPRA_PENDIENTE --> REPOSO : cancelarCompra()
+
+' Entrega del producto (incluido tras completar pago; devolverCambio() extiende cuando saldo > precio)
+PAGO_COMPLETADO --> REPOSO : dispensarProducto()
+
+@enduml
