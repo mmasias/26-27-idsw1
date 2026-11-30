@@ -1,0 +1,99 @@
+@startuml comprarProducto
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+
+SISTEMA_DISPONIBLE -[#green]-> comprarProducto
+note on link
+<b>Comprador</b> solicita comprar producto
+end note
+
+state comprarProducto as "comprarProducto()" {
+
+    state " " as EsperandoProductoInicial
+    state " " as EsperandoSaldo
+    state " " as EsperandoProductoFinal
+    state c_saldo <<choice>>
+    state c_validacion <<choice>>
+
+    [*] -[#green]-> EsperandoProductoInicial
+    note on link
+    <b>Sistema</b> permite solicitar producto o cancelación
+    end note
+
+    EsperandoProductoInicial -[#green]-> c_saldo
+    note on link
+    <b>Comprador</b> solicita producto
+    end note
+
+    EsperandoProductoInicial -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelación de compra
+    <b>Sistema</b> presenta devolución de saldo si corresponde
+    end note
+
+    c_saldo -[#red]-> EsperandoSaldo
+    note on link
+    [Saldo insuficiente]
+    <b>Sistema</b> presenta saldo faltante
+    <b>Sistema</b> permite introducir saldo o solicitar cancelación
+    end note
+
+    EsperandoSaldo -[#blue]-> c_saldo
+    note on link
+    <b>Comprador</b> introduce saldo
+    <b>Sistema</b> presenta saldo actualizado
+    end note
+
+    EsperandoSaldo -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelación de compra
+    <b>Sistema</b> presenta devolución de saldo si corresponde
+    end note
+
+    c_saldo -[#green]-> EsperandoProductoFinal
+    note on link
+    [Saldo suficiente]
+    <b>Sistema</b> presenta saldo suficiente
+    <b>Sistema</b> permite solicitar producto o cancelación
+    end note
+
+    EsperandoProductoFinal -[#green]-> c_validacion
+    note on link
+    <b>Comprador</b> solicita producto
+    end note
+
+    EsperandoProductoFinal -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelación de compra
+    <b>Sistema</b> presenta devolución de saldo
+    end note
+
+    c_validacion -[#green]-> [*]
+    note on link
+    [Producto con stock y saldo suficiente]
+    <b>Sistema</b> presenta producto y cambio si corresponde
+    end note
+
+    c_validacion -[#red]-> EsperandoProductoFinal
+    note on link
+    [Sin stock o saldo insuficiente]
+    <b>Sistema</b> presenta mensaje de error
+    <b>Sistema</b> permite solicitar otro producto o cancelación
+    end note
+}
+
+state SISTEMA_DISPONIBLE_SALIDA as "SISTEMA_DISPONIBLE"
+
+comprarProducto -[#green]-> SISTEMA_DISPONIBLE_SALIDA
+note on link
+producto entregado, stock actualizado
+end note
+
+comprarProducto -[#blue]-> SISTEMA_DISPONIBLE_SALIDA
+note on link
+cancelada, saldo devuelto si aplica
+end note
+
+@enduml

@@ -1,0 +1,52 @@
+@startuml consultarPrecio
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+
+SISTEMA_DISPONIBLE -[#green]-> consultarPrecio
+note on link
+<b>Comprador</b> solicita consultar precio
+end note
+
+state consultarPrecio as "consultarPrecio()" {
+
+    state " " as EsperandoCodigo
+    state c_codigo <<choice>>
+
+    [*] -[#green]-> EsperandoCodigo
+    note on link
+    <b>Sistema</b> permite introducir código de producto
+    end note
+
+    EsperandoCodigo -[#green]-> c_codigo
+    note on link
+    <b>Comprador</b> introduce código de producto
+    end note
+
+    c_codigo -[#green]-> [*]
+    note on link
+    [Código válido]
+    <b>Sistema</b> presenta precio del producto
+    end note
+
+    c_codigo -[#red]-> [*]
+    note on link
+    [Código inválido]
+    <b>Sistema</b> presenta mensaje de código no válido
+    end note
+}
+
+state SISTEMA_DISPONIBLE_SALIDA as "SISTEMA_DISPONIBLE"
+
+consultarPrecio -[#green]-> SISTEMA_DISPONIBLE_SALIDA 
+note on link
+precio presentado, sin cambios
+end note
+
+consultarPrecio -[#red]-> SISTEMA_DISPONIBLE_SALIDA
+note on link
+código inválido, sin cambios
+end note
+
+@enduml

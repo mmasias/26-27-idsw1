@@ -1,0 +1,13 @@
+@startuml actores-casos-uso
+
+left to right direction
+
+actor Comprador
+
+usecase comprarProducto as "comprarProducto()"
+usecase consultarPrecio as "consultarPrecio()"
+
+Comprador -- comprarProducto
+Comprador -- consultarPrecio
+
+@enduml
