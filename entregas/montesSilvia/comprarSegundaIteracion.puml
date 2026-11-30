@@ -1,0 +1,87 @@
+@startuml
+
+title Caso de uso: Comprar producto — Segunda iteración
+
+hide empty description
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam ArrowColor #444444
+
+skinparam state {
+    BackgroundColor #F3F3F3
+    BorderColor #777777
+    FontColor #222222
+    FontSize 11
+    StartColor #222222
+    EndColor #222222
+}
+
+state "Seleccionando producto" as S
+state "Comprobando disponibilidad" as C
+state "Seleccionando medio de pago" as M
+state "Recibiendo efectivo" as E
+state "Autorizando pago electrónico" as T
+state "Dispensando producto" as D
+state "Devolviendo cambio" as DC
+state "Esperando recogida" as R
+state "Registrando venta" as G
+state "Devolviendo importe o anulando cargo" as DI
+state "Comunicando incidencia de cambio pendiente" as IC
+state "Comunicando incidencia de reembolso pendiente" as IR
+state "Compra completada" as F
+state "Compra completada con incidencia de cambio" as FC
+state "Compra cancelada" as X
+state "Compra fallida" as I
+state "Compra no completada con reembolso pendiente" as IP
+
+[*] --> S
+
+S --> C : seleccionarProducto()
+S --> X : cancelarCompra()
+
+C --> S : [agotado]
+C --> M : [disponible] / mostrarPrecio()
+
+M --> E : [efectivo admitido]
+M --> T : [tarjeta admitida]
+M --> X : cancelarCompra()
+
+E --> E : introducirDinero() [saldo insuficiente o dinero rechazado]
+E --> E : [cambio no viable] / informar()
+E --> D : [saldo suficiente y cambio viable]
+E --> DI : cancelarCompra() [con saldo]
+E --> X : cancelarCompra() [sin saldo]
+
+T --> M : [pago rechazado]
+T --> D : [pago autorizado]
+
+D --> DC : [entrega confirmada y sobra saldo]
+D --> R : [entrega confirmada y sin cambio]
+D --> DI : falloDispensacion()
+
+DC --> R : [cambio devuelto]
+DC --> IC : [fallo de cambio]
+
+R --> G : recogerProducto()
+
+G --> F : [sin incidencia de cambio]
+G --> FC : [con incidencia de cambio]
+
+DI --> IR : [reembolso fallido]
+DI --> X : [reembolso correcto y cancelación]
+DI --> I : [reembolso correcto y fallo de entrega]
+
+IC --> R : / marcar incidencia
+
+IR --> IP
+
+F --> [*]
+FC --> [*]
+X --> [*]
+I --> [*]
+IP --> [*]
+
+@enduml
