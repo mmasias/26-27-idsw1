@@ -1,8 +1,5 @@
 # 🥤 Especificación de Casos de Uso: Máquina Expendedora
 
-> **Disciplina:** Ingeniería de Requisitos (RUP)  
-> **Enfoque:** Modelado de comportamiento e interacción desde la perspectiva del actor **Comprador**.
-
 ---
 
 ## 1. Modelo de Casos de Uso
@@ -11,7 +8,7 @@ El **Diagrama de Casos de Uso** delimita la frontera funcional del sistema para 
 
 <div align="center">
 
-| ![Diagrama de Casos de Uso](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/images/diagramaCasosDeUso.svg?raw=true)<hr>[📄 Ver código fuente (`diagramaCasosDeUso.puml`)](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/modelosUML/diagramaCasosDeUso.puml) |
+| ![Diagrama de Casos de Uso](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/images/diagramaCasosDeUso.svg?raw=true)<hr>[📄 Ver código fuente ](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/modelosUML/diagramaCasosDeUso.puml) |
 | :-: |
 
 </div>
@@ -24,7 +21,7 @@ El **Diagrama de Contexto** muestra el ciclo de vida general de la máquina expe
 
 <div align="center">
 
-| ![Diagrama de Contexto del Estado](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/images/diagramaContexto.svg?raw=true)<hr>[📄 Ver código fuente (`diagramaContexto.puml`)](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/modelosUML/diagramaContexto.puml) |
+| ![Diagrama de Contexto del Estado](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/images/diagramaContexto.svg?raw=true)<hr>[📄 Ver código fuente ](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/modelosUML/diagramaContexto.puml) |
 | :-: |
 
 </div>
@@ -51,7 +48,7 @@ A continuación se detalla el contrato funcional y las condiciones operativas ne
 
 La interacción sigue estrictamente el vocabulario de requisitos (sin referencias a componentes de interfaz gráfica ni intenciones internas del actor).
 
-#### ✅ Flujo Principal (*Happy Path*)
+#### ✅ Flujo Principal 
 
 | Paso | Interacción Actor — Sistema |
 | :---: | :--- |
