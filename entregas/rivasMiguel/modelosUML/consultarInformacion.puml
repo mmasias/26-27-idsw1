@@ -1,0 +1,47 @@
+@startuml consultarInformacion
+
+skinparam linetype polyline
+
+state EXPENDEDORA_DISPONIBLE
+state EXPENDEDORA_DISPONIBLE_SALIDA as "EXPENDEDORA_DISPONIBLE"
+
+EXPENDEDORA_DISPONIBLE -[#green]-> consultarInformacion
+note on link
+<b>Cliente</b> solicita consultar información
+end note
+
+state consultarInformacion as "consultarInformacion()" {
+
+    state " " as ConsultandoInformacion
+
+    [*] -[#green]-> ConsultandoInformacion
+    note on link
+    <b>Sistema</b> muestra versión del sistema
+    <b>Sistema</b> muestra identificador de la expendedora
+    <b>Sistema</b> muestra teléfono de asistencia
+    <b>Sistema</b> muestra correo electrónico de soporte
+    <b>Sistema</b> permite solicitar cerrar
+    end note
+
+    ConsultandoInformacion -[#green]-> [*]
+    note on link
+    <b>Cliente</b> solicita cerrar
+    end note
+
+    ConsultandoInformacion -[#red]-> [*]
+    note on link
+    Transcurren 30 segundos sin interacción
+    end note
+}
+
+consultarInformacion -[#green]-> EXPENDEDORA_DISPONIBLE_SALIDA
+note on link
+información cerrada
+end note
+
+consultarInformacion -[#red]-> EXPENDEDORA_DISPONIBLE_SALIDA
+note on link
+tiempo agotado
+end note
+
+@enduml

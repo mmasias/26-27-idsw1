@@ -1,0 +1,47 @@
+@startuml seleccionarIdioma
+
+skinparam linetype polyline
+
+state EXPENDEDORA_DISPONIBLE
+state EXPENDEDORA_DISPONIBLE_SALIDA as "EXPENDEDORA_DISPONIBLE"
+
+EXPENDEDORA_DISPONIBLE -[#green]-> seleccionarIdioma
+note on link
+<b>Cliente</b> solicita seleccionar idioma
+end note
+
+state seleccionarIdioma as "seleccionarIdioma()" {
+
+    state " " as SeleccionandoIdioma
+
+    [*] -[#green]-> SeleccionandoIdioma
+    note on link
+    <b>Sistema</b> muestra idiomas disponibles
+    <b>Sistema</b> permite seleccionar idioma
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SeleccionandoIdioma -[#green]-> [*]
+    note on link
+    <b>Cliente</b> selecciona idioma
+    <b>Sistema</b> actualiza idioma
+    end note
+
+    SeleccionandoIdioma -[#red]-> [*]
+    note on link
+    <b>Cliente</b> solicita cancelar O transcurren 30 segundos sin interacción
+    <b>Sistema</b> mantiene idioma actual
+    end note
+}
+
+seleccionarIdioma -[#green]-> EXPENDEDORA_DISPONIBLE_SALIDA
+note on link
+idioma seleccionado
+end note
+
+seleccionarIdioma -[#red]-> EXPENDEDORA_DISPONIBLE_SALIDA
+note on link
+selección cancelada
+end note
+
+@enduml

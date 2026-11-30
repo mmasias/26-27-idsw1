@@ -1,0 +1,125 @@
+@startuml comprar
+
+skinparam linetype polyline
+
+state EXPENDEDORA_DISPONIBLE
+state EXPENDEDORA_DISPONIBLE_SALIDA as "EXPENDEDORA_DISPONIBLE"
+
+EXPENDEDORA_DISPONIBLE -[#green]-> comprar
+note on link
+<b>Cliente</b> solicita comprar
+end note
+
+state comprar as "comprar()" {
+
+    state c <<choice>>
+    state " " as EvaluandoInicio
+    state " " as PagandoViaProducto
+    state " " as PagandoViaMetodo
+    state " " as SeleccionandoProductoFinal
+
+    [*] -[#green]-> EvaluandoInicio
+    note on link
+    <b>Sistema</b> permite introducir número de producto
+    <b>Sistema</b> permite introducir método de pago
+    end note
+
+    EvaluandoInicio -[#green]-> c
+
+    c -[#green]-> PagandoViaProducto
+    note on link
+    <b>Cliente</b> introduce número de producto
+    <b>Sistema</b> muestra precio del producto
+    <b>Sistema</b> permite introducir método de pago
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    c -[#green]-> PagandoViaMetodo
+    note on link
+    <b>Cliente</b> introduce método de pago
+    <b>Sistema</b> permite introducir número de producto
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    PagandoViaProducto -[#blue]-> PagandoViaProducto
+    note on link
+    <b>Cliente</b> introduce método de pago
+    <b>Cliente</b> introduce pago
+    <b>Sistema</b> muestra saldo restante
+    <b>Sistema</b> permite introducir pago
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    PagandoViaProducto -[#green]-> [*]
+    note on link
+    <b>Cliente</b> introduce método de pago
+    <b>Cliente</b> introduce pago
+    <b>Sistema</b> presenta producto
+    <b>Sistema</b> presenta cambio, si corresponde
+    end note
+
+    PagandoViaMetodo -[#blue]-> PagandoViaMetodo
+    note on link
+    <b>Cliente</b> introduce número de producto
+    <b>Cliente</b> introduce pago
+    <b>Sistema</b> muestra saldo acumulado
+    <b>Sistema</b> permite introducir pago
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    PagandoViaMetodo -[#green]-> SeleccionandoProductoFinal
+    note on link
+    <b>Cliente</b> introduce número de producto
+    <b>Cliente</b> introduce pago
+    <b>Sistema</b> muestra saldo confirmado
+    <b>Sistema</b> permite introducir número de producto
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SeleccionandoProductoFinal -[#green]-> [*]
+    note on link
+    <b>Cliente</b> introduce número de producto
+    <b>Sistema</b> presenta producto
+    <b>Sistema</b> presenta cambio, si corresponde
+    end note
+
+    SeleccionandoProductoFinal -[#red]-> [*]
+    note on link
+    <b>Cliente</b> introduce número de producto
+    <b>Sistema</b> muestra aviso de saldo no correspondiente
+    <b>Sistema</b> presenta importe introducido
+    end note
+
+    PagandoViaProducto -[#red]-> [*]
+    note on link
+    <b>Cliente</b> solicita cancelar O transcurren 30 segundos sin interacción
+    <b>Sistema</b> muestra aviso de operación cancelada
+    <b>Sistema</b> presenta importe introducido, si corresponde
+    end note
+
+    PagandoViaMetodo -[#red]-> [*]
+    note on link
+    <b>Cliente</b> solicita cancelar O transcurren 30 segundos sin interacción
+    <b>Sistema</b> muestra aviso de operación cancelada
+    <b>Sistema</b> presenta importe introducido, si corresponde
+    end note
+
+    SeleccionandoProductoFinal -[#red]-> [*]
+    note on link
+    <b>Cliente</b> solicita cancelar O transcurren 30 segundos sin interacción
+    <b>Sistema</b> muestra aviso de operación cancelada
+    <b>Sistema</b> presenta importe introducido
+    end note
+}
+
+comprar -[#green]-> EXPENDEDORA_DISPONIBLE_SALIDA
+note on link
+compra completada
+end note
+
+comprar -[#red]-> EXPENDEDORA_DISPONIBLE_SALIDA
+note on link
+compra cancelada
+end note
+
+@enduml
