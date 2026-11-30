@@ -1,3 +1,8 @@
-# Ingeniería del software I - Rama de entregas
+## Reto-003
 
-Rama de origen para la entrega de retos
+- [Encontrar Actores y Casos de Uso: Reto-003](/entregas/zhenChao/src/reto-003/images/actores-caso-uso.svg)
+
+- [Detalle de Caso de Uso Comprar: Reto-003](/entregas/zhenChao/src/reto-003/images/detalle-caso-uso-comprar.svg)
+
+- [Detalle de Caso de Uso Seleccionar Metodo Pago: Reto-003](/entregas/zhenChao/src/reto-003/images/detalle-caso-uso-seleccionar-metodo-pago.svg)
+

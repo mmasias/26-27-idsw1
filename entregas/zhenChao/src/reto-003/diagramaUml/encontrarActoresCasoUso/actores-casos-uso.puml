@@ -1,0 +1,16 @@
+
+@startuml
+left to right direction
+
+actor "Comprador / Alumno" as Comprador
+
+rectangle "Máquina expendedora" {
+    usecase "comprarProducto()" as UC1
+    usecase "seleccionarMétodoPago()" as UC2
+}
+
+Comprador -- UC1
+Comprador -- UC2
+
+
+@enduml

@@ -1,0 +1,111 @@
+
+@startuml comprarProducto
+
+skinparam linetype polyline
+
+state comprarProducto as "comprarProducto()" {
+
+    state " " as MostrandoProductos
+    state " " as ProductoSeleccionado
+    state " " as PresentandoPrecio
+    state " " as EsperandoPago
+    state " " as ValidandoPago
+    state " " as PagoInsuficiente
+    state " " as PagoRechazado
+    state " " as EntregandoProducto
+    state " " as EntregandoCambio
+
+    [*] -[#green]-> MostrandoProductos
+    note on link
+    <b>Comprador</b> solicita comprar producto
+    <b>Sistema</b> presenta resultado de verificación del código
+    • Código reconocido: permite solicitar continuar con la compra
+    • Código no reconocido: presenta aviso de código no válido
+    end note
+
+    MostrandoProductos -[#green]-> ProductoSeleccionado
+    note on link
+    <b>Comprador</b> solicita seleccionar producto
+    <b>Sistema</b> presenta disponibilidad del producto
+    end note
+
+    MostrandoProductos -[#red]-> MostrandoProductos
+    note on link
+    <b>Comprador</b> solicita producto agotado
+    <b>Sistema</b> presenta aviso de producto no disponible
+    • Permite solicitar otro producto
+    end note
+
+    ProductoSeleccionado -[#green]-> PresentandoPrecio
+    note on link
+    <b>Sistema</b> presenta precio del producto
+    • Método de pago seleccionado previamente
+    • Permite solicitar continuar con la compra
+    end note
+
+    PresentandoPrecio -[#green]-> EsperandoPago
+    note on link
+    <b>Comprador</b> solicita continuar con la compra
+    <b>Sistema</b> presenta instrucciones de pago
+    end note
+
+    EsperandoPago -[#green]-> ValidandoPago
+    note on link
+    <b>Comprador</b> solicita realizar el pago
+    <b>Sistema</b> presenta resultado de validación del pago
+    end note
+
+    ValidandoPago -[#red]-> PagoInsuficiente
+    note on link
+    <b>Sistema</b> presenta aviso de importe insuficiente
+    • Permite solicitar introducir más dinero
+    end note
+
+    PagoInsuficiente -[#red]-> EsperandoPago
+    note on link
+    <b>Comprador</b> solicita continuar con el pago
+    <b>Sistema</b> presenta importe pendiente
+    end note
+
+    ValidandoPago -[#red]-> PagoRechazado
+    note on link
+    <b>Sistema</b> presenta aviso de pago rechazado
+    end note
+
+    PagoRechazado -[#red]-> MostrandoProductos
+    note on link
+    <b>Sistema</b> presenta página de inicio
+    • Permite solicitar una nueva compra
+    end note
+
+    ValidandoPago -[#green]-> EntregandoProducto
+    note on link
+    <b>Sistema</b> presenta confirmación de pago
+    <b>Sistema</b> presenta producto en bandeja de recogida
+    end note
+
+    EntregandoProducto -[#green]-> EntregandoCambio
+    note on link
+    <b>Sistema</b> presenta cambio correspondiente
+    end note
+
+    EntregandoProducto -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta operación finalizada
+    end note
+
+    EntregandoCambio -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta operación finalizada
+    end note
+}
+
+comprarProducto -[#green]-> SISTEMA_DISPONIBLE
+note on link
+completarGestion()
+end note
+
+@enduml
+
+
+
