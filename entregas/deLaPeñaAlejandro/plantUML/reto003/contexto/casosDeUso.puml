@@ -1,0 +1,11 @@
+@startuml casosDeUso
+
+left to right direction
+
+actor Comprador
+
+usecase comprarProducto as "comprarProducto()"
+
+Comprador -- comprarProducto
+
+@enduml

@@ -1,0 +1,69 @@
+@startuml comprarProducto
+
+skinparam linetype polyline
+
+EN_SERVICIO -[#green]-> comprarProducto
+note on link
+<b>Comprador</b> solicita comprar producto
+end note
+
+state comprarProducto as "comprarProducto()" {
+
+    state " " as EsperandoPago
+    state c1 <<choice>>
+    state c2 <<choice>>
+
+    [*] -[#green]-> c1
+    note on link
+    <b>Comprador</b> introduce código de producto
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    producto agotado
+    <b>Sistema</b> presenta producto agotado
+    end note
+
+    c1 -[#green]-> EsperandoPago
+    note on link
+    producto disponible
+    <b>Sistema</b> presenta precio
+    <b>Sistema</b> permite introducir dinero o cancelar
+    end note
+
+    EsperandoPago -[#green]-> c2
+    note on link
+    <b>Comprador</b> introduce dinero
+    end note
+
+    c2 -[#green]-> EsperandoPago
+    note on link
+    importe insuficiente
+    <b>Sistema</b> presenta importe pendiente
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    importe suficiente
+    <b>Sistema</b> entrega producto y cambio
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    sin cambio suficiente
+    <b>Sistema</b> devuelve el dinero introducido
+    <b>Sistema</b> presenta introducir importe exacto
+    end note
+
+    EsperandoPago -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar
+    <b>Sistema</b> devuelve el dinero introducido
+    end note
+}
+
+state EN_SERVICIO_2 as "EN_SERVICIO"
+
+comprarProducto -[#green]-> EN_SERVICIO_2
+
+@enduml
