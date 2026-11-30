@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Comprador" as Comprador
+actor "Pasarela de pago" as Pasarela
+
+rectangle "Máquina Expendedora" {
+  usecase "CU-01: Consultar catálogo\ny precios" as CU01
+  usecase "CU-02: Comprar producto" as CU02
+  usecase "<i>CU-03: Procesar pago</i>" as CU03
+  usecase "CU-03a: Pagar en efectivo\n(monedas y billetes)" as CU03a
+  usecase "CU-03b: Pagar con tarjeta" as CU03b
+  usecase "CU-04: Cancelar compra" as CU04
+  usecase "CU-05: Devolver cambio" as CU05
+  usecase "CU-06: Reembolsar por fallo\nde dispensación" as CU06
+}
+
+' Asociaciones con actores
+Comprador -- CU01
+Comprador -- CU02
+CU03b -- Pasarela
+CU06 -- Pasarela
+
+' Inclusión obligatoria
+CU02 ..> CU03 : <<include>>
+
+' Generalización (el triángulo hueco apunta al padre CU-03)
+CU03 <|-- CU03a
+CU03 <|-- CU03b
+
+' Extensiones (la flecha apunta al caso base extendido)
+CU02 <.. CU04 : <<extend>>
+CU03a <.. CU05 : <<extend>>
+CU02 <.. CU06 : <<extend>>
+@enduml
