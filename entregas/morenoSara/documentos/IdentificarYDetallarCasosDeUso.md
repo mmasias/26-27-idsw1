@@ -1,4 +1,4 @@
-# Especificación de Caso de Uso: Máquina Expendedora
+# Caso de Uso: Máquina Expendedora
 
 ## 1. Diagrama de Casos de Uso
 
