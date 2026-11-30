@@ -30,7 +30,6 @@
 * **Éxito:** El **COMPRADOR** obtiene el producto (y su cambio, si corresponde), el inventario interno descuenta una unidad del artículo vendido y la máquina vuelve a `MAQUINA_EN_REPOSO`.
 * **Fallo o Cancelación:** No se descuenta stock del inventario, el **COMPRADOR** conserva o recupera su dinero y la máquina vuelve a `MAQUINA_EN_REPOSO`.
 
-### **Diagrama de Estados (PlantUML)**
 ### **Diagrama de Estados**
 
 ![Diagrama de Estados - Comprar Producto](./Comprar-Producto.svg)
