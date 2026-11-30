@@ -1,0 +1,37 @@
+@startuml consultarPrecio
+
+skinparam linetype polyline
+
+state consultarPrecio as "consultarPrecio()" {
+
+    state " " as SolicitandoCodigo
+    state " " as MostrandoPrecio
+
+    [*] -[#green]-> SolicitandoCodigo
+    note on link
+    <b>Usuario</b> solicita consultar precio
+    end note
+
+    SolicitandoCodigo -[#green]-> MostrandoPrecio
+    note on link
+    <b>Usuario</b> introduce código de producto
+    <b>Sistema</b> muestra nombre y precio del producto
+    end note
+
+    SolicitandoCodigo -[#red]-> SolicitandoCodigo
+    note on link
+    <b>Sistema</b> indica código inexistente
+    end note
+
+    MostrandoPrecio -[#green]-> [*]
+    note on link
+    <b>Usuario</b> finaliza consulta
+    end note
+}
+
+consultarPrecio -[#green]-> MAQUINA_DISPONIBLE
+note on link
+finalizarConsulta()
+end note
+
+@enduml
