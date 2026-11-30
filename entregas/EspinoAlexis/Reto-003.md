@@ -33,7 +33,8 @@
 ### **Diagrama de Estados (PlantUML)**
 ### **Diagrama de Estados**
 
-![Diagrama de Estados - Comprar Producto](26-27-idsw1/entregas/EspinoAlexis/Comprar-Producto)
+![Diagrama de Estados - Comprar Producto](./Comprar-Producto.svg)
+
 ```plantuml
 @startuml
 skinparam state {
