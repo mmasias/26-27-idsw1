@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="963px" preserveAspectRatio="none" style="width:1407px;height:963px;" version="1.1" viewBox="0 0 1407 963" width="1407px" zoomAndPan="magnify"><defs><filter height="300%" id="f1wiw099mwjjvs" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><rect fill="#FEFECE" filter="url(#f1wiw099mwjjvs)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="215" x="593" y="8"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="593" x2="808" y1="34.9395" y2="34.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="195" x="603" y="26.5625">PRODUCTO_SELECCIONADO</text><rect fill="#FEFECE" filter="url(#f1wiw099mwjjvs)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="215" x="425" y="902"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="425" x2="640" y1="928.9395" y2="928.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="195" x="435" y="920.5625">PRODUCTO_SELECCIONADO</text><rect fill="#FEFECE" filter="url(#f1wiw099mwjjvs)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="178" x="780.5" y="902"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="780.5" x2="958.5" y1="928.9395" y2="928.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="158" x="790.5" y="920.5625">MAQUINA_DISPONIBLE</text><rect fill="#FEFECE" filter="url(#f1wiw099mwjjvs)" height="645.9395" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="1389" x="6" y="157"/><rect fill="#FFFFFF" height="613" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="1383" x="9" y="186.9395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="6" x2="1395" y1="183.9395" y2="183.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="126" x="637.5" y="175.5625">pagarContactless()</text><rect fill="#FEFECE" filter="url(#f1wiw099mwjjvs)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="50" x="897" y="323.9395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="897" x2="947" y1="350.8789" y2="350.8789"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="0" x="924" y="342.502"/><rect fill="#FEFECE" filter="url(#f1wiw099mwjjvs)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="50" x="673" y="464.9395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="673" x2="723" y1="491.8789" y2="491.8789"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="0" x="700" y="483.502"/><polygon fill="#FEFECE" filter="url(#f1wiw099mwjjvs)" points="358,621.4395,370,633.4395,358,645.4395,346,633.4395,358,621.4395" style="stroke: #A80036; stroke-width: 1.5;"/><ellipse cx="922" cy="206.9395" fill="#000000" filter="url(#f1wiw099mwjjvs)" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><ellipse cx="528" cy="777.9395" fill="none" filter="url(#f1wiw099mwjjvs)" rx="10" ry="10" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="528.5" cy="778.4395" fill="#000000" rx="6" ry="6" style="stroke: none; stroke-width: 1.0;"/><!--MD5=[0590a5cd01cffb700caa11de52eb4b76]
+link *start*pagarContactless to SolicitandoTarjeta--><path d="M922,217.1295 C922,237.3695 922,286.5495 922,318.5095 " fill="none" id="*start*pagarContactless-&gt;SolicitandoTarjeta" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="922,323.8695,926,314.8695,922,318.8695,918,314.8695,922,323.8695" style="stroke: #008000; stroke-width: 1.0;"/><path d="M927,239.9395 L927,296.9395 L1209,296.9395 L1209,249.9395 L1199,239.9395 L927,239.9395 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M1199,239.9395 L1199,249.9395 L1209,249.9395 L1199,239.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="933" y="257.5332">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="98" x="990" y="257.5332">presenta precio</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="933" y="273.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="201" x="990" y="273.2627">permite presentar tarjeta o móvil</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="933" y="288.9922">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="204" x="990" y="288.9922">permite solicitar cancelar compra</text><!--MD5=[d3fc3ff9b98a7ef38f6d2f91f0801d69]
+link SolicitandoTarjeta to EsperandoAutorizacion--><path d="M896.7,356.2295 C849.55,367.9395 753,391.9395 753,391.9395 C753,391.9395 730.63,431.3895 714.42,459.9795 " fill="none" id="SolicitandoTarjeta-&gt;EsperandoAutorizacion" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="711.88,464.4595,719.7996,458.6046,714.3469,460.1104,712.8411,454.6576,711.88,464.4595" style="stroke: #008000; stroke-width: 1.0;"/><path d="M758,396.9395 L758,437.9395 L1123,437.9395 L1123,406.9395 L1113,396.9395 L758,396.9395 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M1113,396.9395 L1113,406.9395 L1123,406.9395 L1113,396.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="764" y="414.5332">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="145" x="818" y="414.5332">presenta tarjeta o móvil</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="764" y="430.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="195" x="821" y="430.2627">solicita autorización del cobro a</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="88" x="1020" y="430.2627">PasarelaPago</text><!--MD5=[4a69b76a86b3bd8c47780dcc6928c766]
+link EsperandoAutorizacion to c--><path d="M672.95,496.1695 C619.07,507.4295 497,532.9395 497,532.9395 C497,532.9395 402.04,600.9095 369.1,624.4995 " fill="none" id="EsperandoAutorizacion-&gt;c" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="364.7,627.6395,374.3433,625.6376,368.7609,624.7225,369.6761,619.1401,364.7,627.6395" style="stroke: #008000; stroke-width: 1.0;"/><path d="M502,545.9395 L502,570.9395 L675,570.9395 L675,555.9395 L665,545.9395 L502,545.9395 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M665,545.9395 L665,555.9395 L675,555.9395 L665,545.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="88" x="508" y="563.5332">PasarelaPago</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="60" x="600" y="563.5332">responde</text><!--MD5=[37e9e1116defef89078638c84a8682ad]
+link c to *end*pagarContactless--><path d="M348.16,635.7195 C292.25,643.0195 17,678.9395 17,678.9395 C17,678.9395 17,749.9395 17,749.9395 C17,749.9395 427.55,771.6295 512.66,776.1295 " fill="none" id="c-&gt;*end*pagarContactless" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="517.79,776.3995,509.008,771.9412,512.7966,776.1419,508.5959,779.9306,517.79,776.3995" style="stroke: #008000; stroke-width: 1.0;"/><path d="M22,683.9395 L22,740.9395 L327,740.9395 L327,693.9395 L317,683.9395 L22,683.9395 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M317,683.9395 L317,693.9395 L327,693.9395 L317,683.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="110" x="28" y="701.5332">[pago autorizado]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="28" y="717.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="227" x="85" y="717.2627">presenta mensaje de pago aceptado</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="28" y="732.9922">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="123" x="85" y="732.9922">entrega el producto</text><!--MD5=[37e9e1116defef89078638c84a8682ad]
+link c to *end*pagarContactless--><path d="M358.1,645.5095 C358.35,674.4195 359,749.9395 359,749.9395 C359,749.9395 471.25,767.8695 512.78,774.5095 " fill="none" id="c-&gt;*end*pagarContactless-1" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="517.93,775.3295,509.6696,769.9662,512.992,774.5445,508.4136,777.867,517.93,775.3295" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M364,691.9395 L364,732.9395 L675,732.9395 L675,701.9395 L665,691.9395 L364,691.9395 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M665,691.9395 L665,701.9395 L675,701.9395 L665,691.9395 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="108" x="370" y="709.5332">[pago denegado]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="370" y="725.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="233" x="427" y="725.2627">presenta mensaje de pago denegado</text><!--MD5=[2e9bf4eae925bbf0e5c48c419b33ce2d]
+link EsperandoAutorizacion to *end*pagarContactless--><path d="M696.68,515.3095 C693.2,579.7795 684,749.9395 684,749.9395 C684,749.9395 582.17,767.5595 543.06,774.3295 " fill="none" id="EsperandoAutorizacion-&gt;*end*pagarContactless" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="537.76,775.2495,547.3055,777.6751,542.6885,774.4066,545.9569,769.7896,537.76,775.2495" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M697,610.9395 L697,651.9395 L1103,651.9395 L1103,620.9395 L1093,610.9395 L697,610.9395 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M1093,610.9395 L1093,620.9395 L1103,620.9395 L1093,610.9395 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="177" x="703" y="628.5332">[PasarelaPago no responde]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="703" y="644.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="328" x="760" y="644.2627">presenta mensaje de pago contactless no disponible</text><!--MD5=[25a6647fdc3fb6180327e96e24a249d9]
+link SolicitandoTarjeta to *end*pagarContactless--><path d="M947.33,355.0095 C1003.18,366.1795 1132,391.9395 1132,391.9395 C1132,391.9395 1132,446.9395 1132,446.9395 C1132,446.9395 1116,660.9395 1116,660.9395 C1116,660.9395 700,749.9395 700,749.9395 C700,749.9395 584.71,768.0395 542.91,774.5995 " fill="none" id="SolicitandoTarjeta-&gt;*end*pagarContactless" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="537.74,775.4095,547.2503,777.9696,542.6799,774.6363,546.0132,770.0658,537.74,775.4095" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M1130,537.9395 L1130,578.9395 L1353,578.9395 L1353,547.9395 L1343,537.9395 L1130,537.9395 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M1343,537.9395 L1343,547.9395 L1353,547.9395 L1343,537.9395 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="1136" y="555.5332">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="148" x="1190" y="555.5332">solicita cancelar compra</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="174" x="1136" y="571.2627">«extend» cancelarCompra()</text><!--MD5=[730b57b5c653c3fd8802b36a0019bc33]
+link PRODUCTO_SELECCIONADO to pagarContactless--><path d="M700.5,58.24 C700.5,79.37 700.5,112.68 700.5,151.52 " fill="none" id="PRODUCTO_SELECCIONADO-&gt;pagarContactless" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="700.5,156.79,704.5,147.79,700.5,151.79,696.5,147.79,700.5,156.79" style="stroke: #008000; stroke-width: 1.0;"/><path d="M705.5,93 L705.5,118 L935.5,118 L935.5,103 L925.5,93 L705.5,93 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M925.5,93 L925.5,103 L935.5,103 L925.5,93 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="711.5" y="110.5938">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="155" x="765.5" y="110.5938">solicita pagar contactless</text><!--MD5=[58b660b7aa322cd49b8361bd80063d7f]
+link pagarContactless to MAQUINA_DISPONIBLE--><path d="M822.87,803.22 C837.37,841.39 849.99,874.62 858.43,896.84 " fill="none" id="pagarContactless-&gt;MAQUINA_DISPONIBLE" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="860.27,901.7,860.819,891.8665,858.4972,897.0248,853.3388,894.703,860.27,901.7" style="stroke: #008000; stroke-width: 1.0;"/><path d="M853.5,838 L853.5,863 L998.5,863 L998.5,848 L988.5,838 L853.5,838 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M988.5,838 L988.5,848 L998.5,848 L988.5,838 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="124" x="859.5" y="855.5938">producto entregado</text><!--MD5=[d0bb3baacb1f1cbbead1da30463b569d]
+link pagarContactless to PRODUCTO_SELECCIONADO_SALIDA--><path d="M543.93,803.29 C534.96,821.76 529.5,833 529.5,833 C529.5,833 529.5,872 529.5,872 C529.5,872 530.17,884.05 530.88,896.77 " fill="none" id="pagarContactless-&gt;PRODUCTO_SELECCIONADO_SALIDA" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="531.16,901.84,534.64,892.6265,530.8748,896.8481,526.6531,893.0829,531.16,901.84" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M534.5,838 L534.5,863 L817.5,863 L817.5,848 L807.5,838 L534.5,838 " fill="#FBFB77" filter="url(#f1wiw099mwjjvs)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M807.5,838 L807.5,848 L817.5,848 L807.5,838 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="262" x="540.5" y="855.5938">pago denegado o no disponible, sin venta</text><!--MD5=[e04c79a5fd19f31414c48a2d1361a708]
+@startuml pagarContactless
+
+skinparam linetype polyline
+
+state PRODUCTO_SELECCIONADO
+state PRODUCTO_SELECCIONADO_SALIDA as "PRODUCTO_SELECCIONADO"
+state MAQUINA_DISPONIBLE
+
+PRODUCTO_SELECCIONADO -[#green]-> pagarContactless
+note on link
+<b>Usuario</b> solicita pagar contactless
+end note
+
+state pagarContactless as "pagarContactless()" {
+
+    state " " as SolicitandoTarjeta
+    state " " as EsperandoAutorizacion
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoTarjeta
+    note on link
+    <b>Sistema</b> presenta precio
+    <b>Sistema</b> permite presentar tarjeta o móvil
+    <b>Sistema</b> permite solicitar cancelar compra
+    end note
+
+    SolicitandoTarjeta -[#green]-> EsperandoAutorizacion
+    note on link
+    <b>Usuario</b> presenta tarjeta o móvil
+    <b>Sistema</b> solicita autorización del cobro a <b>PasarelaPago</b>
+    end note
+
+    EsperandoAutorizacion -[#green]-> c
+    note on link
+    <b>PasarelaPago</b> responde
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [pago autorizado]
+    <b>Sistema</b> presenta mensaje de pago aceptado
+    <b>Sistema</b> entrega el producto
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [pago denegado]
+    <b>Sistema</b> presenta mensaje de pago denegado
+    end note
+
+    EsperandoAutorizacion -[#red]-> [*]
+    note on link
+    [PasarelaPago no responde]
+    <b>Sistema</b> presenta mensaje de pago contactless no disponible
+    end note
+
+    SolicitandoTarjeta -[#red]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar compra
+    «extend» cancelarCompra()
+    end note
+}
+
+pagarContactless -[#green]-> MAQUINA_DISPONIBLE
+note on link
+producto entregado
+end note
+
+pagarContactless -[#red]-> PRODUCTO_SELECCIONADO_SALIDA
+note on link
+pago denegado o no disponible, sin venta
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

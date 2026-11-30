@@ -1,0 +1,56 @@
+@startuml editarPrecios
+
+skinparam linetype polyline
+
+state MAQUINA_ABIERTA
+state MAQUINA_ABIERTA_SALIDA as "MAQUINA_ABIERTA"
+
+MAQUINA_ABIERTA -[#green]-> editarPrecios
+note on link
+<b>Administrador</b> solicita editar precios
+end note
+
+state editarPrecios as "editarPrecios()" {
+
+    state " " as SolicitandoPrecio
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoPrecio
+    note on link
+    <b>Sistema</b> presenta posiciones con producto y precio
+    <b>Sistema</b> permite seleccionar posición
+    <b>Sistema</b> permite introducir precio nuevo
+    <b>Sistema</b> permite solicitar guardar
+    end note
+
+    SolicitandoPrecio -[#green]-> c
+    note on link
+    <b>Administrador</b> selecciona posición
+    <b>Administrador</b> introduce precio nuevo
+    <b>Administrador</b> solicita guardar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [precio mayor que cero y múltiplo de 0,05 €]
+    <b>Sistema</b> presenta posición con el precio nuevo
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [precio no válido]
+    <b>Sistema</b> presenta mensaje de precio no válido
+    end note
+}
+
+editarPrecios -[#green]-> MAQUINA_ABIERTA_SALIDA
+note on link
+precio actualizado
+end note
+
+editarPrecios -[#red]-> MAQUINA_ABIERTA_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml

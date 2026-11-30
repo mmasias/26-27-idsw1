@@ -1,0 +1,54 @@
+@startuml reponerCambio
+
+skinparam linetype polyline
+
+state MAQUINA_ABIERTA
+state MAQUINA_ABIERTA_SALIDA as "MAQUINA_ABIERTA"
+
+MAQUINA_ABIERTA -[#green]-> reponerCambio
+note on link
+<b>Administrador</b> solicita reponer cambio
+end note
+
+state reponerCambio as "reponerCambio()" {
+
+    state " " as SolicitandoMonedas
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoMonedas
+    note on link
+    <b>Sistema</b> presenta monedas disponibles y capacidad por valor
+    <b>Sistema</b> permite introducir monedas añadidas por valor
+    <b>Sistema</b> permite solicitar guardar
+    end note
+
+    SolicitandoMonedas -[#green]-> c
+    note on link
+    <b>Administrador</b> introduce monedas añadidas por valor
+    <b>Administrador</b> solicita guardar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [cantidades no negativas y sin superar la capacidad]
+    <b>Sistema</b> presenta cambio disponible actualizado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [cantidad negativa o capacidad superada]
+    <b>Sistema</b> presenta mensaje con el valor no válido
+    end note
+}
+
+reponerCambio -[#green]-> MAQUINA_ABIERTA_SALIDA
+note on link
+cambio actualizado
+end note
+
+reponerCambio -[#red]-> MAQUINA_ABIERTA_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml

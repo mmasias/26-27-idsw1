@@ -1,0 +1,17 @@
+@startuml diagrama-contexto-usuario
+
+left to right direction
+skinparam linetype polyline
+
+state "MAQUINA_DISPONIBLE" as Disponible
+state "PRODUCTO_SELECCIONADO" as Seleccionado
+
+[*] --> Disponible
+
+Disponible --> Seleccionado : seleccionarProducto()
+Disponible --> Disponible : reportarError()
+
+Seleccionado --> Disponible : pagarEnEfectivo()\npagarContactless()\ncancelarCompra()
+Seleccionado --> Seleccionado : pagarEnEfectivo()\npagarContactless()
+
+@enduml

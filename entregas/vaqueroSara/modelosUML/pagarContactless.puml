@@ -1,0 +1,74 @@
+@startuml pagarContactless
+
+skinparam linetype polyline
+
+state PRODUCTO_SELECCIONADO
+state PRODUCTO_SELECCIONADO_SALIDA as "PRODUCTO_SELECCIONADO"
+state MAQUINA_DISPONIBLE
+
+PRODUCTO_SELECCIONADO -[#green]-> pagarContactless
+note on link
+<b>Usuario</b> solicita pagar contactless
+end note
+
+state pagarContactless as "pagarContactless()" {
+
+    state " " as SolicitandoTarjeta
+    state " " as EsperandoAutorizacion
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoTarjeta
+    note on link
+    <b>Sistema</b> presenta precio
+    <b>Sistema</b> permite presentar tarjeta o móvil
+    <b>Sistema</b> permite solicitar cancelar compra
+    end note
+
+    SolicitandoTarjeta -[#green]-> EsperandoAutorizacion
+    note on link
+    <b>Usuario</b> presenta tarjeta o móvil
+    <b>Sistema</b> solicita autorización del cobro a <b>PasarelaPago</b>
+    end note
+
+    EsperandoAutorizacion -[#green]-> c
+    note on link
+    <b>PasarelaPago</b> responde
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [pago autorizado]
+    <b>Sistema</b> presenta mensaje de pago aceptado
+    <b>Sistema</b> entrega el producto
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [pago denegado]
+    <b>Sistema</b> presenta mensaje de pago denegado
+    end note
+
+    EsperandoAutorizacion -[#red]-> [*]
+    note on link
+    [PasarelaPago no responde]
+    <b>Sistema</b> presenta mensaje de pago contactless no disponible
+    end note
+
+    SolicitandoTarjeta -[#red]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar compra
+    «extend» cancelarCompra()
+    end note
+}
+
+pagarContactless -[#green]-> MAQUINA_DISPONIBLE
+note on link
+producto entregado
+end note
+
+pagarContactless -[#red]-> PRODUCTO_SELECCIONADO_SALIDA
+note on link
+pago denegado o no disponible, sin venta
+end note
+
+@enduml

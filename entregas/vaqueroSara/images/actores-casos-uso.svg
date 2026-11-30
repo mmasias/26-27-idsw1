@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="976px" preserveAspectRatio="none" style="width:826px;height:976px;" version="1.1" viewBox="0 0 826 976" width="826px" zoomAndPan="magnify"><defs><filter height="300%" id="f3n2f0usqol30" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[3a1b8d961f928d7a55a78dc96ccee20a]
+cluster Máquina expendedora--><rect fill="#FFFFFF" filter="url(#f3n2f0usqol30)" height="941" style="stroke: #000000; stroke-width: 1.5;" width="532" x="145" y="24"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="154" x="334" y="39.5625">Máquina expendedora</text><!--MD5=[6d9564bba0222eb4b611ea050ed660f4]
+cluster Compra--><polygon fill="#FFFFFF" filter="url(#f3n2f0usqol30)" points="169,67,230,67,237,89.9395,653,89.9395,653,312,169,312,169,67" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="169" x2="237" y1="89.9395" y2="89.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="55" x="173" y="82.5625">Compra</text><!--MD5=[6758b71313ca1127cbddea028fd77ba0]
+cluster Incidencias--><polygon fill="#FFFFFF" filter="url(#f3n2f0usqol30)" points="184,336,269,336,276,358.9395,359,358.9395,359,487,184,487,184,336" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="184" x2="276" y1="358.9395" y2="358.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="79" x="188" y="351.5625">Incidencias</text><!--MD5=[68db595694f9e636078003e4ae4a6b7c]
+cluster Mantenimiento--><polygon fill="#FFFFFF" filter="url(#f3n2f0usqol30)" points="176.5,511,286.5,511,293.5,533.9395,366.5,533.9395,366.5,941,176.5,941,176.5,511" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="176.5" x2="293.5" y1="533.9395" y2="533.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="104" x="180.5" y="526.5625">Mantenimiento</text><ellipse cx="271.5309" cy="276.2062" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="86.5309" ry="19.7062" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="144" x="199.5309" y="281.1759">seleccionarProducto()</text><ellipse cx="271.3116" cy="203.9623" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="72.8116" ry="16.9623" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="111" x="215.8116" y="208.932">pagarProducto()</text><ellipse cx="558.1251" cy="207.025" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="75.6251" ry="17.525" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="118" x="499.1251" y="211.9947">pagarEnEfectivo()</text><ellipse cx="557.9105" cy="278.1821" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="78.9105" ry="18.1821" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="126" x="494.9105" y="283.1518">pagarContactless()</text><ellipse cx="558.1251" cy="120.025" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="75.6251" ry="17.525" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="118" x="499.1251" y="124.9947">cancelarCompra()</text><ellipse cx="271.2646" cy="387.1529" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="66.2646" ry="15.6529" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="94" x="224.2646" y="392.1226">reportarError()</text><ellipse cx="271.6251" cy="454.225" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="71.6251" ry="16.725" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="108" x="217.6251" y="459.1947">resolverErrores()</text><ellipse cx="271.3868" cy="630.8774" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="67.3868" ry="15.8774" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="97" x="222.8868" y="635.8471">abrirMaquina()</text><ellipse cx="271.4105" cy="700.1821" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="78.9105" ry="18.1821" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="126" x="208.4105" y="705.1518">reponerInventario()</text><ellipse cx="271.3116" cy="769.9623" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="72.8116" ry="16.9623" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="111" x="215.8116" y="774.932">reponerCambio()</text><ellipse cx="271.2591" cy="839.8518" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="77.2591" ry="17.8518" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="122" x="210.2591" y="844.8215">recaudarEfectivo()</text><ellipse cx="271.511" cy="908.8022" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="67.011" ry="15.8022" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="96" x="223.511" y="913.7719">editarPrecios()</text><ellipse cx="271.341" cy="563.0682" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="70.841" ry="16.5682" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="106" x="218.341" y="568.0379">cerrarMaquina()</text><!--MD5=[add1f11cc0a9945b597266d37d500565]
+entity usuario--><ellipse cx="52" cy="212.5" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M52,220.5 L52,247.5 M39,228.5 L65,228.5 M52,247.5 L39,262.5 M52,247.5 L65,262.5 " fill="none" filter="url(#f3n2f0usqol30)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="49" x="27.5" y="281.5625">Usuario</text><!--MD5=[79a439086b036a57b90a01d7b2f8bbd1]
+entity admin--><ellipse cx="52" cy="668.5" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M52,676.5 L52,703.5 M39,684.5 L65,684.5 M52,703.5 L39,718.5 M52,703.5 L65,718.5 " fill="none" filter="url(#f3n2f0usqol30)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="92" x="6" y="737.5625">Administrador</text><!--MD5=[d0388f5b375087df31dc7f76b63210b8]
+entity pasarela--><ellipse cx="769" cy="246.5" fill="#FEFECE" filter="url(#f3n2f0usqol30)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M769,254.5 L769,281.5 M756,262.5 L782,262.5 M769,281.5 L756,296.5 M769,281.5 L782,296.5 " fill="none" filter="url(#f3n2f0usqol30)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="90" x="724" y="315.5625">PasarelaPago</text><!--MD5=[f5fa104b7f3e228e9cbdb094496a0481]
+link usuario to seleccionarProducto--><path d="M76.69,247.49 C104.62,251.59 152.45,258.63 193.61,264.69 " fill="none" id="usuario-&gt;seleccionarProducto" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="198.59,265.42,190.2695,260.1503,193.6434,264.6909,189.1029,268.0648,198.59,265.42" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[18b77fc7ae182b1c64888b8757f7c580]
+link usuario to pagarProducto--><path d="M76.69,239.64 C108.07,233.87 164.57,223.48 208.5,215.4 " fill="none" id="usuario-&gt;pagarProducto" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="213.52,214.48,203.9467,212.1667,208.6018,215.3807,205.3878,220.0359,213.52,214.48" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[71ee0c637ab339375cd7de53a0e9f64e]
+link usuario to cancelarCompra--><path d="M76.82,215.33 C92.19,198.89 113.64,179.5 137,169 C248.44,118.9 392.5,113.23 479.66,115.4 " fill="none" id="usuario-&gt;cancelarCompra" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="484.8,115.54,475.9058,111.31,479.8017,115.4115,475.7002,119.3073,484.8,115.54" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[f6b5bad27060e375415daace40e27070]
+link usuario to reportarError--><path d="M76.79,265.06 C93.17,279.11 115.73,297.57 137,312 C169.96,334.37 210.07,356.24 237.67,370.54 " fill="none" id="usuario-&gt;reportarError" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="242.33,372.95,236.1764,365.2602,237.8897,370.6513,232.4986,372.3646,242.33,372.95" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[85c476c74089f170ef5c20bb3d8ccd79]
+reverse link pagarProducto to pagarEnEfectivo--><path d="M364.87,204.97 C402.93,205.38 446.45,205.83 482.44,206.21 " fill="none" id="pagarProducto&lt;-pagarEnEfectivo" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="364.58,211.97,344.66,204.76,364.73,197.97,364.58,211.97" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[5aba58aca8b65180677355f8bf6c8c97]
+reverse link pagarProducto to pagarContactless--><path d="M341.28,222.97 C352.77,227.43 364.27,232.75 374.5,239 C381.61,243.34 380.53,248.31 388,252 C415.94,265.83 449.39,272.68 479.13,275.96 " fill="none" id="pagarProducto&lt;-pagarContactless" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="338.73,229.5,322.17,216.28,343.36,216.29,338.73,229.5" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[4603846b790376374ffcbc4e4114c720]
+link pagarContactless to pasarela--><path d="M637.12,278 C664.51,278 694.48,278 718.82,278 " fill="none" id="pagarContactless-&gt;pasarela" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="723.93,278,714.93,274,718.93,278,714.93,282,723.93,278" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[919ef598125bdbecd13248871ae36b50]
+link cancelarCompra to pagarEnEfectivo--><path d="M558,137.58 C558,151.02 558,169.65 558,184.22 " fill="none" id="cancelarCompra-&gt;pagarEnEfectivo" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="558,189.39,562,180.39,558,184.39,554,180.39,558,189.39" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="59" x="517" y="168.5938">«extend»</text><!--MD5=[1cb415ba4358caac3015e33d45c3cec5]
+link cancelarCompra to pagarContactless--><path d="M513.35,134.14 C454.93,154.94 364.31,196.55 403,244.5 C420.25,265.88 447.61,275.68 474.57,279.68 " fill="none" id="cancelarCompra-&gt;pagarContactless" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="479.59,280.37,471.2083,275.1982,474.6352,279.6989,470.1346,283.1258,479.59,280.37" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="59" x="389" y="241.0938">«extend»</text><!--MD5=[6aa0d6030f458032085d21e87960c468]
+link admin to abrirMaquina--><path d="M98.25,679.01 C110.66,673.7 124.21,668.29 137,664 C162.25,655.53 190.85,648.18 215.08,642.57 " fill="none" id="admin-&gt;abrirMaquina" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="220.18,641.4,210.5159,639.5014,215.3052,642.5118,212.2948,647.3011,220.18,641.4" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[bd4bb5927e6b92f10888179953da478a]
+link admin to reponerInventario--><path d="M98.07,700 C123.83,700 156.95,700 187.26,700 " fill="none" id="admin-&gt;reponerInventario" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="192.49,700,183.49,696,187.49,700,183.49,704,192.49,700" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[eaf5e5819c543dd743257211ebe51c4e]
+link admin to reponerCambio--><path d="M98.27,720.93 C110.68,726.24 124.23,731.67 137,736 C161.32,744.25 188.72,751.56 212.34,757.27 " fill="none" id="admin-&gt;reponerCambio" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="217.32,758.46,209.5087,752.4614,212.4594,757.2877,207.633,760.2384,217.32,758.46" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[b14ae720c60052fee1c6f895014a4c76]
+link admin to recaudarEfectivo--><path d="M76.73,741.07 C91.44,763.08 112.24,788.91 137,805 C155.32,816.9 177.53,824.77 198.53,829.96 " fill="none" id="admin-&gt;recaudarEfectivo" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="203.56,831.16,195.732,825.1832,198.6961,830.0013,193.878,832.9654,203.56,831.16" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[4b5f6b2b25606e8b8d6fe19376f6da5c]
+link admin to editarPrecios--><path d="M61.86,741.25 C72.7,781.58 95.01,841.77 137,876 C155.15,890.8 178.99,899.1 201.49,903.71 " fill="none" id="admin-&gt;editarPrecios" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="206.57,904.7,198.5038,899.0488,201.6627,903.7414,196.9701,906.9004,206.57,904.7" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[f59f319d3f6166f364959eba122fc9e8]
+link admin to resolverErrores--><path d="M65.56,658.83 C78.58,621.61 101.99,567.12 137,530 C162.43,503.04 199.59,482.95 228.25,470.22 " fill="none" id="admin-&gt;resolverErrores" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="233.13,468.09,223.2814,468.0215,228.5469,470.0888,226.4795,475.3544,233.13,468.09" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[c385aeb8f9179ee45184c05e8045d515]
+link admin to cerrarMaquina--><path d="M77.38,658.88 C92.09,637.44 112.69,612.52 137,597 C156.68,584.44 180.76,576.52 203.03,571.52 " fill="none" id="admin-&gt;cerrarMaquina" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="208.05,570.43,198.4076,568.4238,203.1631,571.4874,200.0995,576.2429,208.05,570.43" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[f23ac2cb58bcbcc67f3ec08d54be1569]
+@startuml actores-casos-uso
+
+left to right direction
+
+actor Usuario as usuario
+actor Administrador as admin
+
+rectangle "Máquina expendedora" {
+
+    package "Compra" {
+        usecase seleccionarProducto as "seleccionarProducto()"
+        usecase pagarProducto as "//pagarProducto()//"
+        usecase pagarEnEfectivo as "pagarEnEfectivo()"
+        usecase pagarContactless as "pagarContactless()"
+        usecase cancelarCompra as "cancelarCompra()"
+    }
+
+    package "Incidencias" {
+        usecase reportarError as "reportarError()"
+        usecase resolverErrores as "resolverErrores()"
+    }
+
+    package "Mantenimiento" {
+        usecase abrirMaquina as "abrirMaquina()"
+        usecase reponerInventario as "reponerInventario()"
+        usecase reponerCambio as "reponerCambio()"
+        usecase recaudarEfectivo as "recaudarEfectivo()"
+        usecase editarPrecios as "editarPrecios()"
+        usecase cerrarMaquina as "cerrarMaquina()"
+    }
+}
+
+actor PasarelaPago as pasarela
+
+usuario - -> seleccionarProducto
+usuario - -> pagarProducto
+usuario - -> cancelarCompra
+usuario - -> reportarError
+
+pagarProducto <|- - pagarEnEfectivo
+pagarProducto <|- - pagarContactless
+
+pagarContactless - -> pasarela
+
+cancelarCompra .> pagarEnEfectivo : <<extend>>
+cancelarCompra .> pagarContactless : <<extend>>
+
+admin - -> abrirMaquina
+admin - -> reponerInventario
+admin - -> reponerCambio
+admin - -> recaudarEfectivo
+admin - -> editarPrecios
+admin - -> resolverErrores
+admin - -> cerrarMaquina
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

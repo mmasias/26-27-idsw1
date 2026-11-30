@@ -1,0 +1,38 @@
+@startuml cancelarCompra
+
+skinparam linetype polyline
+
+state PRODUCTO_SELECCIONADO
+state MAQUINA_DISPONIBLE
+
+PRODUCTO_SELECCIONADO -[#green]-> cancelarCompra
+note on link
+<b>Usuario</b> solicita cancelar compra
+end note
+
+state cancelarCompra as "cancelarCompra()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [importe acumulado mayor que cero]
+    <b>Sistema</b> devuelve el importe acumulado
+    <b>Sistema</b> presenta mensaje de compra cancelada
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [sin importe acumulado]
+    <b>Sistema</b> presenta mensaje de compra cancelada
+    end note
+}
+
+cancelarCompra -[#green]-> MAQUINA_DISPONIBLE
+note on link
+compra cancelada
+end note
+
+@enduml

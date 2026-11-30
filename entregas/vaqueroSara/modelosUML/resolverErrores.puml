@@ -1,0 +1,57 @@
+@startuml resolverErrores
+
+skinparam linetype polyline
+
+state MAQUINA_ABIERTA
+state MAQUINA_ABIERTA_SALIDA as "MAQUINA_ABIERTA"
+
+MAQUINA_ABIERTA -[#green]-> resolverErrores
+note on link
+<b>Administrador</b> solicita resolver errores
+end note
+
+state resolverErrores as "resolverErrores()" {
+
+    state " " as SolicitandoSeleccion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoSeleccion
+    note on link
+    [hay errores pendientes]
+    <b>Sistema</b> presenta errores pendientes con tipo, fecha y descripción
+    <b>Sistema</b> permite seleccionar errores
+    <b>Sistema</b> permite solicitar marcar como resueltos o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [no hay errores pendientes]
+    <b>Sistema</b> presenta mensaje de no hay errores pendientes
+    end note
+
+    SolicitandoSeleccion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> selecciona errores
+    <b>Administrador</b> solicita marcar como resueltos
+    <b>Sistema</b> presenta errores pendientes actualizados
+    end note
+
+    SolicitandoSeleccion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+resolverErrores -[#green]-> MAQUINA_ABIERTA_SALIDA
+note on link
+errores resueltos
+end note
+
+resolverErrores -[#red]-> MAQUINA_ABIERTA_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml

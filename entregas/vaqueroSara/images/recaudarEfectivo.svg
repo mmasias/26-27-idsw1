@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="726px" preserveAspectRatio="none" style="width:1125px;height:726px;" version="1.1" viewBox="0 0 1125 726" width="1125px" zoomAndPan="magnify"><defs><filter height="300%" id="f1w6r2upl6x95m" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><rect fill="#FEFECE" filter="url(#f1w6r2upl6x95m)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="154" x="482.5" y="8"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="482.5" x2="636.5" y1="34.9395" y2="34.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="492.5" y="26.5625">MAQUINA_ABIERTA</text><rect fill="#FEFECE" filter="url(#f1w6r2upl6x95m)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="154" x="482.5" y="665"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="482.5" x2="636.5" y1="691.9395" y2="691.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="492.5" y="683.5625">MAQUINA_ABIERTA</text><rect fill="#FEFECE" filter="url(#f1w6r2upl6x95m)" height="408.9395" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="1107" x="6" y="157"/><rect fill="#FFFFFF" height="376" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="1101" x="9" y="186.9395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="6" x2="1113" y1="183.9395" y2="183.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="122" x="498.5" y="175.5625">recaudarEfectivo()</text><rect fill="#FEFECE" filter="url(#f1w6r2upl6x95m)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="50" x="244" y="387.4395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="244" x2="294" y1="414.3789" y2="414.3789"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="0" x="271" y="406.002"/><polygon fill="#FEFECE" filter="url(#f1w6r2upl6x95m)" points="477,253.9395,489,265.9395,477,277.9395,465,265.9395,477,253.9395" style="stroke: #A80036; stroke-width: 1.5;"/><ellipse cx="477" cy="206.9395" fill="#000000" filter="url(#f1w6r2upl6x95m)" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><ellipse cx="441" cy="540.9395" fill="none" filter="url(#f1w6r2upl6x95m)" rx="10" ry="10" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="441.5" cy="541.4395" fill="#000000" rx="6" ry="6" style="stroke: none; stroke-width: 1.0;"/><!--MD5=[9eee67b981982a77ed1ba5a31da6787b]
+link *start*recaudarEfectivo to c--><path d="M477,217.0995 C477,225.5695 477,238.3495 477,248.5695 " fill="none" id="*start*recaudarEfectivo-&gt;c" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="477,253.6495,481,244.6495,477,248.6495,473,244.6495,477,253.6495" style="stroke: #008000; stroke-width: 1.0;"/><!--MD5=[cdf40092cea1770ff6c9aaa5fa4592e5]
+link c to SolicitandoConfirmacion--><path d="M467.29,268.2995 C426.37,274.0295 270,295.9395 270,295.9395 C270,295.9395 269.55,347.6795 269.26,381.8995 " fill="none" id="c-&gt;SolicitandoConfirmacion" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="269.21,387.2295,273.287,378.2641,269.2529,382.2296,265.2873,378.1955,269.21,387.2295" style="stroke: #008000; stroke-width: 1.0;"/><path d="M275,300.9395 L275,357.9395 L662,357.9395 L662,310.9395 L652,300.9395 L275,300.9395 " fill="#FBFB77" filter="url(#f1w6r2upl6x95m)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M652,300.9395 L652,310.9395 L662,310.9395 L652,300.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="188" x="281" y="318.5332">[recaudación mayor que cero]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="281" y="334.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="220" x="338" y="334.2627">presenta importe de la recaudación</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="281" y="349.9922">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="309" x="338" y="349.9922">permite solicitar confirmar recaudación o cancelar</text><!--MD5=[dd16a8ff216c8b9f40dcba8dc1876d7f]
+link c to *end*recaudarEfectivo--><path d="M486.62,268.3795 C525.77,274.2295 671,295.9395 671,295.9395 C671,295.9395 671,366.9395 671,366.9395 C671,366.9395 667,512.9395 667,512.9395 C667,512.9395 506.64,532.0995 456.08,538.1395 " fill="none" id="c-&gt;*end*recaudarEfectivo" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="451,538.7495,460.4062,541.6689,455.9657,538.1644,459.4702,533.7239,451,538.7495" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M675,389.9395 L675,430.9395 L1071,430.9395 L1071,399.9395 L1061,389.9395 L675,389.9395 " fill="#FBFB77" filter="url(#f1w6r2upl6x95m)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M1061,389.9395 L1061,399.9395 L1071,399.9395 L1061,389.9395 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="162" x="681" y="407.5332">[recaudación igual a cero]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="681" y="423.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="318" x="738" y="423.2627">presenta mensaje de no hay efectivo que recaudar</text><!--MD5=[8e3b0ba25c7357ab118a60037190a4ec]
+link SolicitandoConfirmacion to *end*recaudarEfectivo--><path d="M243.92,417.8695 C180.18,429.1295 17,457.9395 17,457.9395 C17,457.9395 17,512.9395 17,512.9395 C17,512.9395 349.19,534.0895 425.5,538.9495 " fill="none" id="SolicitandoConfirmacion-&gt;*end*recaudarEfectivo" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="430.94,539.2995,422.2087,534.7427,425.9498,538.9858,421.7068,542.727,430.94,539.2995" style="stroke: #008000; stroke-width: 1.0;"/><path d="M22,462.9395 L22,503.9395 L410,503.9395 L410,472.9395 L400,462.9395 L22,462.9395 " fill="#FBFB77" filter="url(#f1w6r2upl6x95m)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M400,462.9395 L400,472.9395 L410,472.9395 L400,462.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="92" x="28" y="480.5332">Administrador</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="185" x="124" y="480.5332">solicita confirmar recaudación</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="28" y="496.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="310" x="85" y="496.2627">presenta importe recaudado y recaudación a cero</text><!--MD5=[8e3b0ba25c7357ab118a60037190a4ec]
+link SolicitandoConfirmacion to *end*recaudarEfectivo--><path d="M294.11,420.8895 C336.81,433.5595 419,457.9395 419,457.9395 C419,457.9395 431.07,502.9495 437.33,526.2695 " fill="none" id="SolicitandoConfirmacion-&gt;*end*recaudarEfectivo-1" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="438.65,531.1595,440.1727,521.429,437.3501,526.3314,432.4478,523.5088,438.65,531.1595" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M439,470.9395 L439,495.9395 L654,495.9395 L654,480.9395 L644,470.9395 L439,470.9395 " fill="#FBFB77" filter="url(#f1w6r2upl6x95m)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M644,470.9395 L644,480.9395 L654,480.9395 L644,470.9395 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="92" x="445" y="488.5332">Administrador</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="98" x="541" y="488.5332">solicita cancelar</text><!--MD5=[9e0f381d15eeefc0e04a60eb203340c5]
+link MAQUINA_ABIERTA to recaudarEfectivo--><path d="M559.5,58.01 C559.5,79.71 559.5,113.99 559.5,151.8 " fill="none" id="MAQUINA_ABIERTA-&gt;recaudarEfectivo" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="559.5,156.91,563.5,147.91,559.5,151.91,555.5,147.91,559.5,156.91" style="stroke: #008000; stroke-width: 1.0;"/><path d="M564.5,93 L564.5,118 L836.5,118 L836.5,103 L826.5,93 L564.5,93 " fill="#FBFB77" filter="url(#f1w6r2upl6x95m)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M826.5,93 L826.5,103 L836.5,103 L826.5,93 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="92" x="570.5" y="110.5938">Administrador</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="155" x="666.5" y="110.5938">solicita recaudar efectivo</text><!--MD5=[c696431908c501d0eb359ae45fb585be]
+link recaudarEfectivo to MAQUINA_ABIERTA_SALIDA--><path d="M472.17,566.43 C464.46,584.42 459.5,596 459.5,596 C459.5,596 459.5,635 459.5,635 C459.5,635 484.88,648.71 510.07,662.31 " fill="none" id="recaudarEfectivo-&gt;MAQUINA_ABIERTA_SALIDA" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="514.76,664.84,508.7548,657.0338,510.3645,662.4567,504.9416,664.0665,514.76,664.84" style="stroke: #008000; stroke-width: 1.0;"/><path d="M464.5,601 L464.5,626 L605.5,626 L605.5,611 L595.5,601 L464.5,601 " fill="#FBFB77" filter="url(#f1w6r2upl6x95m)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M595.5,601 L595.5,611 L605.5,611 L595.5,601 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="120" x="470.5" y="618.5938">efectivo recaudado</text><!--MD5=[c696431908c501d0eb359ae45fb585be]
+link recaudarEfectivo to MAQUINA_ABIERTA_SALIDA--><path d="M611.03,566.43 C615.58,584.42 618.5,596 618.5,596 C618.5,596 618.5,635 618.5,635 C618.5,635 604.14,648.14 589.59,661.46 " fill="none" id="recaudarEfectivo-&gt;MAQUINA_ABIERTA_SALIDA-1" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="585.89,664.84,595.2306,661.7169,589.5793,661.4653,589.831,655.814,585.89,664.84" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M623.5,601 L623.5,626 L717.5,626 L717.5,611 L707.5,601 L623.5,601 " fill="#FBFB77" filter="url(#f1w6r2upl6x95m)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M707.5,601 L707.5,611 L717.5,611 L707.5,601 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="73" x="629.5" y="618.5938">sin cambios</text><!--MD5=[c5636d927f700f0f5b4546413528b1b6]
+@startuml recaudarEfectivo
+
+skinparam linetype polyline
+
+state MAQUINA_ABIERTA
+state MAQUINA_ABIERTA_SALIDA as "MAQUINA_ABIERTA"
+
+MAQUINA_ABIERTA -[#green]-> recaudarEfectivo
+note on link
+<b>Administrador</b> solicita recaudar efectivo
+end note
+
+state recaudarEfectivo as "recaudarEfectivo()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [recaudación mayor que cero]
+    <b>Sistema</b> presenta importe de la recaudación
+    <b>Sistema</b> permite solicitar confirmar recaudación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [recaudación igual a cero]
+    <b>Sistema</b> presenta mensaje de no hay efectivo que recaudar
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar recaudación
+    <b>Sistema</b> presenta importe recaudado y recaudación a cero
+    end note
+
+    SolicitandoConfirmacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+recaudarEfectivo -[#green]-> MAQUINA_ABIERTA_SALIDA
+note on link
+efectivo recaudado
+end note
+
+recaudarEfectivo -[#red]-> MAQUINA_ABIERTA_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
