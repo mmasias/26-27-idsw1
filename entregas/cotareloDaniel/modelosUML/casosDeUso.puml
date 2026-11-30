@@ -1,0 +1,13 @@
+@startuml
+
+left to right direction
+
+actor Comprador
+
+rectangle "Máquina expendedora" {
+    usecase "comprarProducto()" as CU01
+}
+
+Comprador -- CU01
+
+@enduml
