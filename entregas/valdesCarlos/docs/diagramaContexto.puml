@@ -1,0 +1,30 @@
+@startuml
+
+hide empty description
+skinparam shadowing false
+
+state SIN_SALDO
+state TARJETA_SOLICITADA
+state CON_SALDO
+
+[*] --> SIN_SALDO
+
+SIN_SALDO --> CON_SALDO : introduce efectivo
+
+SIN_SALDO --> TARJETA_SOLICITADA : selecciona producto\n[Presenta precio]
+
+TARJETA_SOLICITADA --> CON_SALDO : presenta tarjeta\n[Pago autorizado]
+
+TARJETA_SOLICITADA --> TARJETA_SOLICITADA : [Tarjeta rechazada]
+
+TARJETA_SOLICITADA --> SIN_SALDO : cancela
+
+CON_SALDO --> CON_SALDO : introduce más efectivo\n[Saldo en efectivo]
+
+CON_SALDO -[#green]-> SIN_SALDO : comprarProducto()\n[Con venta]
+
+CON_SALDO -[#red]-> CON_SALDO : comprarProducto()\n[Sin venta]
+
+CON_SALDO --> SIN_SALDO : cancela\n[Devuelve saldo o anula autorización]
+
+@enduml

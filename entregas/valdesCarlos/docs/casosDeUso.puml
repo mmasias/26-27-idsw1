@@ -1,0 +1,15 @@
+@startuml
+
+left to right direction
+
+skinparam shadowing false
+
+actor Comprador
+
+rectangle "Máquina expendedora" {
+    usecase "comprarProducto()" as ComprarProducto
+}
+
+Comprador -- ComprarProducto
+
+@enduml
