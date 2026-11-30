@@ -1,0 +1,153 @@
+@startuml comprar
+
+skinparam linetype polyline
+
+state MAQUINA_ESPERA
+state MAQUINA_ESPERAS_SALIDA as "MAQUINA_ESPERA"
+
+MAQUINA_ESPERA -[#green]-> comprar
+note on link
+<b>Usuario</b> solicita comprar
+end note
+
+state comprar as "comprar()" {
+
+    state "Seleccionando método de pago" as SeleccionandoMetodoPago
+    state "Tecleando código" as TecleandoCodigo
+    state "Pagando en efectivo" as PagandoEfectivo
+    state "Pagando con tarjeta" as PagandoTarjeta
+
+    state cServicio <<choice>>
+    state cCodigo <<choice>>
+    state cMetodoPago <<choice>>
+    state cSaldo <<choice>>
+    state cError <<choice>>
+
+    [*] -[#green]-> cServicio
+
+    cServicio -[#red]-> [*]
+    note on link
+    [Máquina fuera de servicio]
+    <b>Máquina</b> presenta mensaje de "Máquina fuera de servicio"
+    end note
+
+    cServicio -[#green]-> SeleccionandoMetodoPago
+    note on link
+    [Máquina en servicio]
+    <b>Máquina</b> solicita seleccionar método de pago
+    <b>Máquina</b> permite cancelar compra
+    end note
+
+    SeleccionandoMetodoPago -[#green]-> TecleandoCodigo
+    note on link
+    <b>Usuario</b> selecciona método de pago (si no selecciona ninguno, se asume efectivo)
+    <b>Máquina</b> solicita teclear el código del producto
+    <b>Máquina</b> permite cancelar compra
+    end note
+
+    SeleccionandoMetodoPago -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar compra
+    end note
+
+    TecleandoCodigo -[#green]-> cCodigo
+    note on link
+    <b>Usuario</b> teclea el código del producto
+    <b>Máquina</b> comprueba si el código es válido
+    end note
+
+    TecleandoCodigo -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar compra
+    end note
+
+    cCodigo -[#red]-> [*]
+    note on link
+    [Código no válido]
+    <b>Máquina</b> presenta mensaje "Código no válido"
+    end note
+
+    cCodigo -[#green]-> cMetodoPago
+    note on link
+    [Código válido]
+    <b>Máquina</b> comprueba el método de pago
+    end note
+
+    cMetodoPago -[#green]-> PagandoEfectivo
+    note on link
+    [Efectivo o sin selección previa]
+    <b>Máquina</b> solicita insertar monedas
+    <b>Máquina</b> permite cancelar compra
+    end note
+
+    cMetodoPago -[#green]-> PagandoTarjeta
+    note on link
+    [Tarjeta]
+    <b>Máquina</b> solicita pagar y volver a teclear el código del producto
+    <b>Máquina</b> permite cancelar compra
+    end note
+
+    PagandoEfectivo -[#green]-> cSaldo
+    note on link
+    <b>Usuario</b> inserta las monedas
+    <b>Máquina</b> comprueba si el saldo es suficiente
+    end note
+
+    PagandoEfectivo -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar compra
+    end note
+
+    cSaldo -[#red]-> PagandoEfectivo
+    note on link
+    [Saldo insuficiente]
+    <b>Máquina</b> indica el importe restante y solicita insertar más monedas
+    <b>Máquina</b> permite cancelar compra
+    end note
+
+    cSaldo -[#green]-> cError
+    note on link
+    [Saldo suficiente]
+    <b>Máquina</b> comprueba si ha habido algún error
+    end note
+
+    PagandoTarjeta -[#green]-> cError
+    note on link
+    <b>Usuario</b> paga y vuelve a teclear el código del producto
+    <b>Máquina</b> comprueba si ha habido algún error
+    end note
+
+    PagandoTarjeta -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar compra
+    end note
+
+    cError -[#green]-> [*]
+    note on link
+    [Sin error]
+    <b>Máquina</b> entrega el producto
+    end note
+
+    cError -[#red]-> [*]
+    note on link
+    [Error interno]
+    <b>Máquina</b> presenta mensaje de error interno
+    end note
+}
+
+comprar -[#green]-> MAQUINA_ESPERAS_SALIDA
+note on link
+compra exitosa, producto entregado
+end note
+
+comprar -[#red]-> MAQUINA_ESPERAS_SALIDA
+note on link
+error o máquina fuera de servicio
+end note
+
+comprar -[#blue]-> MAQUINA_ESPERAS_SALIDA
+note on link
+compra cancelada, sin cambios
+end note
+
+@enduml
