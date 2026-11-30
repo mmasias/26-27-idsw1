@@ -20,10 +20,10 @@
 
 ## Diagrama de Casos de Uso (UML 2.5)
 
-![Diagrama de Casos de Uso — Máquina Expendedora](./diagrama_casos_de_uso.svg)
+![Diagrama de Casos de Uso — Máquina Expendedora](./Diagramas/diagrama_casos_de_uso.svg)
 
 <details>
-<summary>Ver código fuente en PlantUML (<code>diagrama_casos_de_uso.puml</code>)</summary>
+<summary>Ver código fuente en PlantUML (<code>Diagramas/diagrama_casos_de_uso.puml</code>)</summary>
 
 ```plantuml
 @startuml
