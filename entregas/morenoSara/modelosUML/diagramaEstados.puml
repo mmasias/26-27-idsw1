@@ -4,7 +4,7 @@ skinparam linetype polyline
 
 EN_SERVICIO -[#green]-> comprarProducto
 note on link
-<b>Comprador</b> solicita comprar producto
+<b>Comprador</b> solicita producto
 end note
 
 state comprarProducto as "comprarProducto()" {
@@ -15,20 +15,19 @@ state comprarProducto as "comprarProducto()" {
 
     [*] -[#green]-> c1
     note on link
-    <b>Comprador</b> introduce código de producto
+    <b>Comprador</b> introduce número de producto
     end note
 
     c1 -[#red]-> [*]
     note on link
     producto agotado
-    <b>Sistema</b> presenta producto agotado
+    <b>Sistema</b> cancela compra
     end note
 
     c1 -[#green]-> EsperandoPago
     note on link
-    producto disponible
-    <b>Sistema</b> presenta precio
-    <b>Sistema</b> permite introducir dinero o cancelar
+    [producto disponible]
+    <b>Sistema</b> muestra precio
     end note
 
     EsperandoPago -[#green]-> c2
@@ -38,27 +37,27 @@ state comprarProducto as "comprarProducto()" {
 
     c2 -[#green]-> EsperandoPago
     note on link
-    importe insuficiente
+    [importe insuficiente]
     <b>Sistema</b> presenta importe pendiente
     end note
 
     c2 -[#green]-> [*]
     note on link
-    importe suficiente
-    <b>Sistema</b> entrega producto y cambio
+    [importe suficiente]
+    <b>Sistema</b> entrega producto y cambio(si es necesario)
     end note
 
     c2 -[#red]-> [*]
     note on link
-    sin cambio suficiente
+    No hay cambio suficiente
     <b>Sistema</b> devuelve el dinero introducido
-    <b>Sistema</b> presenta introducir importe exacto
+    <b>Sistema</b> cancela la compra
     end note
 
     EsperandoPago -[#blue]-> [*]
     note on link
-    <b>Comprador</b> solicita cancelar
-    <b>Sistema</b> devuelve el dinero introducido
+    <b>Comprador</b> cancela
+    <b>Sistema</b> devuelve el dinero introducido (si se ha introducido)
     end note
 }
 
