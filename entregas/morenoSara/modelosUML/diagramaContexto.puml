@@ -1,0 +1,12 @@
+@startuml contextoComprador
+
+left to right direction
+skinparam linetype polyline
+
+state EN_SERVICIO
+
+[*] --> EN_SERVICIO
+
+EN_SERVICIO --> EN_SERVICIO : comprarProducto()
+
+@enduml
