@@ -1,17 +1,22 @@
 @startuml
-[*] --> EnEspera
+title Diagrama de Estados - Comprar producto
 
-EnEspera --> Validando : Introduce código
-Validando --> EnEspera : Inválido o sin stock
-Validando --> EsperandoPago : Producto disponible
+[*] --> EnEspera : Máquina operativa
 
-EsperandoPago --> EnEspera : Cancela / Error pago
-EsperandoPago --> Dispensando : Pago confirmado
+EnEspera --> ValidandoCodigo : Introduce código
+ValidandoCodigo --> EnEspera : [Código inválido o sin stock] / Mostrar error
+ValidandoCodigo --> EsperandoPago : [Stock > 0] / Mostrar precio
 
-Dispensando --> DevolviendoCambio : Con cambio
-Dispensando --> EnEspera : Sin cambio / Atasco
+EsperandoPago --> EsperandoPago : Introduce efectivo [Saldo < Precio]
+EsperandoPago --> EnEspera : Cancela o pago denegado / Devolver efectivo
+EsperandoPago --> Dispensando : Pago validado (efectivo o tarjeta)
 
-DevolviendoCambio --> EnEspera : Cambio recogido
+Dispensando --> EnEspera : Fallo de caída / Reembolsar
+Dispensando --> DevolviendoCambio : Producto entregado [Saldo > Precio]
+Dispensando --> EsperandoRetirada : Producto entregado [Pago exacto]
 
-EnEspera --> [*]
+DevolviendoCambio --> EsperandoRetirada : Cambio liberado
+EsperandoRetirada --> EnEspera : Cliente recoge producto
+
+EnEspera --> [*] : Apagado
 @enduml
