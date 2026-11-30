@@ -20,10 +20,9 @@
 
 |![](../../../images/actoresCasosUsoComprador.svg)|
 |-|
+|<div align=right><sup>Código fuente: [actoresCasosUsoComprador.puml](actoresCasosUsoComprador.puml)</sup></div>|
 
 </div>
-
-- **Código fuente:** [`actoresCasosUsoComprador.puml`](actoresCasosUsoComprador.puml)
 
 ## Decisiones de alcance
 
