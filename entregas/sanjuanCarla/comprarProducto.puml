@@ -1,37 +1,17 @@
 @startuml
-title Diagrama de Estados - CU-02: Comprar producto
+[*] --> EnEspera
 
-[*] --> EnEspera : Máquina operativa
+EnEspera --> Validando : Introduce código
+Validando --> EnEspera : Inválido o sin stock
+Validando --> EsperandoPago : Producto disponible
 
-state EnEspera : Esperando selección del cliente
+EsperandoPago --> EnEspera : Cancela / Error pago
+EsperandoPago --> Dispensando : Pago confirmado
 
-EnEspera --> ValidandoSeleccion : Cliente introduce código
-ValidandoSeleccion --> EnEspera : Código inválido o sin stock /\nMostrar error
-ValidandoSeleccion --> EsperandoPago : Código válido y stock > 0 /\nMostrar precio
+Dispensando --> DevolviendoCambio : Con cambio
+Dispensando --> EnEspera : Sin cambio / Atasco
 
-state EsperandoPago : Esperando efectivo o\ntarjeta / NFC
+DevolviendoCambio --> EnEspera : Cambio recogido
 
-EsperandoPago --> EsperandoPago : Introduce moneda o billete\n[Saldo < Precio] / Actualizar saldo
-EsperandoPago --> AutorizandoPagoElectronico : Acerca o inserta tarjeta/NFC
-AutorizandoPagoElectronico --> EsperandoPago : Pago denegado /\nMostrar "Operación denegada"
-
-EsperandoPago --> EnEspera : Cliente pulsa Cancelar /\nDevolver efectivo ingresado
-EsperandoPago --> EnEspera : Cambio insuficiente [Efectivo > Precio]\n/ Devolver efectivo
-
-EsperandoPago --> DispensandoProducto : Efectivo suficiente [Saldo >= Precio]
-AutorizandoPagoElectronico --> DispensandoProducto : Pasarela aprueba cobro
-
-state DispensandoProducto : Activando motor del carril y\nverificando sensor de caída
-
-DispensandoProducto --> EnEspera : Fallo de caída (atasco) /\nReembolsar importe
-DispensandoProducto --> DevolviendoCambio : Producto cae [Saldo > Precio] /\nDescontar stock
-DispensandoProducto --> EsperandoRetirada : Producto cae [Pago exacto] /\nDescontar stock
-
-state DevolviendoCambio : Expulsando monedas sobrantes
-DevolviendoCambio --> EsperandoRetirada : Cambio liberado
-
-state EsperandoRetirada : Producto (y cambio) en bandeja
-EsperandoRetirada --> EnEspera : Cliente recoge producto (y cambio)
-
-EnEspera --> [*] : Apagado / Modo servicio
+EnEspera --> [*]
 @enduml
