@@ -1,0 +1,57 @@
+@startuml reponerInventario
+
+skinparam linetype polyline
+
+state MAQUINA_ABIERTA
+state MAQUINA_ABIERTA_SALIDA as "MAQUINA_ABIERTA"
+
+MAQUINA_ABIERTA -[#green]-> reponerInventario
+note on link
+<b>Administrador</b> solicita reponer inventario
+end note
+
+state reponerInventario as "reponerInventario()" {
+
+    state " " as SolicitandoUnidades
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoUnidades
+    note on link
+    <b>Sistema</b> presenta por cada posición:
+    • producto
+    • existencias
+    • capacidad
+    <b>Sistema</b> permite introducir unidades añadidas por posición
+    <b>Sistema</b> permite solicitar guardar
+    end note
+
+    SolicitandoUnidades -[#green]-> c
+    note on link
+    <b>Administrador</b> introduce unidades añadidas por posición
+    <b>Administrador</b> solicita guardar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [existencias + unidades añadidas no superan la capacidad]
+    <b>Sistema</b> presenta existencias actualizadas
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [alguna posición supera su capacidad o unidades negativas]
+    <b>Sistema</b> presenta mensaje con la posición no válida
+    end note
+}
+
+reponerInventario -[#green]-> MAQUINA_ABIERTA_SALIDA
+note on link
+existencias actualizadas
+end note
+
+reponerInventario -[#red]-> MAQUINA_ABIERTA_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml

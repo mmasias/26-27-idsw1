@@ -1,0 +1,77 @@
+@startuml pagarEnEfectivo
+
+skinparam linetype polyline
+
+state PRODUCTO_SELECCIONADO
+state PRODUCTO_SELECCIONADO_SALIDA as "PRODUCTO_SELECCIONADO"
+state MAQUINA_DISPONIBLE
+
+PRODUCTO_SELECCIONADO -[#green]-> pagarEnEfectivo
+note on link
+<b>Usuario</b> solicita pagar en efectivo
+end note
+
+state pagarEnEfectivo as "pagarEnEfectivo()" {
+
+    state " " as SolicitandoEfectivo
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoEfectivo
+    note on link
+    <b>Sistema</b> presenta precio e importe pendiente
+    <b>Sistema</b> permite introducir monedas y billetes
+    <b>Sistema</b> permite solicitar cancelar compra
+    end note
+
+    SolicitandoEfectivo -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce moneda o billete
+    end note
+
+    c -[#red]-> SolicitandoEfectivo
+    note on link
+    [moneda o billete no aceptado]
+    <b>Sistema</b> devuelve la moneda o billete
+    <b>Sistema</b> presenta mensaje de moneda no aceptada
+    end note
+
+    c -[#green]-> SolicitandoEfectivo
+    note on link
+    [importe acumulado menor que el precio]
+    <b>Sistema</b> presenta importe pendiente
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [importe acumulado mayor o igual que el precio
+    y cambio suficiente]
+    <b>Sistema</b> entrega el producto
+    <b>Sistema</b> devuelve el cambio
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [importe acumulado mayor que el precio
+    y cambio insuficiente]
+    <b>Sistema</b> devuelve el importe acumulado
+    <b>Sistema</b> presenta mensaje de introducir importe exacto
+    end note
+
+    SolicitandoEfectivo -[#red]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar compra
+    «extend» cancelarCompra()
+    end note
+}
+
+pagarEnEfectivo -[#green]-> MAQUINA_DISPONIBLE
+note on link
+producto y cambio entregados
+end note
+
+pagarEnEfectivo -[#red]-> PRODUCTO_SELECCIONADO_SALIDA
+note on link
+importe devuelto, sin venta
+end note
+
+@enduml

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="580px" preserveAspectRatio="none" style="width:740px;height:580px;" version="1.1" viewBox="0 0 740 580" width="740px" zoomAndPan="magnify"><defs><filter height="300%" id="f1v93pot69apjg" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><rect fill="#FEFECE" filter="url(#f1v93pot69apjg)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="215" x="259.5" y="8"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="259.5" x2="474.5" y1="34.9395" y2="34.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="195" x="269.5" y="26.5625">PRODUCTO_SELECCIONADO</text><rect fill="#FEFECE" filter="url(#f1v93pot69apjg)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="178" x="278" y="519"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="278" x2="456" y1="545.9395" y2="545.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="158" x="288" y="537.5625">MAQUINA_DISPONIBLE</text><rect fill="#FEFECE" filter="url(#f1v93pot69apjg)" height="262.9395" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="722" x="6" y="157"/><rect fill="#FFFFFF" height="230" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="716" x="9" y="186.9395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="6" x2="728" y1="183.9395" y2="183.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="118" x="308" y="175.5625">cancelarCompra()</text><polygon fill="#FEFECE" filter="url(#f1v93pot69apjg)" points="197,253.9395,209,265.9395,197,277.9395,185,265.9395,197,253.9395" style="stroke: #A80036; stroke-width: 1.5;"/><ellipse cx="197" cy="206.9395" fill="#000000" filter="url(#f1v93pot69apjg)" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><ellipse cx="197" cy="394.9395" fill="none" filter="url(#f1v93pot69apjg)" rx="10" ry="10" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="197.5" cy="395.4395" fill="#000000" rx="6" ry="6" style="stroke: none; stroke-width: 1.0;"/><!--MD5=[0a1ffce5342fde624e0328a72bf572b9]
+link *start*cancelarCompra to c--><path d="M197,217.0995 C197,225.5695 197,238.3495 197,248.5695 " fill="none" id="*start*cancelarCompra-&gt;c" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="197,253.6495,201,244.6495,197,248.6495,193,244.6495,197,253.6495" style="stroke: #008000; stroke-width: 1.0;"/><!--MD5=[7e7a5e6e68ec084ef013d118a2233b96]
+link c to *end*cancelarCompra--><path d="M187.32,268.4995 C149.93,274.5195 17,295.9395 17,295.9395 C17,295.9395 17,366.9395 17,366.9395 C17,366.9395 138.7,385.1895 181.96,391.6795 " fill="none" id="c-&gt;*end*cancelarCompra" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="187.07,392.4495,178.7644,387.1563,182.1255,391.7064,177.5755,395.0675,187.07,392.4495" style="stroke: #008000; stroke-width: 1.0;"/><path d="M22,300.9395 L22,357.9395 L347,357.9395 L347,310.9395 L337,300.9395 L22,300.9395 " fill="#FBFB77" filter="url(#f1v93pot69apjg)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M337,300.9395 L337,310.9395 L347,310.9395 L337,300.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="230" x="28" y="318.5332">[importe acumulado mayor que cero]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="28" y="334.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="194" x="85" y="334.2627">devuelve el importe acumulado</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="28" y="349.9922">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="247" x="85" y="349.9922">presenta mensaje de compra cancelada</text><!--MD5=[7e7a5e6e68ec084ef013d118a2233b96]
+link c to *end*cancelarCompra--><path d="M206.47,268.6695 C240.7,274.9095 356,295.9395 356,295.9395 C356,295.9395 356,366.9395 356,366.9395 C356,366.9395 252.21,384.5595 212.34,391.3295 " fill="none" id="c-&gt;*end*cancelarCompra-1" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="206.95,392.2495,216.4955,394.6751,211.8785,391.4066,215.1469,386.7896,206.95,392.2495" style="stroke: #008000; stroke-width: 1.0;"/><path d="M361,308.9395 L361,349.9395 L686,349.9395 L686,318.9395 L676,308.9395 L361,308.9395 " fill="#FBFB77" filter="url(#f1v93pot69apjg)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M676,308.9395 L676,318.9395 L686,318.9395 L676,308.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="150" x="367" y="326.5332">[sin importe acumulado]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="367" y="342.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="247" x="424" y="342.2627">presenta mensaje de compra cancelada</text><!--MD5=[25d93e437a2066cb87f7cedc909cccc7]
+link PRODUCTO_SELECCIONADO to cancelarCompra--><path d="M367,58.31 C367,80.63 367,115.62 367,151.59 " fill="none" id="PRODUCTO_SELECCIONADO-&gt;cancelarCompra" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="367,156.91,371,147.91,367,151.91,363,147.91,367,156.91" style="stroke: #008000; stroke-width: 1.0;"/><path d="M372,93 L372,118 L595,118 L595,103 L585,93 L372,93 " fill="#FBFB77" filter="url(#f1v93pot69apjg)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M585,93 L585,103 L595,103 L585,93 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="378" y="110.5938">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="148" x="432" y="110.5938">solicita cancelar compra</text><!--MD5=[3c98df3d1173606c794a461449907a55]
+link cancelarCompra to MAQUINA_DISPONIBLE--><path d="M367,420.33 C367,455.45 367,490.15 367,513.63 " fill="none" id="cancelarCompra-&gt;MAQUINA_DISPONIBLE" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="367,518.76,371,509.76,367,513.76,363,509.76,367,518.76" style="stroke: #008000; stroke-width: 1.0;"/><path d="M372,455 L372,480 L505,480 L505,465 L495,455 L372,455 " fill="#FBFB77" filter="url(#f1v93pot69apjg)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M495,455 L495,465 L505,465 L495,455 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="112" x="378" y="472.5938">compra cancelada</text><!--MD5=[0ef9c2957c44a47584c74d62f7a96999]
+@startuml cancelarCompra
+
+skinparam linetype polyline
+
+state PRODUCTO_SELECCIONADO
+state MAQUINA_DISPONIBLE
+
+PRODUCTO_SELECCIONADO -[#green]-> cancelarCompra
+note on link
+<b>Usuario</b> solicita cancelar compra
+end note
+
+state cancelarCompra as "cancelarCompra()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [importe acumulado mayor que cero]
+    <b>Sistema</b> devuelve el importe acumulado
+    <b>Sistema</b> presenta mensaje de compra cancelada
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [sin importe acumulado]
+    <b>Sistema</b> presenta mensaje de compra cancelada
+    end note
+}
+
+cancelarCompra -[#green]-> MAQUINA_DISPONIBLE
+note on link
+compra cancelada
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

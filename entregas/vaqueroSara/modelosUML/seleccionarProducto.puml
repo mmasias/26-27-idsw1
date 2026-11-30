@@ -1,0 +1,60 @@
+@startuml seleccionarProducto
+
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE
+state MAQUINA_DISPONIBLE_SALIDA as "MAQUINA_DISPONIBLE"
+state PRODUCTO_SELECCIONADO
+
+MAQUINA_DISPONIBLE -[#green]-> seleccionarProducto
+note on link
+<b>Usuario</b> solicita seleccionar producto
+end note
+
+state seleccionarProducto as "seleccionarProducto()" {
+
+    state " " as SolicitandoCodigo
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoCodigo
+    note on link
+    <b>Sistema</b> permite introducir código de posición
+    end note
+
+    SolicitandoCodigo -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce código de posición
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [código existente y posición con existencias]
+    <b>Sistema</b> presenta producto y precio
+    <b>Sistema</b> permite solicitar pagar en efectivo,
+    pagar contactless o cancelar compra
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [código inexistente]
+    <b>Sistema</b> presenta mensaje de código no válido
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [posición sin existencias]
+    <b>Sistema</b> presenta mensaje de producto agotado
+    end note
+}
+
+seleccionarProducto -[#green]-> PRODUCTO_SELECCIONADO
+note on link
+producto seleccionado
+end note
+
+seleccionarProducto -[#red]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+código no válido o producto agotado
+end note
+
+@enduml

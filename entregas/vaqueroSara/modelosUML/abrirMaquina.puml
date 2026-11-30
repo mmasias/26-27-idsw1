@@ -1,0 +1,63 @@
+@startuml abrirMaquina
+
+skinparam linetype polyline
+
+state MAQUINA_CERRADA
+state MAQUINA_CERRADA_SALIDA as "MAQUINA_CERRADA"
+state MAQUINA_ABIERTA
+
+MAQUINA_CERRADA -[#green]-> abrirMaquina
+note on link
+<b>Administrador</b> solicita abrir máquina
+end note
+
+state abrirMaquina as "abrirMaquina()" {
+
+    state " " as SolicitandoCodigo
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoCodigo
+    note on link
+    <b>Sistema</b> permite introducir código de acceso
+    end note
+
+    SolicitandoCodigo -[#green]-> c
+    note on link
+    <b>Administrador</b> introduce código de acceso
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [código válido]
+    <b>Sistema</b> permite el acceso al interior
+    <b>Sistema</b> presenta resumen de la máquina:
+    • existencias por posición
+    • recaudación
+    • cambio disponible
+    • errores pendientes
+    end note
+
+    c -[#red]-> SolicitandoCodigo
+    note on link
+    [código no válido y menos de 3 intentos]
+    <b>Sistema</b> presenta mensaje de código no válido
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [tercer código no válido]
+    <b>Sistema</b> presenta mensaje de acceso bloqueado
+    end note
+}
+
+abrirMaquina -[#green]-> MAQUINA_ABIERTA
+note on link
+máquina abierta
+end note
+
+abrirMaquina -[#red]-> MAQUINA_CERRADA_SALIDA
+note on link
+acceso bloqueado
+end note
+
+@enduml

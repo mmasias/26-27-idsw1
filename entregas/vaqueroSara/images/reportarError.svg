@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="869px" preserveAspectRatio="none" style="width:962px;height:869px;" version="1.1" viewBox="0 0 962 869" width="962px" zoomAndPan="magnify"><defs><filter height="300%" id="fiiux83okzqyk" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><rect fill="#FEFECE" filter="url(#fiiux83okzqyk)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="178" x="389" y="8"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="389" x2="567" y1="34.9395" y2="34.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="158" x="399" y="26.5625">MAQUINA_DISPONIBLE</text><rect fill="#FEFECE" filter="url(#fiiux83okzqyk)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="178" x="389" y="808"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="389" x2="567" y1="834.9395" y2="834.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="158" x="399" y="826.5625">MAQUINA_DISPONIBLE</text><rect fill="#FEFECE" filter="url(#fiiux83okzqyk)" height="551.9395" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="944" x="6" y="157"/><rect fill="#FFFFFF" height="519" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="938" x="9" y="186.9395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="6" x2="950" y1="183.9395" y2="183.9395"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="94" x="431" y="175.5625">reportarError()</text><rect fill="#FEFECE" filter="url(#fiiux83okzqyk)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="50" x="528" y="386.9395"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="528" x2="578" y1="413.8789" y2="413.8789"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="0" x="555" y="405.502"/><polygon fill="#FEFECE" filter="url(#fiiux83okzqyk)" points="362,551.4395,374,563.4395,362,575.4395,350,563.4395,362,551.4395" style="stroke: #A80036; stroke-width: 1.5;"/><ellipse cx="553" cy="206.9395" fill="#000000" filter="url(#fiiux83okzqyk)" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><ellipse cx="362" cy="683.9395" fill="none" filter="url(#fiiux83okzqyk)" rx="10" ry="10" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="362.5" cy="684.4395" fill="#000000" rx="6" ry="6" style="stroke: none; stroke-width: 1.0;"/><!--MD5=[558c8abf233a0fad75fda8d5ab1d8b5d]
+link *start*reportarError to SolicitandoDatos--><path d="M553,217.1895 C553,245.9395 553,334.6295 553,381.3895 " fill="none" id="*start*reportarError-&gt;SolicitandoDatos" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="553,386.5995,557,377.5995,553,381.5995,549,377.5995,553,386.5995" style="stroke: #008000; stroke-width: 1.0;"/><path d="M558,239.9395 L558,359.9395 L888,359.9395 L888,249.9395 L878,239.9395 L558,239.9395 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M878,239.9395 L878,249.9395 L888,249.9395 L878,239.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="564" y="257.5332">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="208" x="621" y="257.5332">permite seleccionar tipo de error:</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="155" x="564" y="273.2627">• producto no entregado</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="121" x="564" y="288.9922">• cobro sin entrega</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="133" x="564" y="304.7217">• cambio no devuelto</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="36" x="564" y="320.4512">• otro</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="564" y="336.1807">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="252" x="621" y="336.1807">permite introducir descripción (opcional)</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="564" y="351.9102">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="208" x="621" y="351.9102">permite solicitar enviar o cancelar</text><!--MD5=[7fb04e676ec0c354b204fe0e7d103390]
+link SolicitandoDatos to c--><path d="M527.92,422.2595 C494.63,434.6295 440,454.9395 440,454.9395 C440,454.9395 389.45,524.5995 369.74,551.7695 " fill="none" id="SolicitandoDatos-&gt;c" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="366.65,556.0395,375.1806,551.1171,369.5926,551.997,368.7126,546.409,366.65,556.0395" style="stroke: #008000; stroke-width: 1.0;"/><path d="M445,459.9395 L445,516.9395 L721,516.9395 L721,469.9395 L711,459.9395 L445,459.9395 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M711,459.9395 L711,469.9395 L721,469.9395 L711,459.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="451" y="477.5332">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="148" x="505" y="477.5332">selecciona tipo de error</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="451" y="493.2627">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="201" x="505" y="493.2627">introduce descripción (opcional)</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="451" y="508.9922">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="84" x="505" y="508.9922">solicita enviar</text><!--MD5=[b1aa1b9a6c61daad10376c9921fb91a2]
+link c to *end*reportarError--><path d="M352.05,565.4895 C295.48,571.4795 17,600.9395 17,600.9395 C17,600.9395 17,655.9395 17,655.9395 C17,655.9395 280.46,676.5595 346.92,681.7595 " fill="none" id="c-&gt;*end*reportarError" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="352.05,682.1595,343.3853,677.4772,347.0649,681.7738,342.7683,685.4533,352.05,682.1595" style="stroke: #008000; stroke-width: 1.0;"/><path d="M22,605.9395 L22,646.9395 L331,646.9395 L331,615.9395 L321,605.9395 L22,605.9395 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M321,605.9395 L321,615.9395 L331,615.9395 L321,605.9395 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="174" x="28" y="623.5332">[tipo de error seleccionado]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="28" y="639.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="231" x="85" y="639.2627">presenta mensaje de error reportado</text><!--MD5=[b1aa1b9a6c61daad10376c9921fb91a2]
+link c to *end*reportarError--><path d="M362,575.7995 C362,597.4695 362,644.6495 362,668.5095 " fill="none" id="c-&gt;*end*reportarError-1" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="362,673.7695,366,664.7695,362,668.7695,358,664.7695,362,673.7695" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M367,605.9395 L367,646.9395 L720,646.9395 L720,615.9395 L710,605.9395 L367,605.9395 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M710,605.9395 L710,615.9395 L720,615.9395 L710,605.9395 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="172" x="373" y="623.5332">[tipo "otro" sin descripción]</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="373" y="639.2627">Sistema</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="275" x="430" y="639.2627">presenta mensaje de descripción obligatoria</text><!--MD5=[be3778ffe755bd4d539631dc8d591746]
+link SolicitandoDatos to *end*reportarError--><path d="M578.36,418.9595 C627.3,430.5695 730,454.9395 730,454.9395 C730,454.9395 730,655.9395 730,655.9395 C730,655.9395 447.75,676.6495 377.63,681.7895 " fill="none" id="SolicitandoDatos-&gt;*end*reportarError" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="372.23,682.1895,381.4928,685.5362,377.2172,681.8322,380.9212,677.5566,372.23,682.1895" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M735,548.9395 L735,573.9395 L908,573.9395 L908,558.9395 L898,548.9395 L735,548.9395 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M898,548.9395 L898,558.9395 L908,558.9395 L898,548.9395 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="741" y="566.5332">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="98" x="795" y="566.5332">solicita cancelar</text><!--MD5=[f820e32f7374abd789687dbdbc9fc0ea]
+link MAQUINA_DISPONIBLE to reportarError--><path d="M478,58 C478,79.31 478,113.01 478,151.65 " fill="none" id="MAQUINA_DISPONIBLE-&gt;reportarError" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="478,156.88,482,147.88,478,151.88,474,147.88,478,156.88" style="stroke: #008000; stroke-width: 1.0;"/><path d="M483,93 L483,118 L689,118 L689,103 L679,93 L483,93 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M679,93 L679,103 L689,103 L679,93 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="489" y="110.5938">Usuario</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="131" x="543" y="110.5938">solicita reportar error</text><!--MD5=[85c4a628b95f618b972feacf5c935681]
+link reportarError to MAQUINA_DISPONIBLE_SALIDA--><path d="M397.7,709.2 C392.33,727.6 389,739 389,739 C389,739 389,778 389,778 C389,778 411.4,791.59 433.73,805.14 " fill="none" id="reportarError-&gt;MAQUINA_DISPONIBLE_SALIDA" style="stroke: #008000; stroke-width: 1.0;"/><polygon fill="#008000" points="438.19,807.84,432.57,799.752,433.9152,805.2466,428.4206,806.5917,438.19,807.84" style="stroke: #008000; stroke-width: 1.0;"/><path d="M394,744 L394,769 L513,769 L513,754 L503,744 L394,744 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #008000; stroke-width: 1.0;"/><path d="M503,744 L503,754 L513,754 L503,744 " fill="#FBFB77" style="stroke: #008000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="98" x="400" y="761.5938">error registrado</text><!--MD5=[85c4a628b95f618b972feacf5c935681]
+link reportarError to MAQUINA_DISPONIBLE_SALIDA--><path d="M521.31,709.2 C524.21,727.6 526,739 526,739 C526,739 526,778 526,778 C526,778 514.71,790.7 503.08,803.78 " fill="none" id="reportarError-&gt;MAQUINA_DISPONIBLE_SALIDA-1" style="stroke: #FF0000; stroke-width: 1.0;"/><polygon fill="#FF0000" points="499.47,807.84,508.4476,803.7899,502.7998,804.1101,502.4797,798.4623,499.47,807.84" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M531,744 L531,769 L625,769 L625,754 L615,744 L531,744 " fill="#FBFB77" filter="url(#fiiux83okzqyk)" style="stroke: #FF0000; stroke-width: 1.0;"/><path d="M615,744 L615,754 L625,754 L615,744 " fill="#FBFB77" style="stroke: #FF0000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="73" x="537" y="761.5938">sin cambios</text><!--MD5=[f1e3ceb2da7d759dc6f7e082c9ac30ed]
+@startuml reportarError
+
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE
+state MAQUINA_DISPONIBLE_SALIDA as "MAQUINA_DISPONIBLE"
+
+MAQUINA_DISPONIBLE -[#green]-> reportarError
+note on link
+<b>Usuario</b> solicita reportar error
+end note
+
+state reportarError as "reportarError()" {
+
+    state " " as SolicitandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> permite seleccionar tipo de error:
+    • producto no entregado
+    • cobro sin entrega
+    • cambio no devuelto
+    • otro
+    <b>Sistema</b> permite introducir descripción (opcional)
+    <b>Sistema</b> permite solicitar enviar o cancelar
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Usuario</b> selecciona tipo de error
+    <b>Usuario</b> introduce descripción (opcional)
+    <b>Usuario</b> solicita enviar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [tipo de error seleccionado]
+    <b>Sistema</b> presenta mensaje de error reportado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [tipo "otro" sin descripción]
+    <b>Sistema</b> presenta mensaje de descripción obligatoria
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar
+    end note
+}
+
+reportarError -[#green]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+error registrado
+end note
+
+reportarError -[#red]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

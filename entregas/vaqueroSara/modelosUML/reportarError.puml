@@ -1,0 +1,64 @@
+@startuml reportarError
+
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE
+state MAQUINA_DISPONIBLE_SALIDA as "MAQUINA_DISPONIBLE"
+
+MAQUINA_DISPONIBLE -[#green]-> reportarError
+note on link
+<b>Usuario</b> solicita reportar error
+end note
+
+state reportarError as "reportarError()" {
+
+    state " " as SolicitandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> permite seleccionar tipo de error:
+    • producto no entregado
+    • cobro sin entrega
+    • cambio no devuelto
+    • otro
+    <b>Sistema</b> permite introducir descripción (opcional)
+    <b>Sistema</b> permite solicitar enviar o cancelar
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Usuario</b> selecciona tipo de error
+    <b>Usuario</b> introduce descripción (opcional)
+    <b>Usuario</b> solicita enviar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [tipo de error seleccionado]
+    <b>Sistema</b> presenta mensaje de error reportado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [tipo "otro" sin descripción]
+    <b>Sistema</b> presenta mensaje de descripción obligatoria
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar
+    end note
+}
+
+reportarError -[#green]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+error registrado
+end note
+
+reportarError -[#red]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml

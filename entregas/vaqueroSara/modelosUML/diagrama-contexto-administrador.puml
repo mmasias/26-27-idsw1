@@ -1,0 +1,17 @@
+@startuml diagrama-contexto-administrador
+
+left to right direction
+skinparam linetype polyline
+
+state "MAQUINA_CERRADA" as Cerrada
+state "MAQUINA_ABIERTA" as Abierta
+
+[*] --> Cerrada
+
+Cerrada --> Abierta : abrirMaquina()
+
+Abierta --> Abierta : reponerInventario()\nreponerCambio()\nrecaudarEfectivo()\neditarPrecios()\nresolverErrores()
+
+Abierta --> Cerrada : cerrarMaquina()
+
+@enduml

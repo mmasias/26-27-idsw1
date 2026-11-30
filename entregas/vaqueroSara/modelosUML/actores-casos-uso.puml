@@ -1,0 +1,56 @@
+@startuml actores-casos-uso
+
+left to right direction
+
+actor Usuario as usuario
+actor Administrador as admin
+
+rectangle "Máquina expendedora" {
+
+    package "Compra" {
+        usecase seleccionarProducto as "seleccionarProducto()"
+        usecase pagarProducto as "//pagarProducto()//"
+        usecase pagarEnEfectivo as "pagarEnEfectivo()"
+        usecase pagarContactless as "pagarContactless()"
+        usecase cancelarCompra as "cancelarCompra()"
+    }
+
+    package "Incidencias" {
+        usecase reportarError as "reportarError()"
+        usecase resolverErrores as "resolverErrores()"
+    }
+
+    package "Mantenimiento" {
+        usecase abrirMaquina as "abrirMaquina()"
+        usecase reponerInventario as "reponerInventario()"
+        usecase reponerCambio as "reponerCambio()"
+        usecase recaudarEfectivo as "recaudarEfectivo()"
+        usecase editarPrecios as "editarPrecios()"
+        usecase cerrarMaquina as "cerrarMaquina()"
+    }
+}
+
+actor PasarelaPago as pasarela
+
+usuario --> seleccionarProducto
+usuario --> pagarProducto
+usuario --> cancelarCompra
+usuario --> reportarError
+
+pagarProducto <|-- pagarEnEfectivo
+pagarProducto <|-- pagarContactless
+
+pagarContactless --> pasarela
+
+cancelarCompra .> pagarEnEfectivo : <<extend>>
+cancelarCompra .> pagarContactless : <<extend>>
+
+admin --> abrirMaquina
+admin --> reponerInventario
+admin --> reponerCambio
+admin --> recaudarEfectivo
+admin --> editarPrecios
+admin --> resolverErrores
+admin --> cerrarMaquina
+
+@enduml

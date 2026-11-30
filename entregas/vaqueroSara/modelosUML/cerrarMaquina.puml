@@ -1,0 +1,47 @@
+@startuml cerrarMaquina
+
+skinparam linetype polyline
+
+state MAQUINA_ABIERTA
+state MAQUINA_ABIERTA_SALIDA as "MAQUINA_ABIERTA"
+state MAQUINA_CERRADA
+
+MAQUINA_ABIERTA -[#green]-> cerrarMaquina
+note on link
+<b>Administrador</b> solicita cerrar máquina
+end note
+
+state cerrarMaquina as "cerrarMaquina()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [puerta cerrada]
+    <b>Sistema</b> presenta resumen de la sesión:
+    • unidades repuestas
+    • cambio repuesto
+    • importe recaudado
+    • errores resueltos
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [puerta abierta]
+    <b>Sistema</b> presenta mensaje de puerta abierta
+    end note
+}
+
+cerrarMaquina -[#green]-> MAQUINA_CERRADA
+note on link
+máquina disponible para los usuarios
+end note
+
+cerrarMaquina -[#red]-> MAQUINA_ABIERTA_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml

@@ -1,0 +1,55 @@
+@startuml recaudarEfectivo
+
+skinparam linetype polyline
+
+state MAQUINA_ABIERTA
+state MAQUINA_ABIERTA_SALIDA as "MAQUINA_ABIERTA"
+
+MAQUINA_ABIERTA -[#green]-> recaudarEfectivo
+note on link
+<b>Administrador</b> solicita recaudar efectivo
+end note
+
+state recaudarEfectivo as "recaudarEfectivo()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [recaudación mayor que cero]
+    <b>Sistema</b> presenta importe de la recaudación
+    <b>Sistema</b> permite solicitar confirmar recaudación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [recaudación igual a cero]
+    <b>Sistema</b> presenta mensaje de no hay efectivo que recaudar
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar recaudación
+    <b>Sistema</b> presenta importe recaudado y recaudación a cero
+    end note
+
+    SolicitandoConfirmacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+recaudarEfectivo -[#green]-> MAQUINA_ABIERTA_SALIDA
+note on link
+efectivo recaudado
+end note
+
+recaudarEfectivo -[#red]-> MAQUINA_ABIERTA_SALIDA
+note on link
+sin cambios
+end note
+
+@enduml
