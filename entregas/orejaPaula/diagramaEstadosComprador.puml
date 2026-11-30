@@ -1,44 +1,90 @@
 @startuml
 
-title Diagrama de estados - Máquina expendedora
+title Diagrama de estados - comprarProducto()
+
+top to bottom direction
 
 hide empty description
 
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F8F8F8
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+skinparam noteBackgroundColor #FFF2A8
+skinparam noteBorderColor #B5A642
+skinparam shadowing false
+skinparam nodesep 25
+skinparam ranksep 40
+
 state "Saldo" as Saldo
 state "Saldo validado" as Validado
-state "Producto seleccionado" as Producto
-state "Comprobando saldo suficiente" as Comprobacion
-state "Dispensando producto" as Dispensa
-state "Devolviendo saldo sobrante" as Cambio
-state "Compra cancelada" as Cancelada
-state "Devolviendo saldo completo" as Devolucion
 state "Máquina bloqueada" as Bloqueada
 
-[*] --> Saldo
+[*] -down-> Saldo
 
-Saldo --> Validado : [Saldo válido]
+Saldo -down-> Validado : [Saldo válido]
 Saldo --> Saldo : [Saldo no válido]
 
-Validado --> Producto : Seleccionar producto
+state "comprarProducto()" as Compra {
 
-Producto --> Producto : Cambiar producto\n[Cambio permitido]
+    state "Esperando selección" as Esperando
+    state "Producto seleccionado" as Producto
+    state "Comprobando saldo suficiente" as Comprobacion
+    state "Dispensando producto" as Dispensa
+    state "Devolviendo saldo sobrante" as Cambio
+    state "Compra cancelada" as Cancelada
+    state "Devolviendo saldo completo" as Devolucion
 
-Producto --> Bloqueada : Cambiar producto\n[Tarjeta y precio inferior]
+    [*] -down-> Esperando
 
-Producto --> Comprobacion : Confirmar selección
+    Esperando -down-> Producto : Comprador selecciona producto
 
-Comprobacion --> Validado : [Saldo insuficiente]
-Comprobacion --> Dispensa : [Saldo suficiente]
+    Producto --> Producto : Comprador cambia producto\n[Cambio permitido]
 
-Dispensa --> Cambio : [Saldo sobrante > 0]
-Dispensa --> Saldo : [Sin saldo sobrante]
+    Producto -down-> Comprobacion : Comprador confirma selección
 
-Cambio --> Saldo : Cambio devuelto
+    Comprobacion -up-> Esperando : [Saldo insuficiente]
 
-Validado --> Cancelada : Pulsar cancelar
-Producto --> Cancelada : Pulsar cancelar
+    Comprobacion -down-> Dispensa : [Saldo suficiente]
 
-Cancelada --> Devolucion
-Devolucion --> Saldo : Saldo devuelto
+    Dispensa -down-> Cambio : [Saldo sobrante > 0]
+
+    Dispensa --> [*] : [Sin saldo sobrante]
+
+    Cambio -down-> [*] : Sistema devuelve cambio
+
+    Esperando -left-> Cancelada : Comprador pulsa cancelar
+
+    Producto -left-> Cancelada : Comprador pulsa cancelar
+
+    Cancelada -down-> Devolucion
+
+    Devolucion -down-> [*] : Sistema devuelve saldo
+
+    note right of Producto
+        Pago con tarjeta:
+        Mismo precio: cambio permitido.
+        Menor precio: máquina bloqueada.
+    end note
+
+    note right of Cambio
+        Se devuelve todo el saldo sobrante.
+        Solo un producto por operación.
+    end note
+}
+
+Validado -down-> Compra
+
+Producto -right-> Bloqueada : Cambiar producto\n[Tarjeta y precio inferior]
+
+Compra -up-> Saldo : Sistema restablece saldo a cero
+
+note right of Saldo
+    Introducir dinero queda fuera
+    del caso de uso.
+    Sin saldo válido no comienza
+    la compra.
+end note
 
 @enduml
