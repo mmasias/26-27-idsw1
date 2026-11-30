@@ -1,0 +1,48 @@
+@startuml
+title Diagrama de estados - Caso de uso Comprar producto
+
+hide empty description
+
+state "Seleccionando producto" as S
+state "Comprobando disponibilidad" as C
+state "Esperando pago" as P
+state "Validando pago" as V
+state "Dispensando producto" as D
+state "Devolviendo cambio" as DC
+state "Devolviendo importe" as DI
+state "Esperando recogida" as R
+state "Compra completada" as F
+state "Compra cancelada" as X
+state "Compra fallida" as I
+
+[*] --> S
+
+S --> C : seleccionarProducto()
+C --> S : [producto agotado]
+C --> P : [producto disponible]
+
+P --> V : realizarPago()
+V --> P : [pago insuficiente o rechazado]
+V --> D : [pago aceptado]
+
+D --> DC : entregaConfirmada() [sobra saldo]
+D --> R : entregaConfirmada() [sin cambio]
+DC --> R : cambioDevuelto()
+
+R --> F : recogerProducto()
+
+S --> X : cancelarCompra()
+P --> X : cancelarCompra() [sin saldo]
+P --> DI : cancelarCompra() [con saldo]
+
+D --> DI : falloDispensacion()
+
+DI --> X : devolucionCorrecta() [cancelacion]
+DI --> I : devolucionCorrecta() [fallo dispensacion]
+DI --> I : errorDevolucion()
+
+F --> [*]
+X --> [*]
+I --> [*]
+
+@enduml
