@@ -1,0 +1,41 @@
+@startuml
+top to bottom direction
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 35
+skinparam ranksep 55
+
+skinparam rectangle {
+  FontStyle bold
+}
+
+skinparam arrow {
+  FontSize 11
+}
+
+actor Comprador
+
+rectangle "Máquina Expendedora" {
+  usecase "comprarProducto()" as CU1
+
+  usecase "seleccionarProducto()" as INC1
+  usecase "cancelarPedido()" as EXT2
+  usecase "recogerProducto()" as INC3
+  usecase "realizarPago()" as INC2
+
+  usecase "borrarSeleccion()" as EXT1
+  usecase "recibirDevolucion()" as EXT3
+}
+
+Comprador -- CU1
+
+CU1 ..> INC1 : <<include>>
+CU1 <.. EXT2 : <<extend>>
+CU1 ..> INC3 : <<include>>
+CU1 ..> INC2 : <<include>>
+
+INC1 <.. EXT1 : <<extend>>
+INC2 <.. EXT3 : <<extend>>
+@enduml
