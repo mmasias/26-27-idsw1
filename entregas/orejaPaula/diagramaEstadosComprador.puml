@@ -1,0 +1,90 @@
+@startuml
+
+title Diagrama de estados - comprarProducto()
+
+top to bottom direction
+
+hide empty description
+
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F8F8F8
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+skinparam noteBackgroundColor #FFF2A8
+skinparam noteBorderColor #B5A642
+skinparam shadowing false
+skinparam nodesep 25
+skinparam ranksep 40
+
+state "Saldo" as Saldo
+state "Saldo validado" as Validado
+state "Máquina bloqueada" as Bloqueada
+
+[*] -down-> Saldo
+
+Saldo -down-> Validado : [Saldo válido]
+Saldo --> Saldo : [Saldo no válido]
+
+state "comprarProducto()" as Compra {
+
+    state "Esperando selección" as Esperando
+    state "Producto seleccionado" as Producto
+    state "Comprobando saldo suficiente" as Comprobacion
+    state "Dispensando producto" as Dispensa
+    state "Devolviendo saldo sobrante" as Cambio
+    state "Compra cancelada" as Cancelada
+    state "Devolviendo saldo completo" as Devolucion
+
+    [*] -down-> Esperando
+
+    Esperando -down-> Producto : Comprador selecciona producto
+
+    Producto --> Producto : Comprador cambia producto\n[Cambio permitido]
+
+    Producto -down-> Comprobacion : Comprador confirma selección
+
+    Comprobacion -up-> Esperando : [Saldo insuficiente]
+
+    Comprobacion -down-> Dispensa : [Saldo suficiente]
+
+    Dispensa -down-> Cambio : [Saldo sobrante > 0]
+
+    Dispensa --> [*] : [Sin saldo sobrante]
+
+    Cambio -down-> [*] : Sistema devuelve cambio
+
+    Esperando -left-> Cancelada : Comprador pulsa cancelar
+
+    Producto -left-> Cancelada : Comprador pulsa cancelar
+
+    Cancelada -down-> Devolucion
+
+    Devolucion -down-> [*] : Sistema devuelve saldo
+
+    note right of Producto
+        Pago con tarjeta:
+        Mismo precio: cambio permitido.
+        Menor precio: máquina bloqueada.
+    end note
+
+    note right of Cambio
+        Se devuelve todo el saldo sobrante.
+        Solo un producto por operación.
+    end note
+}
+
+Validado -down-> Compra
+
+Producto -right-> Bloqueada : Cambiar producto\n[Tarjeta y precio inferior]
+
+Compra -up-> Saldo : Sistema restablece saldo a cero
+
+note right of Saldo
+    Introducir dinero queda fuera
+    del caso de uso.
+    Sin saldo válido no comienza
+    la compra.
+end note
+
+@enduml
