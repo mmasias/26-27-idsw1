@@ -1,0 +1,26 @@
+@startuml consultarPrecios
+
+skinparam linetype polyline
+
+state consultarPrecios as "consultarPrecios()" {
+
+    state " " as MostrandoListado
+
+    [*] -[#green]-> MostrandoListado
+    note on link
+    <b>Reponedor</b> solicita listado de precios
+    <b>Sistema</b> muestra todos los productos con su código y precio
+    end note
+
+    MostrandoListado -[#green]-> [*]
+    note on link
+    <b>Reponedor</b> cierra la consulta
+    end note
+}
+
+consultarPrecios -[#green]-> MODO_REPONEDOR
+note on link
+volverMenu()
+end note
+
+@enduml

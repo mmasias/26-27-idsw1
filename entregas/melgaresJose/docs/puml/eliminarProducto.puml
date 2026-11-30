@@ -1,0 +1,38 @@
+@startuml eliminarProducto
+
+skinparam linetype polyline
+
+state eliminarProducto as "eliminarProducto()" {
+
+    state " " as SeleccionandoProducto
+    state " " as ConfirmandoBaja
+
+    [*] -[#green]-> SeleccionandoProducto
+    note on link
+    <b>Reponedor</b> solicita eliminar producto
+    end note
+
+    SeleccionandoProducto -[#green]-> ConfirmandoBaja
+    note on link
+    <b>Reponedor</b> selecciona producto
+    <b>Sistema</b> solicita confirmación
+    end note
+
+    ConfirmandoBaja -[#green]-> [*]
+    note on link
+    <b>Reponedor</b> confirma eliminación
+    <b>Sistema</b> elimina el producto
+    end note
+
+    ConfirmandoBaja -[#red]-> [*]
+    note on link
+    <b>Reponedor</b> cancela operación
+    end note
+}
+
+eliminarProducto -[#green]-> MODO_REPONEDOR
+note on link
+volverMenu()
+end note
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml verHistorialCompras
+
+skinparam linetype polyline
+
+state verHistorialCompras as "verHistorialCompras()" {
+
+    state " " as MostrandoHistorial
+
+    [*] -[#green]-> MostrandoHistorial
+    note on link
+    <b>Reponedor</b> solicita historial de compras
+    <b>Sistema</b> muestra registro de ventas:
+    • Fecha y hora
+    • Producto vendido
+    • Importe cobrado
+    end note
+
+    MostrandoHistorial -[#green]-> MostrandoHistorial
+    note on link
+    <b>Reponedor</b> filtra por fecha o producto
+    <b>Sistema</b> actualiza listado filtrado
+    end note
+
+    MostrandoHistorial -[#green]-> [*]
+    note on link
+    <b>Reponedor</b> cierra el historial
+    end note
+}
+
+verHistorialCompras -[#green]-> MODO_REPONEDOR
+note on link
+volverMenu()
+end note
+
+@enduml
