@@ -1,0 +1,137 @@
+@startuml
+title Máquina expendedora · Detalle del caso de uso comprar()
+
+hide empty description
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F2F2F2
+skinparam stateBorderColor #808080
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #999999
+skinparam ArrowFontSize 11
+
+legend
+  | Color | Significado |
+  | <color:green>Verde</color> | La compra avanza hacia la entrega del producto. |
+  | <color:blue>Azul</color> | El comprador retrocede o abandona la compra. |
+  | <color:red>Rojo</color> | La máquina detecta un error o un impedimento. |
+endlegend
+
+state "MÁQUINA DISPONIBLE" as DisponibleAntes
+
+state "comprar()" as Comprar {
+
+  state "Elección del método de pago\nEfectivo por defecto" as Metodo
+  state "Selección de producto\ncon efectivo" as SeleccionEfectivo
+  state "Selección de producto\ncon tarjeta" as SeleccionTarjeta
+  state "Pendiente de efectivo" as Efectivo
+  state "Pendiente de tarjeta" as Tarjeta
+  state "Pago autorizado\nPendiente de repetir la selección" as Repetir
+  state "Producto disponible\npara recoger" as Recogida
+
+  state " " as EvaluarCredito <<choice>>
+  state " " as EvaluarCambio <<choice>>
+  state " " as EvaluarTarjeta <<choice>>
+  state " " as EvaluarEntrega <<choice>>
+
+  [*] -[#green]-> Metodo
+
+  ' El comprador elige cómo continuar desde la pantalla inicial.
+  Metodo -[#green]-> SeleccionEfectivo : Comprador elige efectivo
+  Metodo -[#green]-> SeleccionTarjeta : Comprador elige tarjeta
+  Metodo -[#green]-> Efectivo : Comprador selecciona un producto
+  note on link
+    **Sistema** aplica el efectivo por defecto
+    y muestra el precio del producto.
+  end note
+
+  SeleccionEfectivo -[#green]-> Efectivo : Comprador selecciona un producto
+  SeleccionTarjeta -[#green]-> Tarjeta : Comprador selecciona un producto
+
+  ' Para cambiar a tarjeta hay que volver al método de pago.
+  Efectivo -[#blue]-> Metodo : Comprador solicita volver atrás
+  note on link
+    **Sistema** descarta la selección y devuelve
+    el efectivo introducido, si lo hay.
+    El comprador vuelve a elegir cómo pagar.
+  end note
+
+  ' Pago en efectivo.
+  Efectivo -[#green]-> EvaluarCredito : Comprador introduce una moneda
+
+  EvaluarCredito -[#green]-> Efectivo : [crédito inferior al precio]
+  note on link
+    **Sistema** muestra cuánto falta.
+    El comprador puede introducir otra moneda.
+  end note
+
+  EvaluarCredito -[#green]-> EvaluarCambio : [crédito igual o superior al precio]
+
+  EvaluarCambio -[#green]-> EvaluarEntrega : [importe exacto o cambio disponible]
+  note on link
+    **Sistema** intenta dispensar el producto
+    y comprueba si ha llegado a la bandeja.
+  end note
+
+  EvaluarCambio -[#red]-> Efectivo : [debe devolver cambio y no dispone de él]
+  note on link
+    **Sistema** devuelve todo el crédito
+    y solicita el importe exacto.
+  end note
+
+  ' Pago con tarjeta.
+  Tarjeta -[#green]-> EvaluarTarjeta : Comprador presenta la tarjeta
+
+  EvaluarTarjeta -[#red]-> Tarjeta : [pago rechazado]
+  note on link
+    **Sistema** informa del rechazo
+    y permite reintentar el pago.
+  end note
+
+  EvaluarTarjeta -[#green]-> Repetir : [pago autorizado]
+  note on link
+    **Sistema** solicita seleccionar
+    de nuevo el mismo producto.
+  end note
+
+  Repetir -[#green]-> EvaluarEntrega : Comprador vuelve a seleccionar el mismo producto
+  note on link
+    **Sistema** intenta dispensar el producto
+    y comprueba si ha llegado a la bandeja.
+  end note
+
+  ' Ambas formas de pago llegan a la misma comprobación de entrega.
+  EvaluarEntrega -[#green]-> Recogida : [producto entregado]
+  note on link
+    **Sistema** registra la venta y devuelve
+    el cambio en efectivo, si corresponde.
+  end note
+
+  Recogida -[#green]-> [*] : Comprador recoge el producto
+
+  EvaluarEntrega -[#red]-> [*] : [fallo de entrega confirmado]
+  note on link
+    **Sistema** informa de que el producto no ha salido
+    y registra la incidencia.
+    En efectivo, devuelve todo el importe introducido.
+    Con tarjeta, solicita anular la autorización
+    o reembolsar el cargo si ya se efectuó.
+  end note
+
+  Metodo -[#blue]-> [*] : Comprador cancela la compra
+  Efectivo -[#blue]-> [*] : Comprador cancela / Sistema devuelve el crédito
+  Tarjeta -[#blue]-> [*] : Comprador cancela antes de la autorización
+}
+
+state "MÁQUINA DISPONIBLE" as DisponibleDespues
+
+DisponibleAntes -[#green]-> Comprar
+note on link
+  **Comprador** inicia una compra.
+end note
+
+Comprar -[#green]-> DisponibleDespues : [compra completada]
+Comprar -[#blue]-> DisponibleDespues : [compra cancelada]
+Comprar -[#red]-> DisponibleDespues : [compra finalizada sin entrega]
+
+@enduml
