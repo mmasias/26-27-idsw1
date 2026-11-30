@@ -14,7 +14,7 @@ Haz clic en cualquiera de las secciones para acceder directamente a su contenido
 | **1. Contexto y Actores** | `contexto_actores/` | [📄 Ver contexto y actores](./contexto_actores) |
 | **2. Casos de Uso (Especificación)** | `casos_de_uso/` | [📋 Ver casos de uso detallados](./Casos_De_Uso) |
 | **3. Diagramas (Código UML)** | `diagramas/` | [💻 Ver código PlantUML](./Diagramas) |
-| **4. Imágenes (SVG / PNG)** | `imagenes/` | [🖼️ Ver carpeta de imágenes](./imagenes) |
+| **4. Imágenes (SVG / PNG)** | `imagenes/` | [🖼️ Ver carpeta de imágenes](./Imagenes) |
 
 ---
 
