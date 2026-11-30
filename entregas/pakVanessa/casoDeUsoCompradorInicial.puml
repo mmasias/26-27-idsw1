@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+actor Comprador as C
+rectangle "Máquina expendedora" {
+ usecase "Comprar producto" as Compra
+ usecase "Consultar producto" as Producto
+ usecase "Consultar precio" as Precio
+ usecase "Comprobar stock" as Stock
+ usecase "Realizar pago" as Pago
+ usecase "Cancelar compra" as Cancelar
+ usecase "Entregar producto" as Entrega
+ usecase "Devolver cambio" as Cambio
+}
+C -- Compra
+C -- Producto
+C -- Precio
+C -- Cancelar
+Compra ..> Stock : <<include>>
+Compra ..> Pago : <<include>>
+Compra ..> Entrega : <<include>>
+Cancelar ..> Compra : <<extend>>
+Cambio ..> Compra : <<extend>>
+@enduml
