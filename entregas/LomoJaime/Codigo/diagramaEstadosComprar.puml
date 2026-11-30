@@ -1,0 +1,99 @@
+@startuml comprar-estados
+
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE
+state MAQUINA_DISPONIBLE_SALIDA as "MAQUINA_DISPONIBLE"
+
+MAQUINA_DISPONIBLE -[#green]-> comprar
+note on link
+[saldo disponible]
+<b>Comprador</b> introduce código de producto
+end note
+
+state comprar as "comprar()" {
+
+    state cProducto <<choice>>
+    state cSaldo <<choice>>
+    state cCambio <<choice>>
+    state cEntrega <<choice>>
+
+    [*] -[#green]-> cProducto
+
+    cProducto -[#red]-> [*]
+    note on link
+    [código inexistente o producto agotado]
+    <b>Sistema</b> presenta mensaje de producto no disponible
+    end note
+
+    cProducto -[#green]-> cSaldo
+    note on link
+    [producto disponible]
+    end note
+
+    cSaldo -[#red]-> [*]
+    note on link
+    [saldo en efectivo y precio mayor que el saldo]
+    <b>Sistema</b> presenta el importe que falta
+    end note
+
+    cSaldo -[#red]-> [*]
+    note on link
+    [saldo de tarjeta y precio distinto del saldo]
+    <b>Sistema</b> presenta mensaje de elegir un producto de ese precio
+    end note
+
+    cSaldo -[#green]-> cCambio
+    note on link
+    [saldo en efectivo y precio no mayor que el saldo]
+    end note
+
+    cSaldo -[#green]-> cEntrega
+    note on link
+    [saldo de tarjeta y precio igual al saldo]
+    <b>Sistema</b> entrega el producto
+    end note
+
+    cCambio -[#red]-> [*]
+    note on link
+    [cambio no disponible]
+    <b>Sistema</b> presenta mensaje de cambio no disponible
+    end note
+
+    cCambio -[#green]-> cEntrega
+    note on link
+    [precio igual al saldo, o cambio disponible]
+    <b>Sistema</b> entrega el producto
+    end note
+
+    cEntrega -[#green]-> [*]
+    note on link
+    [producto entregado]
+    <b>Sistema</b> devuelve el cambio, si el saldo es en efectivo
+    <b>Sistema</b> cobra el saldo, si es de tarjeta
+    <b>Sistema</b> presenta como saldo las monedas retenidas, si las hay (**)
+    end note
+
+    cEntrega -[#red]-> [*]
+    note on link
+    [producto no entregado]
+    <b>Sistema</b> presenta mensaje de incidencia en la entrega
+    end note
+}
+
+comprar -[#green]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+venta realizada
+end note
+
+comprar -[#red]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+sin venta, el saldo se mantiene
+end note
+
+legend right
+(**) Supuesto: tras una venta con tarjeta, las monedas
+retenidas pasan a ser el nuevo saldo.
+endlegend
+
+@enduml
