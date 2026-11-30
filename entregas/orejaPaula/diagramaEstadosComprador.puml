@@ -1,0 +1,44 @@
+@startuml
+
+title Diagrama de estados - Máquina expendedora
+
+hide empty description
+
+state "Saldo" as Saldo
+state "Saldo validado" as Validado
+state "Producto seleccionado" as Producto
+state "Comprobando saldo suficiente" as Comprobacion
+state "Dispensando producto" as Dispensa
+state "Devolviendo saldo sobrante" as Cambio
+state "Compra cancelada" as Cancelada
+state "Devolviendo saldo completo" as Devolucion
+state "Máquina bloqueada" as Bloqueada
+
+[*] --> Saldo
+
+Saldo --> Validado : [Saldo válido]
+Saldo --> Saldo : [Saldo no válido]
+
+Validado --> Producto : Seleccionar producto
+
+Producto --> Producto : Cambiar producto\n[Cambio permitido]
+
+Producto --> Bloqueada : Cambiar producto\n[Tarjeta y precio inferior]
+
+Producto --> Comprobacion : Confirmar selección
+
+Comprobacion --> Validado : [Saldo insuficiente]
+Comprobacion --> Dispensa : [Saldo suficiente]
+
+Dispensa --> Cambio : [Saldo sobrante > 0]
+Dispensa --> Saldo : [Sin saldo sobrante]
+
+Cambio --> Saldo : Cambio devuelto
+
+Validado --> Cancelada : Pulsar cancelar
+Producto --> Cancelada : Pulsar cancelar
+
+Cancelada --> Devolucion
+Devolucion --> Saldo : Saldo devuelto
+
+@enduml
