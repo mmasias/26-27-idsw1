@@ -1,0 +1,159 @@
+@startuml comprar
+
+skinparam linetype polyline
+
+state comprar as "comprar()" {
+
+    state " " as EsperandoSeleccion
+    state " " as IdiomasAbierto
+    state " " as ContactoAbierto
+    state " " as MetodoSeleccionado
+    state " " as ProductoSinMetodo
+    state " " as ListoParaPagar
+    state EvaluarStockConMetodo <<choice>>
+    state EvaluarStockSinMetodo <<choice>>
+    state EvaluarPago <<choice>>
+
+    [*] -[#green]-> EsperandoSeleccion
+    note on link
+    <b>Sistema</b> presenta catálogo y precios
+    - Permite solicitar método de pago (efectivo, tarjeta, NFC)
+    - Permite solicitar producto
+    - Permite solicitar idioma
+    - Permite solicitar contacto
+    end note
+
+    EsperandoSeleccion -[#blue]-> IdiomasAbierto
+    note on link
+    <b>Comprador</b> solicita abrir idiomas
+    <b>Sistema</b> presenta idiomas disponibles
+    - Permite solicitar idioma
+    - Permite solicitar cancelar
+    end note
+
+    IdiomasAbierto -[#blue]-> EsperandoSeleccion
+    note on link
+    <b>Comprador</b> solicita idioma / solicita cancelar
+    end note
+
+    EsperandoSeleccion -[#blue]-> ContactoAbierto
+    note on link
+    <b>Comprador</b> solicita abrir contacto
+    <b>Sistema</b> presenta información de contacto
+    - Permite solicitar cancelar
+    end note
+
+    ContactoAbierto -[#blue]-> EsperandoSeleccion
+    note on link
+    <b>Comprador</b> solicita cancelar
+    end note
+
+    EsperandoSeleccion -[#green]-> MetodoSeleccionado
+    note on link
+    <b>Comprador</b> solicita método de pago (efectivo, tarjeta o NFC)
+    <b>Sistema</b> presenta método seleccionado
+    - Permite solicitar producto
+    - Permite solicitar cancelar
+    end note
+
+    MetodoSeleccionado -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar
+    end note
+
+    MetodoSeleccionado -[#green]-> EvaluarStockConMetodo
+    note on link
+    <b>Comprador</b> solicita producto
+    end note
+
+    EvaluarStockConMetodo -[#green]-> ListoParaPagar
+    note on link
+    [Con stock]
+    <b>Sistema</b> presenta producto e importe
+    - Permite introducir pago según el método seleccionado
+    - Permite solicitar cancelar
+    end note
+
+    EvaluarStockConMetodo -[#red]-> [*]
+    note on link
+    [Sin stock]
+    <b>Sistema</b> presenta producto sin stock
+    end note
+
+    EsperandoSeleccion -[#blue]-> EvaluarStockSinMetodo
+    note on link
+    <b>Comprador</b> solicita producto
+    end note
+
+    EvaluarStockSinMetodo -[#blue]-> ProductoSinMetodo
+    note on link
+    [Con stock]
+    <b>Sistema</b> presenta producto e importe
+    - Permite introducir efectivo
+    - Permite solicitar método de pago (tarjeta o NFC)
+    - Permite solicitar cancelar
+    end note
+
+    EvaluarStockSinMetodo -[#red]-> [*]
+    note on link
+    [Sin stock]
+    <b>Sistema</b> presenta producto sin stock
+    end note
+
+    ProductoSinMetodo -[#blue]-> ListoParaPagar
+    note on link
+    <b>Comprador</b> solicita método de pago (tarjeta o NFC)
+    <b>Sistema</b> presenta método seleccionado
+    - Permite introducir pago
+    - Permite solicitar cancelar
+    end note
+
+    ProductoSinMetodo -[#green]-> EvaluarPago
+    note on link
+    <b>Comprador</b> introduce efectivo
+    end note
+
+    ProductoSinMetodo -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar
+    <b>Sistema</b> devuelve importe introducido (si aplica)
+    end note
+
+    ListoParaPagar -[#green]-> EvaluarPago
+    note on link
+    <b>Comprador</b> introduce pago
+    end note
+
+    ListoParaPagar -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar
+    <b>Sistema</b> devuelve importe introducido (si aplica)
+    end note
+
+    EvaluarPago -[#green]-> [*]
+    note on link
+    [Pago aceptado]
+    <b>Sistema</b> entrega producto
+    - Entrega cambio (si aplica)
+    end note
+
+    EvaluarPago -[#red]-> [*]
+    note on link
+    [Pago rechazado]
+    <b>Sistema</b> presenta pago rechazado
+    end note
+
+    EvaluarPago -[#red]-> [*]
+    note on link
+    [Sin cambio disponible]
+    <b>Sistema</b> presenta falta de cambio disponible
+    - Devuelve importe introducido
+    end note
+}
+
+comprar -[#green]-> MAQUINA_DISPONIBLE
+note on link
+Fin de comprar()
+end note
+
+@enduml
