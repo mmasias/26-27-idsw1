@@ -1,4 +1,8 @@
-## Reto-002
+## Reto-003
 
-[Incoherencias y Decisiones Discutibles: Reto-002](/entregas/zhenChao/src/reto-002/reto-002.md)
+[Encontrar Actores y Casos de Uso: Reto-003](/entregas/zhenChao/src/reto-003/images/actores-caso-uso.svg)
+
+<br>
+
+[Detalle de Caso de Uso Comprar: Reto-003](/entregas/zhenChao/src/reto-003/images/detalle-caso-uso-comprar.svg)
 

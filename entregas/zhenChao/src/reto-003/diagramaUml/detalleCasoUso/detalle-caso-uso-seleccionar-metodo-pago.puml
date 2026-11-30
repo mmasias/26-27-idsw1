@@ -1,0 +1,46 @@
+
+@startuml seleccionarMetodoPago
+
+skinparam linetype polyline
+
+state seleccionarMetodoPago as "seleccionarMetodoPago()" {
+
+    state " " as MostrandoMetodos
+    state " " as MetodoSeleccionado
+    state " " as ConfirmandoMetodo
+
+    [*] -[#green]-> MostrandoMetodos
+    note on link
+    <b>Comprador</b> solicita seleccionar método de pago
+    <b>Sistema</b> presenta métodos de pago disponibles
+    • Efectivo
+    • Tarjeta
+    • Permite solicitar cancelar selección
+    end note
+
+    MostrandoMetodos -[#green]-> MetodoSeleccionado
+    note on link
+    <b>Comprador</b> solicita un método de pago
+    <b>Sistema</b> presenta método de pago seleccionado
+    end note
+
+    MetodoSeleccionado -[#green]-> ConfirmandoMetodo
+    note on link
+    <b>Sistema</b> presenta confirmación del método seleccionado
+    end note
+
+    MostrandoMetodos -[#red]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar selección
+    <b>Sistema</b> presenta pantalla inicial
+    end note
+
+    ConfirmandoMetodo -[#green]-> [*]
+}
+
+seleccionarMetodoPago -[#green]-> SISTEMA_DISPONIBLE
+note on link
+completarGestion()
+end note
+
+@enduml
