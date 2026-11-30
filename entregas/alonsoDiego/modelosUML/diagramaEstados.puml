@@ -1,0 +1,37 @@
+@startuml diagramaEstadosMaquina
+skinparam linetype polyline
+
+state "En reposo" as Reposo
+state "Validando código" as ValidarCodigo <<choice>>
+state "Producto seleccionado" as Seleccionado
+state "Procesando pago en efectivo" as PagoEfectivo
+state "Validando saldo" as ValidarSaldo <<choice>>
+state "Procesando pago con tarjeta" as PagoTarjeta
+state "Validando autorización" as ValidarTarjeta <<choice>>
+state "Dispensando producto" as Dispensando
+
+[*] --> Reposo
+
+Reposo --> ValidarCodigo : introduce código de producto
+
+ValidarCodigo --> Seleccionado : [código válido y con stock] / muestra nombre y precio
+ValidarCodigo --> Reposo : [código inválido o agotado] / muestra aviso de error
+
+Seleccionado --> PagoEfectivo : introduce moneda o billete / muestra saldo acumulado
+Seleccionado --> PagoTarjeta : acerca o introduce tarjeta / solicita autorización bancaria
+Seleccionado --> Reposo : solicita cancelar operación
+
+PagoEfectivo --> PagoEfectivo : introduce moneda o billete / actualiza saldo
+PagoEfectivo --> ValidarSaldo : solicita confirmar compra
+PagoEfectivo --> Reposo : solicita cancelar operación / devuelve importe íntegro
+
+ValidarSaldo --> Dispensando : [saldo >= precio] / devuelve cambio si sobra
+ValidarSaldo --> PagoEfectivo : [saldo < precio] / muestra saldo insuficiente
+
+PagoTarjeta --> ValidarTarjeta : recibe respuesta bancaria
+
+ValidarTarjeta --> Dispensando : [operación autorizada] / confirma cobro
+ValidarTarjeta --> Seleccionado : [operación denegada] / muestra error de pago
+
+Dispensando --> Reposo : entrega producto y actualiza stock
+@enduml

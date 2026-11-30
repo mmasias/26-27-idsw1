@@ -1,0 +1,16 @@
+@startuml actoresCasosUsoComprador
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Comprador" as comprador
+
+rectangle "Máquina Expendedora (Planta -2)" {
+  usecase "consultarPrecio()" as CU1
+  usecase "comprarProducto()" as CU2
+  usecase "cancelarCompra()" as CU3
+}
+
+comprador --> CU1
+comprador --> CU2
+comprador --> CU3
+@enduml
