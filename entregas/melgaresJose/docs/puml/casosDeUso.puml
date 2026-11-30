@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+
+actor "Comprador" as buyer
+actor "Reponedor" as servicer
+
+package "MaquinaExpendedora" {
+    usecase "Comprar" as UC0
+    usecase "consultarPrecios" as UC1
+    usecase "consultarPrecio" as UC2
+    usecase "modificarPrecio" as UC3
+    usecase "agregarProducto" as UC4
+    usecase "eliminarProducto" as UC5
+    usecase "verProductos" as UC6
+    usecase "modificarProducto" as UC7
+    usecase "modificarStock" as UC8
+    usecase "recogerDinero" as UC9
+    usecase "verHistorialCompras" as UC10
+}
+buyer --> UC0
+buyer --> UC2
+
+servicer --> UC1
+servicer --> UC2
+servicer --> UC3
+servicer --> UC4
+servicer --> UC5
+servicer --> UC6
+servicer --> UC7
+servicer --> UC8
+servicer --> UC9
+servicer --> UC10
+
+
+@enduml

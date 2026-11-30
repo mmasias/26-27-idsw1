@@ -1,0 +1,42 @@
+@startuml agregarProducto
+
+skinparam linetype polyline
+
+state agregarProducto as "agregarProducto()" {
+
+    state " " as IngresandoDatos
+    state " " as ConfirmandoAlta
+
+    [*] -[#green]-> IngresandoDatos
+    note on link
+    <b>Reponedor</b> solicita agregar producto
+    <b>Sistema</b> solicita datos:
+    • Código
+    • Nombre
+    • Precio
+    • Stock inicial
+    end note
+
+    IngresandoDatos -[#green]-> ConfirmandoAlta
+    note on link
+    <b>Reponedor</b> envía datos válidos
+    <b>Sistema</b> registra el nuevo producto
+    end note
+
+    IngresandoDatos -[#red]-> IngresandoDatos
+    note on link
+    <b>Sistema</b> indica código duplicado o datos inválidos
+    end note
+
+    ConfirmandoAlta -[#green]-> [*]
+    note on link
+    <b>Reponedor</b> acepta confirmación
+    end note
+}
+
+agregarProducto -[#green]-> MODO_REPONEDOR
+note on link
+volverMenu()
+end note
+
+@enduml

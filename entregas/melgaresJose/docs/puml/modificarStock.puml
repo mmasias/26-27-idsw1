@@ -1,0 +1,38 @@
+@startuml modificarStock
+
+skinparam linetype polyline
+
+state modificarStock as "modificarStock()" {
+
+    state " " as SeleccionandoProducto
+    state " " as ActualizandoCantidad
+
+    [*] -[#green]-> SeleccionandoProducto
+    note on link
+    <b>Reponedor</b> solicita modificar stock
+    end note
+
+    SeleccionandoProducto -[#green]-> ActualizandoCantidad
+    note on link
+    <b>Reponedor</b> selecciona producto
+    <b>Sistema</b> muestra stock actual y capacidad máxima
+    end note
+
+    ActualizandoCantidad -[#green]-> [*]
+    note on link
+    <b>Reponedor</b> ingresa nueva cantidad
+    <b>Sistema</b> actualiza el stock disponible
+    end note
+
+    ActualizandoCantidad -[#red]-> ActualizandoCantidad
+    note on link
+    <b>Sistema</b> indica cantidad negativa o superior a la capacidad
+    end note
+}
+
+modificarStock -[#green]-> MODO_REPONEDOR
+note on link
+volverMenu()
+end note
+
+@enduml

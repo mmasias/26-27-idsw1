@@ -1,0 +1,38 @@
+@startuml recogerDinero
+
+skinparam linetype polyline
+
+state recogerDinero as "recogerDinero()" {
+
+    state " " as MostrandoRecaudacion
+    state " " as RetirandoEfectivo
+
+    [*] -[#green]-> MostrandoRecaudacion
+    note on link
+    <b>Reponedor</b> solicita recoger dinero
+    <b>Sistema</b> muestra saldo recaudado y fondo de cambio
+    end note
+
+    MostrandoRecaudacion -[#green]-> RetirandoEfectivo
+    note on link
+    <b>Reponedor</b> confirma retiro de recaudación
+    <b>Sistema</b> libera efectivo y pone contador en cero
+    end note
+
+    MostrandoRecaudacion -[#red]-> [*]
+    note on link
+    <b>Reponedor</b> cancela retiro
+    end note
+
+    RetirandoEfectivo -[#green]-> [*]
+    note on link
+    <b>Reponedor</b> retira el dinero
+    end note
+}
+
+recogerDinero -[#green]-> MODO_REPONEDOR
+note on link
+volverMenu()
+end note
+
+@enduml
