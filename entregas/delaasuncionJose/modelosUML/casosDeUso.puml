@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+
+actor Comprador
+
+rectangle "Máquina" {
+    usecase "comprar()" as UC_Comprar
+}
+
+Comprador --> UC_Comprar
+@enduml

@@ -1,1 +1,9 @@
-# Carpeta de entregas de los retos
+# Reto 003 - Maquinas expendedoras
+
+Cliente:
+ - comprar()
+ - teclearCodigo()
+ - seleccionarMetodoPago()
+ - cancelar()
+ - devolverMonedas()
+
