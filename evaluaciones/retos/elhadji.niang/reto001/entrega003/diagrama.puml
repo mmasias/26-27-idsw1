@@ -1,0 +1,76 @@
+
+@startuml comprar
+
+skinparam linetype polyline
+
+state comprar as "Comprar()" {
+
+    state " " as SeleccionandoProducto
+    state " " as SeleccionandoPago
+    state " " as PagandoEfectivo
+    state " " as PagandoTarjeta
+    state " " as EntregandoProducto
+
+    [*] -[#green]-> SeleccionandoProducto
+    note on link
+    <b>Usuario</b> introduce el identificador del producto
+    end note
+
+    SeleccionandoProducto -[#green]-> SeleccionandoPago
+    note on link
+    <b>Sistema</b> muestra el precio del producto seleccionado
+    end note
+
+    SeleccionandoPago -[#green]-> PagandoEfectivo
+    note on link
+    <b>Usuario</b> selecciona pagar en efectivo
+    end note
+
+    SeleccionandoPago -[#green]-> PagandoTarjeta
+    note on link
+    <b>Usuario</b> selecciona pagar con tarjeta
+    end note
+
+    PagandoEfectivo -[#green]-> PagandoEfectivo
+    note on link
+    <b>Usuario</b> introduce monedas
+    <b>Sistema</b> calcula el importe introducido
+    • Acepta monedas de 0,05 €, 0,10 €, 0,20 €,
+      0,50 €, 1 € y 2 €
+    • Si el importe es insuficiente, solicita
+      introducir más monedas
+    end note
+
+    PagandoEfectivo -[#green]-> EntregandoProducto
+    note on link
+    <b>Sistema</b> comprueba que se ha alcanzado
+    el precio del producto
+    • Si hay exceso de dinero, devuelve el cambio
+    end note
+
+    PagandoTarjeta -[#green]-> EntregandoProducto
+    note on link
+    <b>Usuario</b> realiza el pago mediante el datáfono
+    <b>Sistema</b> comprueba si el pago ha sido aceptado
+    end note
+
+    PagandoTarjeta -[#red]-> [*]
+    note on link
+    <b>Sistema</b> deniega el pago
+    <b>Usuario</b> no puede completar la compra
+    end note
+
+    EntregandoProducto -[#green]-> [*]
+    note on link
+    <b>Sistema</b> acciona el mecanismo de entrega
+    <b>Usuario</b> recoge el producto
+    end note
+
+    EntregandoProducto -[#red]-> [*]
+    note on link
+    <b>Sistema</b> detecta un atasco
+    • Devuelve el importe pagado al usuario
+    end note
+}
+
+@enduml
