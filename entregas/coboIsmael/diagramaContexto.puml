@@ -1,0 +1,11 @@
+@startuml diagramaContexto
+left to right direction
+skinparam shadowing false
+actor Comprador
+rectangle "Máquina expendedora" {
+  usecase "consultarProductos()" as C
+  usecase "comprarProducto()" as P
+}
+Comprador -- C
+Comprador -- P
+@enduml

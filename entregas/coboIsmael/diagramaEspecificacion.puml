@@ -1,0 +1,27 @@
+@startuml diagramaEspecificacion
+skinparam shadowing false
+skinparam ArrowColor Green
+state "consultarProductos()" as C {
+  [*] --> Oferta
+  Oferta : Sistema presenta productos, precios y disponibilidad
+  Oferta --> [*] : Solicita finalizar
+}
+state "comprarProducto()" as P {
+  [*] --> Seleccion
+  Seleccion : Sistema presenta oferta
+  Seleccion --> Seleccion : Selección inválida o agotada / informa
+  Seleccion --> Pago : Introduce selección válida
+  Pago : Sistema presenta precio y permite pagar
+  Pago --> Pago : Pago insuficiente, rechazado o sin cambio / informa
+  Pago --> Entrega : Introduce pago válido y suficiente
+  Seleccion --> Devolucion : Solicita cancelar
+  Pago --> Devolucion : Solicita cancelar
+  Entrega --> [*] : Entrega correcta y cambio correcto
+  Entrega --> Devolucion : Fallo de entrega
+  Entrega --> Incidencia : Fallo de cambio tras entrega
+  Devolucion --> [*] : Importe resuelto
+  Devolucion --> Incidencia : Fallo de devolución
+  Incidencia : Sistema informa importe y reclamación
+  Incidencia --> [*]
+}
+@enduml

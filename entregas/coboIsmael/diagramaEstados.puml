@@ -1,0 +1,20 @@
+@startuml diagramaEstados
+
+skinparam shadowing false
+skinparam ArrowColor Green
+
+state "SISTEMA_DISPONIBLE" as D
+state "consultarProductos()" as C
+state "comprarProducto()" as P
+state "SISTEMA_NO_DISPONIBLE" as N
+
+[*] --> D
+
+D --> C : Solicita consultar
+C --> D : Finaliza consulta
+
+D --> P : Solicita comprar
+P --> D : Finaliza compra
+P --> N : Fallo de devolución o cambio
+
+@enduml
