@@ -1,0 +1,105 @@
+@startuml
+state "MAQUINA_DISPONIBLE" as INICIO
+state "MAQUINA_DISPONIBLE" as FIN
+
+INICIO -[#green]-> comprar
+note on link
+  **Comprador** inicia una compra unitaria en la máquina expendedora
+end note
+
+state "comprar()" as comprar {
+  state " " as S_MONEDAS
+  state " " as S_TARJETA_PAGO
+  state " " as S_TARJETA_CONFIRMA
+  state c_monedas <<choice>>
+  state c_tarjeta <<choice>>
+
+  ' --- RAMA 1: PAGO EN MONEDAS ---
+  [*] -[#green]-> S_MONEDAS
+  note on link
+    **Comprador** introduce monedas
+    **Sistema** registra el saldo acumulado
+    **Sistema** permite introducir más monedas, seleccionar producto o cancelar
+  end note
+
+  S_MONEDAS -[#green]-> c_monedas
+  note on link
+    **Comprador** selecciona un producto
+  end note
+
+  c_monedas -[#red]-> S_MONEDAS
+  note on link
+    [saldo insuficiente o producto agotado]
+    **Sistema** presenta mensaje de error y mantiene el saldo
+  end note
+
+  c_monedas -[#green]-> [*]
+  note on link
+    [saldo >= precio y hay stock]
+    **Sistema** dispensa el producto (cae)
+    [si saldo > precio y hay monedas de cambio]
+    **Sistema** devuelve automáticamente todo el cambio en monedas
+    **Sistema** finaliza la compra (operación unitaria, no permite otra compra con el sobrante)
+  end note
+
+  S_MONEDAS -[#blue]-> [*]
+  note on link
+    **Comprador** solicita cancelar
+    **Sistema** devuelve las monedas introducidas
+  end note
+
+  ' --- RAMA 2: PAGO CON TARJETA ---
+  [*] -[#green]-> S_TARJETA_PAGO
+  note on link
+    **Comprador** preselecciona un producto
+    **Sistema** muestra el precio y activa el pago con tarjeta
+  end note
+
+  S_TARJETA_PAGO -[#green]-> c_tarjeta
+  note on link
+    **Comprador** paga con tarjeta
+  end note
+
+  c_tarjeta -[#red]-> [*]
+  note on link
+    [pago denegado o producto agotado]
+    **Sistema** presenta mensaje de error
+  end note
+
+  c_tarjeta -[#green]-> S_TARJETA_CONFIRMA
+  note on link
+    [pago autorizado]
+    **Sistema** registra el saldo exacto del producto preseleccionado
+    **Sistema** restringe la selección al producto preseleccionado o a otro del mismo valor
+  end note
+
+  S_TARJETA_CONFIRMA -[#red]-> S_TARJETA_CONFIRMA
+  note on link
+    **Comprador** intenta seleccionar un producto de distinto valor o agotado
+    **Sistema** rechaza la selección (solo permite el preseleccionado u otro del mismo valor)
+  end note
+
+  S_TARJETA_CONFIRMA -[#green]-> [*]
+  note on link
+    **Comprador** confirma el producto preseleccionado o selecciona otro del mismo valor con stock
+    **Sistema** dispensa el producto (cae) sin entregar cambio en monedas
+    **Sistema** finaliza la compra (operación unitaria)
+  end note
+}
+
+comprar -[#green]-> FIN
+note on link
+  **Sistema** actualiza stock, reinicia el saldo a 0 automáticamente
+  y vuelve a estado disponible (fin de la compra unitaria)
+end note
+
+comprar -[#blue]-> FIN
+note on link
+  **Sistema** cancela la operación sin cambios en el stock
+end note
+
+comprar -[#red]-> FIN
+note on link
+  **Sistema** finaliza por error sin dispensar producto
+end note
+@enduml
