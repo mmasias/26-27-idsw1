@@ -1,0 +1,92 @@
+@startuml comprar
+
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE
+state MAQUINA_DISPONIBLE_SALIDA as "MAQUINA_DISPONIBLE"
+
+MAQUINA_DISPONIBLE -[#green]-> comprar
+note on link
+<b>Usuario</b> inicia una compra
+end note
+
+state comprar as "comprar()" {
+
+    state " " as Seleccionando
+    state " " as Pagando
+    state cPago <<choice>>
+    state cEntrega <<choice>>
+
+    [*] -[#green]-> Seleccionando
+    note on link
+    <b>Sistema</b> muestra los productos disponibles
+    end note
+
+    Seleccionando -[#green]-> Pagando
+    note on link
+    <b>Usuario</b> elige un producto disponible
+    <b>Sistema</b> muestra el precio y permite pagar
+    en efectivo, con tarjeta o cancelar
+    end note
+
+    Seleccionando -[#red]-> [*]
+    note on link
+    <b>Usuario</b> cancela o elige un producto no disponible
+    <b>Sistema</b> avisa y termina la operación
+    end note
+
+    Pagando -[#green]-> cPago
+    note on link
+    <b>Usuario</b> paga en efectivo o con tarjeta
+    end note
+
+    Pagando -[#red]-> [*]
+    note on link
+    <b>Usuario</b> cancela la compra
+    <b>Sistema</b> devuelve el dinero si ya introdujo efectivo
+    end note
+
+    cPago -[#green]-> Pagando
+    note on link
+    [falta efectivo]
+    <b>Sistema</b> muestra cuánto falta por pagar
+    end note
+
+    cPago -[#red]-> [*]
+    note on link
+    [tarjeta rechazada o sin cambio]
+    <b>Sistema</b> indica compra fallida y devuelve
+    el dinero si hubo efectivo
+    end note
+
+    cPago -[#green]-> cEntrega
+    note on link
+    [pago aceptado]
+    <b>Sistema</b> dispensa el producto
+    end note
+
+    cEntrega -[#green]-> [*]
+    note on link
+    [producto entregado]
+    <b>Sistema</b> entrega el producto y el cambio si sobra
+    end note
+
+    cEntrega -[#red]-> [*]
+    note on link
+    [fallo en la entrega]
+    <b>Sistema</b> indica una compra fallida, devuelve el efectivo
+    o anula el pago con tarjeta
+    end note
+}
+
+comprar -[#green]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+compra completada
+end note
+
+comprar -[#red]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+compra cancelada o fallida
+end note
+
+@enduml
