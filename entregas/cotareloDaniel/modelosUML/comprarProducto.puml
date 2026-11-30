@@ -1,0 +1,102 @@
+@startuml
+
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE
+state MAQUINA_SALIDA as "MAQUINA_DISPONIBLE"
+
+MAQUINA_DISPONIBLE -[#green]-> comprarProducto
+note on link
+<b>Comprador</b> solicita comprar un producto
+end note
+
+state comprarProducto as "comprarProducto()" {
+
+    state " " as IntroduciendoPago
+    state " " as DispensandoProducto
+
+    state c1 <<choice>>
+    state c2 <<choice>>
+    state c3 <<choice>>
+
+    [*] -[#green]-> c1
+
+    c1 -[#green]-> IntroduciendoPago
+    note on link
+    [Producto disponible]
+    <b>Sistema</b> muestra el precio del producto
+    <b>Sistema</b> permite introducir el pago
+    <b>Sistema</b> permite solicitar cancelar compra
+    end note
+
+    c1 -[#red]-> [*]
+    note on link
+    [Producto inexistente o agotado]
+    <b>Sistema</b> informa de la incidencia
+    end note
+
+    IntroduciendoPago -[#green]-> c2
+    note on link
+    <b>Comprador</b> introduce el pago
+    end note
+
+    c2 -[#red]-> IntroduciendoPago
+    note on link
+    [Importe insuficiente]
+    <b>Sistema</b> muestra el importe pendiente
+    <b>Sistema</b> permite completar el pago
+    end note
+
+    c2 -[#red]-> IntroduciendoPago
+    note on link
+    [Pago rechazado o cambio insuficiente]
+    <b>Sistema</b> informa de la incidencia
+    <b>Sistema</b> permite reintentar el pago
+    end note
+
+    c2 -[#green]-> DispensandoProducto
+    note on link
+    [Pago aceptado]
+    <b>Sistema</b> dispensa el producto
+    end note
+
+    IntroduciendoPago -[#blue]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar compra
+    <b>Sistema</b> devuelve el importe aportado,
+    si corresponde
+    end note
+
+    DispensandoProducto -[#green]-> c3
+
+    c3 -[#green]-> [*]
+    note on link
+    [Dispensación correcta]
+    <b>Sistema</b> devuelve el cambio,
+    si corresponde
+    end note
+
+    c3 -[#red]-> [*]
+    note on link
+    [Error de dispensación]
+    <b>Sistema</b> informa del error
+    <b>Sistema</b> devuelve el importe cobrado
+    end note
+}
+
+comprarProducto -[#green]-> MAQUINA_SALIDA
+note on link
+compra realizada, existencias actualizadas
+end note
+
+comprarProducto -[#red]-> MAQUINA_SALIDA
+note on link
+compra no realizada, sin cobro
+end note
+
+comprarProducto -[#blue]-> MAQUINA_SALIDA
+note on link
+compra cancelada, sin cambios
+end note
+
+@enduml
