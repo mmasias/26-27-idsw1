@@ -1,0 +1,273 @@
+@startuml
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE
+
+state comprar as "comprar()" {
+  state " " as EsperandoEfectivo
+  state " " as IntroduciendoEfectivo
+  state " " as ModoSaldoEfectivo
+  state " " as DatafonoActivado
+  state " " as CobroTarjetaActivado
+  state " " as EsperandoAlternativa
+
+  state chk_efectivo_suficiente <<choice>>
+  state chk_cambio_disponible <<choice>>
+  state chk_precio_efectivo <<choice>>
+  state chk_pago_tarjeta <<choice>>
+  state chk_stock <<choice>>
+  state chk_sensor_caida_1 <<choice>>
+  state chk_sensor_caida_2 <<choice>>
+  state chk_precio_alternativo <<choice>>
+}
+
+state MAQUINA_DISPONIBLE_CANCELACION_INICIAL_EFECTIVO_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_CANCELACION_EFECTIVO_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_EFECTIVO_INSUFICIENTE_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_SIN_CAMBIO_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_CANCELACION_SALDO_EFECTIVO_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_CANCELACION_DATAFONO_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_CANCELACION_COBRO_TARJETA_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_RECHAZO_TARJETA_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_CANCELACION_INCIDENCIA_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_EXITO_SALIDA as "MAQUINA_DISPONIBLE"
+state MAQUINA_DISPONIBLE_EXITO_REINTENTO_SALIDA as "MAQUINA_DISPONIBLE"
+
+MAQUINA_DISPONIBLE -[#green]-> EsperandoEfectivo
+note on link
+  Comprador selecciona producto
+  Sistema presenta precio del producto seleccionado
+  Sistema permite introducir monedas o billetes
+  Sistema permite solicitar cancelación
+end note
+
+EsperandoEfectivo -[#blue]-> MAQUINA_DISPONIBLE_CANCELACION_INICIAL_EFECTIVO_SALIDA
+note on link
+  Comprador solicita cancelación
+  Sistema presenta disponibilidad inicial
+end note
+
+EsperandoEfectivo -[#green]-> IntroduciendoEfectivo
+note on link
+  Comprador introduce monedas o billetes
+  Sistema muestra importe introducido
+  Sistema permite introducir más monedas o billetes
+  Sistema permite solicitar validación de pago en efectivo
+  Sistema permite solicitar cancelación
+end note
+
+IntroduciendoEfectivo -[#green]-> IntroduciendoEfectivo
+note on link
+  Comprador introduce monedas o billetes
+  Sistema muestra importe acumulado
+  Sistema permite introducir más monedas o billetes
+  Sistema permite solicitar validación de pago en efectivo
+  Sistema permite solicitar cancelación
+end note
+
+IntroduciendoEfectivo -[#blue]-> MAQUINA_DISPONIBLE_CANCELACION_EFECTIVO_SALIDA
+note on link
+  Comprador solicita cancelación
+  Sistema presenta efectivo introducido devuelto
+end note
+
+IntroduciendoEfectivo -[#green]-> chk_efectivo_suficiente
+note on link
+  Comprador solicita validación de pago en efectivo
+end note
+
+chk_efectivo_suficiente -[#red]-> MAQUINA_DISPONIBLE_EFECTIVO_INSUFICIENTE_SALIDA
+note on link
+  [efectivo insuficiente]
+  Sistema presenta mensaje de importe insuficiente y efectivo devuelto
+end note
+
+chk_efectivo_suficiente -[#green]-> chk_cambio_disponible
+note on link
+  [efectivo suficiente]
+end note
+
+chk_cambio_disponible -[#red]-> MAQUINA_DISPONIBLE_SIN_CAMBIO_SALIDA
+note on link
+  [cambio disponible insuficiente]
+  Sistema presenta mensaje de falta de cambio y efectivo devuelto
+end note
+
+chk_cambio_disponible -[#green]-> ModoSaldoEfectivo
+note on link
+  [cambio disponible suficiente]
+  Sistema presenta saldo en efectivo disponible y producto seleccionado
+  Sistema permite solicitar confirmación de producto
+  Sistema presenta selección de otro producto de valor igual o inferior al saldo
+  Sistema permite solicitar cancelación
+end note
+
+ModoSaldoEfectivo -[#blue]-> MAQUINA_DISPONIBLE_CANCELACION_SALDO_EFECTIVO_SALIDA
+note on link
+  Comprador solicita cancelación
+  Sistema presenta saldo íntegro en efectivo devuelto
+end note
+
+ModoSaldoEfectivo -[#green]-> chk_precio_efectivo
+note on link
+  Comprador selecciona otro producto
+end note
+
+chk_precio_efectivo -[#red]-> ModoSaldoEfectivo
+note on link
+  [precio superior al saldo disponible]
+  Sistema presenta mensaje de saldo insuficiente
+  Sistema muestra saldo en efectivo disponible
+  Sistema permite solicitar confirmación de producto
+  Sistema presenta selección de otro producto de valor igual o inferior al saldo
+  Sistema permite solicitar cancelación
+end note
+
+chk_precio_efectivo -[#green]-> ModoSaldoEfectivo
+note on link
+  [precio igual o inferior al saldo disponible]
+  Sistema presenta nuevo producto seleccionado y saldo restante
+  Sistema permite solicitar confirmación de producto
+  Sistema presenta selección de otro producto de valor igual o inferior al saldo
+  Sistema permite solicitar cancelación
+end note
+
+ModoSaldoEfectivo -[#green]-> chk_stock
+note on link
+  Comprador solicita confirmación de producto seleccionado
+end note
+
+MAQUINA_DISPONIBLE -[#green]-> DatafonoActivado
+note on link
+  Comprador solicita activación de datáfono
+  Sistema presenta datáfono activado
+  Sistema presenta selección de producto
+  Sistema permite solicitar cancelación
+end note
+
+DatafonoActivado -[#blue]-> MAQUINA_DISPONIBLE_CANCELACION_DATAFONO_SALIDA
+note on link
+  Comprador solicita cancelación
+  Sistema presenta disponibilidad inicial
+end note
+
+DatafonoActivado -[#green]-> CobroTarjetaActivado
+note on link
+  Comprador selecciona producto
+  Sistema presenta cobro activado en datáfono con el valor del producto seleccionado
+  Sistema permite introducir tarjeta por contacto o inserción en datáfono
+  Sistema permite solicitar cancelación
+end note
+
+CobroTarjetaActivado -[#blue]-> MAQUINA_DISPONIBLE_CANCELACION_COBRO_TARJETA_SALIDA
+note on link
+  Comprador solicita cancelación
+  Sistema presenta cobro en datáfono cancelado sin cargo
+end note
+
+CobroTarjetaActivado -[#green]-> chk_pago_tarjeta
+note on link
+  Comprador introduce tarjeta por contacto o inserción en datáfono
+  Sistema muestra estado de autorización de pago con tarjeta
+end note
+
+chk_pago_tarjeta -[#red]-> MAQUINA_DISPONIBLE_RECHAZO_TARJETA_SALIDA
+note on link
+  [pago con tarjeta declinado]
+  Sistema presenta mensaje de pago con tarjeta declinado sin cargo
+end note
+
+chk_pago_tarjeta -[#green]-> chk_stock
+note on link
+  [pago con tarjeta aceptado]
+  Sistema presenta mensaje de pago con tarjeta aceptado
+end note
+
+chk_stock -[#red]-> EsperandoAlternativa
+note on link
+  [producto sin existencias]
+  Sistema presenta aviso de producto agotado
+  Sistema muestra saldo en efectivo o importe cobrado con tarjeta
+  Sistema presenta selección de otro producto
+  Sistema permite solicitar cancelación
+end note
+
+chk_stock -[#green]-> chk_sensor_caida_1
+note on link
+  [producto con existencias]
+  Sistema muestra proceso de entrega de producto
+end note
+
+chk_sensor_caida_1 -[#green]-> MAQUINA_DISPONIBLE_EXITO_SALIDA
+note on link
+  [producto caído en bandeja]
+  Sistema presenta producto dispensado y cambio restante en efectivo si aplica
+end note
+
+chk_sensor_caida_1 -[#red]-> chk_sensor_caida_2
+note on link
+  [producto no caído en bandeja en primer intento]
+  Sistema muestra reintento de entrega de producto
+end note
+
+chk_sensor_caida_2 -[#green]-> MAQUINA_DISPONIBLE_EXITO_REINTENTO_SALIDA
+note on link
+  [producto caído en bandeja tras reintento]
+  Sistema presenta producto dispensado y cambio restante en efectivo si aplica
+end note
+
+chk_sensor_caida_2 -[#red]-> EsperandoAlternativa
+note on link
+  [producto no caído en bandeja tras reintento]
+  Sistema presenta aviso de incidencia mecánica
+  Sistema muestra saldo en efectivo o importe cobrado con tarjeta
+  Sistema presenta selección de otro producto
+  Sistema permite solicitar cancelación
+end note
+
+EsperandoAlternativa -[#blue]-> MAQUINA_DISPONIBLE_CANCELACION_INCIDENCIA_SALIDA
+note on link
+  Comprador solicita cancelación
+  Sistema presenta devolución íntegra del saldo en efectivo o del importe cobrado en tarjeta
+end note
+
+EsperandoAlternativa -[#green]-> chk_precio_alternativo
+note on link
+  Comprador selecciona otro producto
+end note
+
+chk_precio_alternativo -[#red]-> EsperandoAlternativa
+note on link
+  [pago en efectivo y precio superior al saldo disponible]
+  Sistema presenta mensaje de saldo insuficiente
+  Sistema muestra saldo en efectivo disponible
+  Sistema presenta selección de otro producto de valor igual o inferior al saldo
+  Sistema permite solicitar cancelación
+end note
+
+chk_precio_alternativo -[#green]-> ModoSaldoEfectivo
+note on link
+  [pago en efectivo y precio igual o inferior al saldo disponible]
+  Sistema presenta nuevo producto seleccionado y saldo restante
+  Sistema permite solicitar confirmación de producto
+  Sistema presenta selección de otro producto de valor igual o inferior al saldo
+  Sistema permite solicitar cancelación
+end note
+
+chk_precio_alternativo -[#red]-> EsperandoAlternativa
+note on link
+  [pago con tarjeta y precio distinto al importe cobrado]
+  Sistema presenta mensaje de importe no coincidente sin devolución parcial con tarjeta
+  Sistema muestra importe cobrado con tarjeta
+  Sistema presenta selección de otro producto del mismo valor exacto
+  Sistema permite solicitar cancelación
+end note
+
+chk_precio_alternativo -[#green]-> chk_stock
+note on link
+  [pago con tarjeta y precio exactamente igual al importe cobrado]
+  Sistema presenta nuevo producto seleccionado del mismo valor exacto
+end note
+
+
+@enduml
