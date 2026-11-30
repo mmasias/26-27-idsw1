@@ -46,9 +46,8 @@
 
 |![](../../../images/comprarProducto.svg)|
 |-|
+|<div align=right><sup>Código fuente: [comprarProducto.puml](comprarProducto.puml)</sup></div>|
 
 </div>
 
 <div align=right><sub>LEYENDA: Verde = flujo principal / éxito · Rojo = error o excepción · Azul = cancelación o espera de saldo. Rombos (`<<choice>>`) = decisiones del sistema · Estados vacíos = decisiones del actor.</sub></div>
-
-- **Código fuente:** [`comprarProducto.puml`](comprarProducto.puml)
