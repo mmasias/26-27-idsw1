@@ -12,7 +12,7 @@ Haz clic en cualquiera de las secciones para acceder directamente a su contenido
 | Sección | Carpeta | Acceso directo |
 | :--- | :--- | :--- |
 | **1. Contexto y Actores** | `contexto_actores/` | [📄 Ver contexto y actores](./contexto_actores/contexto_actores.md) |
-| **2. Casos de Uso (Especificación)** | `casos_de_uso/` | [📋 Ver casos de uso detallados](./casos_de_uso/casos_de_uso.md) |
+| **2. Casos de Uso (Especificación)** | `casos_de_uso/` | [📋 Ver casos de uso detallados](entregas/anayaAndrea/Casos_De_Uso) |
 | **3. Diagramas (Código UML)** | `diagramas/` | [💻 Ver código PlantUML](./diagramas/diagramas.md) |
 | **4. Imágenes (SVG / PNG)** | `imagenes/` | [🖼️ Ver carpeta de imágenes](./imagenes/) |
 
