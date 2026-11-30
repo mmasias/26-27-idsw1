@@ -18,7 +18,9 @@ state comprar as "comprar()" {
     state "Pagando con tarjeta" as PagandoTarjeta
 
     state cServicio <<choice>>
+    state cCodigo <<choice>>
     state cMetodoPago <<choice>>
+    state cSaldo <<choice>>
     state cError <<choice>>
 
     [*] -[#green]-> cServicio
@@ -48,21 +50,27 @@ state comprar as "comprar()" {
     <b>Usuario</b> solicita cancelar compra
     end note
 
-    TecleandoCodigo -[#green]-> cMetodoPago
+    TecleandoCodigo -[#green]-> cCodigo
     note on link
     <b>Usuario</b> teclea el código del producto
-    <b>Máquina</b> comprueba el método de pago
+    <b>Máquina</b> comprueba si el código es válido
     end note
 
     TecleandoCodigo -[#blue]-> [*]
     note on link
     <b>Usuario</b> solicita cancelar compra
     end note
-    
-    TecleandoCodigo -[#red]-> [*]
+
+    cCodigo -[#red]-> [*]
     note on link
-    [Codigo no valido]
-    <b>Maquina</b> presenta mensaje "Codigo no valido"
+    [Código no válido]
+    <b>Máquina</b> presenta mensaje "Código no válido"
+    end note
+
+    cCodigo -[#green]-> cMetodoPago
+    note on link
+    [Código válido]
+    <b>Máquina</b> comprueba el método de pago
     end note
 
     cMetodoPago -[#green]-> PagandoEfectivo
@@ -75,14 +83,14 @@ state comprar as "comprar()" {
     cMetodoPago -[#green]-> PagandoTarjeta
     note on link
     [Tarjeta]
-    <b>Máquina</b> solicita volver a seleccionar el pago y pagar
+    <b>Máquina</b> solicita pagar y volver a teclear el código del producto
     <b>Máquina</b> permite cancelar compra
     end note
 
-    PagandoEfectivo -[#green]-> cError
+    PagandoEfectivo -[#green]-> cSaldo
     note on link
     <b>Usuario</b> inserta las monedas
-    <b>Máquina</b> comprueba si ha habido algún error
+    <b>Máquina</b> comprueba si el saldo es suficiente
     end note
 
     PagandoEfectivo -[#blue]-> [*]
@@ -90,9 +98,22 @@ state comprar as "comprar()" {
     <b>Usuario</b> solicita cancelar compra
     end note
 
+    cSaldo -[#red]-> PagandoEfectivo
+    note on link
+    [Saldo insuficiente]
+    <b>Máquina</b> indica el importe restante y solicita insertar más monedas
+    <b>Máquina</b> permite cancelar compra
+    end note
+
+    cSaldo -[#green]-> cError
+    note on link
+    [Saldo suficiente]
+    <b>Máquina</b> comprueba si ha habido algún error
+    end note
+
     PagandoTarjeta -[#green]-> cError
     note on link
-    <b>Usuario</b> vuelve a seleccionar el pago y paga
+    <b>Usuario</b> paga y vuelve a teclear el código del producto
     <b>Máquina</b> comprueba si ha habido algún error
     end note
 
