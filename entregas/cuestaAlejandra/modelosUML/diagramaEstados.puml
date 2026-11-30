@@ -1,0 +1,42 @@
+@startuml estados_comprar
+title Diagrama de Estados - comprar Producto ()
+
+hide empty description
+
+state "Esperando Selección" as EsperandoSeleccion
+state "Esperando Pago" as EsperandoPago
+state "Dispensando Producto" as Dispensando
+state "Devolviendo Cambio" as DevCambio
+state "Devolviendo Dinero" as DevDinero
+
+state stock <<choice>>
+state credito <<choice>>
+state cambio <<choice>>
+
+[*] --> EsperandoSeleccion : comprar Producto ()
+
+' --- Paso 1: seleccionar Producto ---
+EsperandoSeleccion --> stock : seleccionar Producto ()
+stock --> EsperandoSeleccion : [stock = 0] / mostrar "Agotado"
+stock --> EsperandoPago : [stock > 0] / mostrar precio
+
+' --- Paso 2: introducir Dinero ---
+EsperandoPago --> credito : introducir Dinero ()
+credito --> EsperandoPago : [crédito < precio] / mostrar crédito
+credito --> Dispensando : [crédito >= precio]
+
+' --- Paso 3: dispensar Producto ---
+Dispensando --> cambio : dispensar Producto ()
+cambio --> [*] : [crédito = precio] / registrar venta
+cambio --> DevCambio : [crédito > precio]
+
+' --- Extensión: devolver Cambio ---
+DevCambio --> [*] : devolver Cambio () / registrar venta
+
+' --- Extensión: cancelar Compra ---
+EsperandoSeleccion --> [*] : cancelar Compra ()
+EsperandoPago --> DevDinero : cancelar Compra ()
+EsperandoPago --> DevDinero : agotar Tiempo ()
+DevDinero --> [*] : devolver Dinero ()
+
+@enduml

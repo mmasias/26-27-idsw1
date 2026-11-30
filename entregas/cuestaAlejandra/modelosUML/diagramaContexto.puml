@@ -1,0 +1,29 @@
+@startuml contexto_maquina
+title Diagrama de Contexto - Máquina Expendedora
+
+hide empty description
+
+state "Disponible" as Disponible
+state "En Mantenimiento" as Mantenimiento
+state "Fuera de Servicio" as FueraServicio
+
+[*] --> Disponible
+
+' --- Comprador ---
+Disponible --> Disponible : Comprador: comprar Producto ()
+Disponible --> FueraServicio : Comprador: comprar Producto [último producto] ()
+
+' --- Admin ---
+Disponible --> Mantenimiento : Admin: abrir Mantenimiento ()
+FueraServicio --> Mantenimiento : Admin: abrir Mantenimiento ()
+
+Mantenimiento --> Mantenimiento : Admin: reponer Producto ()
+Mantenimiento --> Mantenimiento : Admin: reponer Cambio ()
+Mantenimiento --> Mantenimiento : Admin: recaudar Dinero ()
+Mantenimiento --> Mantenimiento : Admin: modificar Precio ()
+Mantenimiento --> Mantenimiento : Admin: consultar Ventas ()
+
+Mantenimiento --> Disponible : Admin: cerrar Mantenimiento [stock > 0] ()
+Mantenimiento --> FueraServicio : Admin: cerrar Mantenimiento [stock = 0] ()
+
+@enduml
