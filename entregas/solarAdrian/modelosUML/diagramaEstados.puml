@@ -1,0 +1,158 @@
+@startuml diagramaEstados
+
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+
+legend top right
+  |= Color |= Significado |
+  | <color:green><b>verde</b></color> | el caso de uso avanza o entrega el producto |
+  | <color:red><b>rojo</b></color> | termina sin compra (precio no admitido o cancelación) |
+  | <color:blue><b>azul</b></color> | iteración: se repite con cada moneda |
+endlegend
+
+state SALDO_DISPONIBLE
+state MAQUINA_DISPONIBLE_SALIDA as "MAQUINA_DISPONIBLE"
+state SALDO_DISPONIBLE_SALIDA as "SALDO_DISPONIBLE"
+
+SALDO_DISPONIBLE -[#green]-> comprar
+note on link
+[saldo verificado]
+end note
+
+state comprar as "comprar()" {
+
+    state origen <<choice>>
+
+    state " " as SolicitandoProductoTarjeta
+    state cPrecio <<choice>>
+
+    state cProducto <<choice>>
+    state " " as SolicitandoProductoEfectivo
+    state cSaldo <<choice>>
+    state " " as SolicitandoDinero
+
+    [*] -[#green]-> origen
+    note on link
+    <b>Sistema</b> presenta el saldo
+    end note
+
+    ' ================= Saldo obtenido con tarjeta =================
+
+    origen -[#green]left-> SolicitandoProductoTarjeta
+    note on link
+    [saldo obtenido con tarjeta]
+    <b>Sistema</b> presenta los productos con su precio
+    <b>Sistema</b> permite seleccionar producto
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SolicitandoProductoTarjeta -[#green]down-> cPrecio
+    note on link
+    <b>Comprador</b> selecciona producto
+    end note
+
+    cPrecio -[#green]-> [*]
+    note on link
+    [precio igual al saldo]
+    <b>Sistema</b> entrega el producto
+    end note
+
+    cPrecio -[#red]-> [*]
+    note on link
+    [precio distinto del saldo]
+    <b>Sistema</b> presenta mensaje de que solo admite
+    productos de precio igual al saldo
+    end note
+
+    SolicitandoProductoTarjeta -[#red]down-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar
+    <b>Sistema</b> reembolsa el saldo a la tarjeta
+    end note
+
+    ' ================= Saldo obtenido en efectivo =================
+
+    origen -[#green]right-> cProducto
+    note on link
+    [saldo obtenido en efectivo]
+    end note
+
+    cProducto -[#green]right-> SolicitandoProductoEfectivo
+    note on link
+    [sin producto seleccionado]
+    <b>Sistema</b> presenta los productos con su precio
+    <b>Sistema</b> permite seleccionar producto
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SolicitandoProductoEfectivo -[#green]-> cSaldo
+    note on link
+    <b>Comprador</b> selecciona producto
+    end note
+
+    SolicitandoProductoEfectivo -[#red]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar
+    <b>Sistema</b> devuelve el saldo en efectivo
+    end note
+
+    cProducto -[#green]-> cSaldo
+    note on link
+    [producto ya seleccionado]
+    end note
+
+    ' ================= Iteración: una vuelta por moneda =================
+
+    cSaldo -[#blue,bold]down-> SolicitandoDinero
+    note on link
+    [saldo menor que el precio]
+    <b>Sistema</b> presenta el saldo y el importe que falta
+    <b>Sistema</b> permite introducir dinero
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SolicitandoDinero -[#blue,bold]up-> cSaldo
+    note on link
+    <b>Comprador</b> introduce dinero
+    <b>Sistema</b> verifica el saldo
+    <i>(se repite con cada moneda)</i>
+    end note
+
+    SolicitandoDinero -[#red]-> [*]
+    note on link
+    <b>Comprador</b> solicita cancelar
+    <b>Sistema</b> devuelve el saldo en efectivo
+    end note
+
+    cSaldo -[#green]-> [*]
+    note on link
+    [saldo igual al precio]
+    <b>Sistema</b> entrega el producto
+    end note
+
+    cSaldo -[#green]-> [*]
+    note on link
+    [saldo mayor que el precio]
+    <b>Sistema</b> entrega el producto
+    <b>Sistema</b> entrega el cambio (saldo - precio)
+    end note
+}
+
+comprar -[#green]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+producto entregado (y cambio, si procede)
+end note
+
+comprar -[#red]-> MAQUINA_DISPONIBLE_SALIDA
+note on link
+compra cancelada, saldo devuelto o reembolsado
+end note
+
+comprar -[#red]-> SALDO_DISPONIBLE_SALIDA
+note on link
+producto de precio distinto del saldo de tarjeta,
+saldo conservado
+end note
+
+@enduml
