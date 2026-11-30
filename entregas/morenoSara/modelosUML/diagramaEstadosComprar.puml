@@ -1,0 +1,44 @@
+@startuml
+title Diagrama de Estados - Comprar producto
+
+hide empty description
+
+[*] --> EnEspera
+
+state "Máquina en espera" as EnEspera
+state "Producto seleccionado" as Seleccionado
+state "Importe acumulado" as Acumulando
+state "Producto entregado" as Entregado
+state "Cambio entregado" as Cambio
+state "Importe devuelto" as Devuelto
+
+EnEspera --> Seleccionado : Comprador introduce producto válido
+
+EnEspera --> EnEspera : Producto no válido o agotado
+
+Seleccionado --> Acumulando : Comprador introduce importe
+
+Seleccionado --> Devuelto : Comprador solicita cancelar
+
+Acumulando --> Acumulando : Importe insuficiente
+
+Acumulando --> Devuelto : Comprador solicita cancelar
+
+Acumulando --> Devuelto : Cambio no disponible
+
+Acumulando --> Entregado : Importe suficiente
+
+Entregado --> Devuelto : Fallo en la entrega
+
+Entregado --> Cambio : Importe mayor al precio
+
+Entregado --> [*] : Importe exacto
+
+Cambio --> [*] : Finaliza compra
+Devuelto --> [*] : Operación cancelada o fallida
+
+note right of Seleccionado
+El sistema presenta el precio del producto y solicita el importe.
+end note
+
+@enduml
