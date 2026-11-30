@@ -11,10 +11,10 @@
 
 | Diagrama / Documento | Código fuente PlantUML | Imagen renderizada | Alcance |
 | :--- | :--- | :--- | :--- |
-| **Vista General — Comprador** | [`contexto/DiagramaEstados_Comprador.puml`](contexto/DiagramaEstados_Comprador.puml) | [`Imagenes/DiagramaEstados_Comprador.png`](Imagenes/DiagramaEstados_Comprador.png) | Ciclo completo de interacción, dispensación e incidencias |
-| **Seleccionar Producto** | [`contexto/DiagramaEstados_SeleccionarProducto.puml`](contexto/DiagramaEstados_SeleccionarProducto.puml) | [`Imagenes/DiagramaEstados_SeleccionarProducto.png`](Imagenes/DiagramaEstados_SeleccionarProducto.png) | Validación de código/stock, reserva temporal y retorno a reposo |
-| **Pagar con Monedas** | [`contexto/DiagramaEstados_PagarConMonedas.puml`](contexto/DiagramaEstados_PagarConMonedas.puml) | [`Imagenes/DiagramaEstado_PagarConMonedas.png`](Imagenes/DiagramaEstado_PagarConMonedas.png) | Aceptación de monedas, acumulación de saldo y control de cambio |
-| **Cancelar Compra** | [`contexto/DiagramaEstados_CancelarCompra.puml`](contexto/DiagramaEstados_CancelarCompra.puml) | [`Imagenes/DiagramaEstados_CancelarCompra.png`](Imagenes/DiagramaEstados_CancelarCompra.png) | Anulación de reserva, devolución de saldo y fallo físico |
+| **Vista General — Comprador** | [`entregas/muciñoEmilio/contexto/DiagramaEstados_Comprador.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_Comprador.puml) | [`entregas/muciñoEmilio/Imagenes/DiagramaEstados_Comprador.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstados_Comprador.png) | Ciclo completo de interacción, dispensación e incidencias |
+| **Seleccionar Producto** | [`entregas/muciñoEmilio/contexto/DiagramaEstados_SeleccionarProducto.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_SeleccionarProducto.puml) | [`entregas/muciñoEmilio/Imagenes/DiagramaEstados_SeleccionarProducto.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstados_SeleccionarProducto.png) | Validación de código/stock, reserva temporal y retorno a reposo |
+| **Pagar con Monedas** | [`entregas/muciñoEmilio/contexto/DiagramaEstados_PagarConMonedas.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_PagarConMonedas.puml) | [`entregas/muciñoEmilio/Imagenes/DiagramaEstado_PagarConMonedas.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstado_PagarConMonedas.png) | Aceptación de monedas, acumulación de saldo y control de cambio |
+| **Cancelar Compra** | [`entregas/muciñoEmilio/contexto/DiagramaEstados_CancelarCompra.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_CancelarCompra.puml) | [`entregas/muciñoEmilio/Imagenes/DiagramaEstados_CancelarCompra.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstados_CancelarCompra.png) | Anulación de reserva, devolución de saldo y fallo físico |
 
 ---
 
@@ -33,9 +33,9 @@ El comportamiento del actor **`Comprador`** frente al **`Sistema`** se organiza 
 
 ### 3.1. Vista General — Comprador
 
-- **Ficheros:** [`contexto/DiagramaEstados_Comprador.puml`](contexto/DiagramaEstados_Comprador.puml) · [`Imagenes/DiagramaEstados_Comprador.png`](Imagenes/DiagramaEstados_Comprador.png)
+- **Ficheros:** [`entregas/muciñoEmilio/contexto/DiagramaEstados_Comprador.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_Comprador.puml) · [`entregas/muciñoEmilio/Imagenes/DiagramaEstados_Comprador.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstados_Comprador.png)
 
-![Vista General - Comprador](Imagenes/DiagramaEstados_Comprador.png)
+![Vista General - Comprador](entregas/muciñoEmilio/Imagenes/DiagramaEstados_Comprador.png)
 
 Integra en un único panorama los estados base (`REPOSO`, `COMPRA_PENDIENTE`, `PAGO_COMPLETO` y `PRODUCTO_DISPENSADO`) con los tres estados compuestos de operación (`seleccionarProducto()`, `pagarConMonedas()` y `cancelarCompra()`). Incluye el paso posterior al pago hacia la dispensación, la retirada del producto por parte del comprador y el tratamiento de fallos físicos (dispensación y devolución de monedas).
 
@@ -43,9 +43,9 @@ Integra en un único panorama los estados base (`REPOSO`, `COMPRA_PENDIENTE`, `P
 
 ### 3.2. Operación `seleccionarProducto()`
 
-- **Ficheros:** [`contexto/DiagramaEstados_SeleccionarProducto.puml`](contexto/DiagramaEstados_SeleccionarProducto.puml) · [`Imagenes/DiagramaEstados_SeleccionarProducto.png`](Imagenes/DiagramaEstados_SeleccionarProducto.png)
+- **Ficheros:** [`entregas/muciñoEmilio/contexto/DiagramaEstados_SeleccionarProducto.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_SeleccionarProducto.puml) · [`entregas/muciñoEmilio/Imagenes/DiagramaEstados_SeleccionarProducto.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstados_SeleccionarProducto.png)
 
-![Seleccionar Productos - Comprador](Imagenes/DiagramaEstados_SeleccionarProducto.png)
+![Seleccionar Productos - Comprador](entregas/muciñoEmilio/Imagenes/DiagramaEstados_SeleccionarProducto.png)
 
 - **Condición de entrada:** Parte desde `REPOSO` cuando no existe una reserva activa y el **`Comprador`** selecciona un producto o introduce su código.
 - **Decisión interna (`C_Sel1`):** Evalúa si el código es válido y existe stock disponible (`stock > 0`), resolviendo hacia estados internos cerrados (`Producto disponible` o `Producto no disponible`) con salida a `[*]`.
@@ -57,9 +57,9 @@ Integra en un único panorama los estados base (`REPOSO`, `COMPRA_PENDIENTE`, `P
 
 ### 3.3. Operación `pagarConMonedas()`
 
-- **Ficheros:** [`contexto/DiagramaEstados_PagarConMonedas.puml`](contexto/DiagramaEstados_PagarConMonedas.puml) · [`Imagenes/DiagramaEstado_PagarConMonedas.png`](Imagenes/DiagramaEstado_PagarConMonedas.png)
+- **Ficheros:** [`entregas/muciñoEmilio/contexto/DiagramaEstados_PagarConMonedas.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_PagarConMonedas.puml) · [`entregas/muciñoEmilio/Imagenes/DiagramaEstado_PagarConMonedas.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstado_PagarConMonedas.png)
 
-![Pagar con Monedas - Comprador](Imagenes/DiagramaEstado_PagarConMonedas.png)
+![Pagar con Monedas - Comprador](entregas/muciñoEmilio/Imagenes/DiagramaEstado_PagarConMonedas.png)
 
 - **Condición de entrada:** Parte desde `COMPRA_PENDIENTE` cuando el **`Comprador`** inserta una moneda en el monedero.
 - **Decisiones internas (`C_Mon1` y `C_Mon2`):**
@@ -73,9 +73,9 @@ Integra en un único panorama los estados base (`REPOSO`, `COMPRA_PENDIENTE`, `P
 
 ### 3.4. Operación `cancelarCompra()`
 
-- **Ficheros:** [`contexto/DiagramaEstados_CancelarCompra.puml`](contexto/DiagramaEstados_CancelarCompra.puml) · [`Imagenes/DiagramaEstados_CancelarCompra.png`](Imagenes/DiagramaEstados_CancelarCompra.png)
+- **Ficheros:** [`entregas/muciñoEmilio/contexto/DiagramaEstados_CancelarCompra.puml`](entregas/muciñoEmilio/contexto/DiagramaEstados_CancelarCompra.puml) · [`entregas/muciñoEmilio/Imagenes/DiagramaEstados_CancelarCompra.png`](entregas/muciñoEmilio/Imagenes/DiagramaEstados_CancelarCompra.png)
 
-![Cancelar Compra - Comprador](Imagenes/DiagramaEstados_CancelarCompra.png)
+![Cancelar Compra - Comprador](entregas/muciñoEmilio/Imagenes/DiagramaEstados_CancelarCompra.png)
 
 - **Condición de entrada:** Parte desde `COMPRA_PENDIENTE` (siempre que el producto aún no haya sido dispensado) cuando el **`Comprador`** solicita cancelar la compra.
 - **Decisión interna (`C_Can1`):** Diferencia entre ausencia de saldo (`[saldo = 0]`), devolución de monedas correcta (`[saldo > 0 y devolución OK]`) y fallo mecánico/físico durante la devolución (`[saldo > 0 y fallo físico]`), cerrando cada rama interna en `[*]`.
@@ -97,9 +97,3 @@ Integra en un único panorama los estados base (`REPOSO`, `COMPRA_PENDIENTE`, `P
 - **Pseudestados de decisión (`<<choice>>`) y cierre interno (`[*]`):** Representan bifurcaciones condicionales dentro de cada operación compuesta, cerrando cada rama interna hacia `[*]`.
 - **Responsabilidades (`<b>Comprador</b>` / `<b>Sistema</b>`):** Las notas diferencian las acciones iniciadas por el usuario frente a las comprobaciones, reservas, devoluciones y registros ejecutados por la máquina.
 
----
-
-## 6. Criterios de diseño y rigor UML
-
-- **Trazabilidad entre vista general y operaciones:** Los tres diagramas individuales mantienen la misma estructura de estados compuestos, decisiones y guardas que la `Vista General — Comprador`.
-- **Consistencia de estados:** Se evita cerrar el ciclo de compra sin comprobar previamente el cambio disponible ni sin pasar por la dispensación y retirada del producto.
