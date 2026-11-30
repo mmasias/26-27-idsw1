@@ -1,4 +1,4 @@
-# Reto 003 - Expendedoras
+# Reto 003 - Máquina Expendedora de la planta -2 de la universidad
 
 ## Identificación de actores
 
