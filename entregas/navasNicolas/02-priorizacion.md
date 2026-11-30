@@ -1,6 +1,6 @@
 # Priorización de casos de uso
 
-Ordenación multicriterio priorizando en primer lugar los casos de uso de mayor riesgo técnico y contribución arquitectónica.
+Ordenación multicriterio de los 14 casos de uso priorizando en primer lugar los de mayor riesgo técnico y contribución arquitectónica.
 
 | Prioridad | Iteración | Caso de uso | Actor | Riesgo | Arquitectura | Dependencias | Valor | Justificación |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,11 +11,10 @@ Ordenación multicriterio priorizando en primer lugar los casos de uso de mayor 
 | **Alta (2)** | Iteración 2 | `pagarConMetodoElectronico()` | `Comprador` | Alto | Alto | Requiere producto seleccionado | Muy alto | Incorpora autorización de pagos electrónicos, rechazos y manejo de indisponibilidad. |
 | **Alta (2)** | Iteración 2 | `cancelarCompra()` | `Comprador` | Medio | Medio | Requiere `COMPRA_PENDIENTE` | Alto | Permite abortar sin cargo y devolver íntegro el saldo en monedas acumulado. |
 | **Alta (2)** | Iteración 2 | `consultarCatalogo()` | `Comprador` | Bajo | Medio | Ninguna | Alto | Expone códigos, precios y disponibilidad actualizada. |
-| **Alta (2)** | Iteración 2 | `iniciarSesion()` / `cerrarSesion()` | `PersonalNoAutenticado` / `Operador` / `Tecnico` | Medio | Alto | Base de acceso | Alto | Controla el acceso al panel de reposición y mantenimiento. |
-| **Alta (2)** | Iteración 2 | `reponerStock()` | `Operador` | Bajo | Medio | Requiere sesión de `Operador` | Muy alto | Mantiene operativo el inventario de la máquina. |
-| **Media (3)** | Iteración 3 | `cambiarModoServicio()` | `Tecnico` | Medio | Alto | Requiere sesión de `Tecnico` | Alto | Gestiona transiciones seguras entre servicio y mantenimiento. |
-| **Media (3)** | Iteración 3 | `gestionarMonedas()` | `Operador` | Medio | Medio | Requiere sesión de `Operador` | Alto | Controla recaudación de monedas y reposición del fondo de cambio. |
-| **Media (3)** | Iteración 3 | `gestionarCatalogo()` | `Operador` | Bajo | Medio | Requiere sesión de `Operador` | Medio | Permite asignar productos y actualizar precios. |
-| **Baja (4)** | Iteración 4 | `diagnosticarSistema()` | `Tecnico` | Medio | Bajo | Requiere sesión de `Tecnico` | Medio | Facilita diagnóstico preventivo de averías. |
-| **Baja (4)** | Iteración 4 | `resolverIncidencia()` | `Tecnico` | Bajo | Bajo | Requiere sesión de `Tecnico` | Medio | Permite desbloquear compartimentos y cerrar incidencias. |
-| **Baja (4)** | Iteración 4 | `consultarRegistros()` | `Operador` | Bajo | Bajo | Requiere sesión de `Operador` | Medio | Resumen de ventas y estado para planificación de reposición. |
+| **Alta (2)** | Iteración 2 | `cambiarModoServicio()` | `Tecnico` | Medio | Alto | Ninguna | Alto | Gestiona transiciones seguras entre `EN_SERVICIO` y `EN_MANTENIMIENTO`. |
+| **Alta (2)** | Iteración 2 | `reponerStock()` | `Tecnico` | Bajo | Medio | Requiere `EN_MANTENIMIENTO` | Muy alto | Mantiene operativo el inventario de la máquina. |
+| **Media (3)** | Iteración 3 | `gestionarMonedas()` | `Tecnico` | Medio | Medio | Requiere `EN_MANTENIMIENTO` | Alto | Controla recaudación de monedas y reposición del fondo de cambio. |
+| **Media (3)** | Iteración 3 | `gestionarCatalogo()` | `Tecnico` | Bajo | Medio | Requiere `EN_MANTENIMIENTO` | Medio | Permite asignar productos y actualizar precios. |
+| **Baja (4)** | Iteración 4 | `diagnosticarSistema()` | `Tecnico` | Medio | Bajo | Requiere `EN_MANTENIMIENTO` | Medio | Facilita diagnóstico preventivo de averías. |
+| **Baja (4)** | Iteración 4 | `resolverIncidencia()` | `Tecnico` | Bajo | Bajo | Requiere `EN_MANTENIMIENTO` | Medio | Permite desbloquear compartimentos y cerrar incidencias. |
+| **Baja (4)** | Iteración 4 | `consultarRegistros()` | `Tecnico` | Bajo | Bajo | Requiere `EN_MANTENIMIENTO` | Medio | Resumen de ventas y estado para planificación de reposición. |

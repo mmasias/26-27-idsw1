@@ -16,6 +16,11 @@
 | `solicita` | `presenta` / `muestra` / `visualiza` |
 | `selecciona` | `presenta selección de` |
 
+- **Excluido de las notas de transición**:
+  - Pensamientos o intenciones del actor (*"el comprador decide..."*) — no son programables.
+  - Cómputo interno del software (*"calcula"*, *"actualiza tabla"*) — pertenece a análisis/diseño, no a requisitos; las postcondiciones de dominio se expresan en las transiciones de salida.
+  - Detalles de interfaz física o gráfica (*"pulsa el botón verde"*, *"pantalla modal"*).
+
 ## Resumen de casos de uso detallados
 
 | Caso de uso | Paquete | Transición en contexto |

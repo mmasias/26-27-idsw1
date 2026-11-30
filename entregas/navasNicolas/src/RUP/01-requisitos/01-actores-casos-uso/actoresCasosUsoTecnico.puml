@@ -2,15 +2,17 @@
 
 left to right direction
 
-' Vista de Tecnico (mantenimiento, diagnóstico e incidencias).
+' Vista de Tecnico (reposición, administración y mantenimiento).
 ' En la identificación de casos de uso solo se listan los casos de uso por actor (sin include ni extend).
+' Sin usuario no autenticado ni inicio/cierre de sesión.
 
-actor PersonalNoAutenticado
 actor Tecnico
 
-package Acceso {
-  usecase iniciarSesion as "iniciarSesion()"
-  usecase cerrarSesion as "cerrarSesion()"
+package ReposicionYCaja {
+  usecase reponerStock as "reponerStock()"
+  usecase gestionarCatalogo as "gestionarCatalogo()"
+  usecase gestionarMonedas as "gestionarMonedas()"
+  usecase consultarRegistros as "consultarRegistros()"
 }
 
 package Mantenimiento {
@@ -19,8 +21,10 @@ package Mantenimiento {
   usecase resolverIncidencia as "resolverIncidencia()"
 }
 
-PersonalNoAutenticado -- iniciarSesion
-Tecnico -- cerrarSesion
+Tecnico -- reponerStock
+Tecnico -- gestionarCatalogo
+Tecnico -- gestionarMonedas
+Tecnico -- consultarRegistros
 Tecnico -- cambiarModoServicio
 Tecnico -- diagnosticarSistema
 Tecnico -- resolverIncidencia

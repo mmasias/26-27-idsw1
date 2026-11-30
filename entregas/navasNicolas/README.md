@@ -1,18 +1,37 @@
-# Máquina Expendedora — Especificación de Requisitos (RUP)
+# Máquina Expendedora
 
-## Resumen de la tarea
+Especificación de la disciplina de **Requisitos (RUP)** para una **Máquina Expendedora** que opera exclusivamente con **monedas** (sin billetes) y **métodos de pago electrónicos**, sin autenticación ni inicio de sesión: el `Comprador` consulta el catálogo, selecciona un producto, paga y recoge su producto y cambio; y el `Tecnico` gestiona la reposición, el catálogo, las monedas y el mantenimiento de la máquina.
 
-Esta entrega recoge la especificación de la disciplina de **Requisitos (RUP)** para el sistema de una **Máquina Expendedora** que acepta exclusivamente **monedas** (sin billetes) y **métodos de pago electrónicos**. El trabajo cubre las tres actividades principales de requisitos sobre el dominio:
+## Por dónde empezar
 
-1. **Identificación de actores, casos de uso y contextos**: listado de los actores activos del sistema (`Comprador`, `Operador`, `Tecnico` y `PersonalNoAutenticado` para autenticación), sus 16 casos de uso (solo listados por actor, sin relaciones de inclusión ni extensión) y los diagramas de contexto que definen qué casos de uso son invocables en cada estado.
-2. **Priorización de casos de uso**: ordenación multicriterio de los casos de uso en 4 iteraciones en función del riesgo técnico, la contribución arquitectónica, las dependencias y el valor de negocio.
-3. **Detalle de casos de uso**: especificación completa mediante diagramas de estado PlantUML (vocabulario cerrado Actor/Sistema y semántica de colores verde/rojo/azul) de los **7 casos de uso del `Comprador`**: consulta de catálogo, selección de producto, pago con monedas, pago con método electrónico, dispensación, devolución de cambio y cancelación de compra.
+| Si quieres... | Empieza por |
+| --- | --- |
+| Ver los dos actores activos, los 14 casos de uso listados y los diagramas de contexto | [Actores y casos de uso](01-actores-casos-uso.md) |
+| Consultar el orden de iteraciones por riesgo, arquitectura, dependencias y valor | [Priorización de casos de uso](02-priorizacion.md) |
+| Revisar la especificación paso a paso de los 7 casos de uso del `Comprador` | [Detalle de casos de uso](03-detalle-casos-uso.md) |
+| Consultar los conceptos y términos cerrados del dominio | [Glosario del dominio](#glosario-del-dominio) |
 
-## Documentación
+## Roles del sistema
 
-1. [Actores y casos de uso](01-actores-casos-uso.md)
-2. [Priorización de casos de uso](02-priorizacion.md)
-3. [Detalle de casos de uso](03-detalle-casos-uso.md)
+| Comprador | Técnico |
+| --- | --- |
+| Consulta el catálogo y selecciona un producto por código | Cambia el modo de servicio entre `EN_SERVICIO` y `EN_MANTENIMIENTO` |
+| Paga con monedas o con método de pago electrónico, o cancela la compra | Repone stock, gestiona el catálogo, administra monedas y consulta registros |
+| Retira el producto dispensado y el cambio en monedas si aplica | Diagnostica el sistema y resuelve incidencias físicas u operativas |
+
+## Ciclo de compra (`Comprador`)
+
+![Diagrama de contexto del Comprador](src/images/RUP/01-requisitos/01-actores-casos-uso/diagramaContextoComprador.svg)
+
+## Cómo está pensado por dentro
+
+Tres piezas en orden descendente, de la más conceptual a la más concreta:
+
+- **[Actores y casos de uso](01-actores-casos-uso.md)** — los dos actores activos del sistema (`Comprador` y `Tecnico`, sin usuario no autenticado ni inicio de sesión), sus 14 casos de uso únicamente listados por actor (sin relaciones de inclusión ni extensión) y el diagrama de contexto de cada rol fijando cuándo es invocable cada caso de uso.
+- **[Priorización de casos de uso](02-priorizacion.md)** — planificación en 4 iteraciones priorizando en primer lugar los casos de uso de mayor riesgo transaccional y peso arquitectónico.
+- **[Detalle de casos de uso](03-detalle-casos-uso.md)** — los 7 casos de uso del `Comprador`, uno debajo de otro en orden descendente, cada uno con su diagrama de estados PlantUML en vocabulario cerrado Actor/Sistema y su ficha resumida.
+
+Las tres piezas son coherentes entre sí: el catálogo lista qué puede hacer cada actor, el diagrama de contexto fija desde qué estado se invoca cada caso de uso, la priorización ordena su construcción y el detalle especifica el comportamiento exacto de cada interacción.
 
 ## Glosario del dominio
 
@@ -24,6 +43,10 @@ Esta entrega recoge la especificación de la disciplina de **Requisitos (RUP)** 
 | **Saldo** | Importe en monedas acumulado por el `Comprador` durante una sesión de compra en curso. |
 | **Cambio** | Importe excedente (`saldo - precio`) que se devuelve en monedas tras un pago con monedas superior al precio. |
 | **Fondo de cambio** | Reserva de monedas destinada a cubrir la devolución de cambio. |
-| **Método de pago electrónico** | Medio de pago sin monedas admitido por la máquina (tarjeta contactless/chip, móvil o dispositivo equivalente). |
-| **Estado de servicio** | Situación operativa de la máquina: `EN_SERVICIO`, `MANTENIMIENTO` o `FUERA_DE_SERVICIO`. |
+| **Método de pago electrónico** | Medio de pago sin monedas admitido por la máquina (tarjeta contactless/chip, pago móvil o dispositivo equivalente). |
+| **Estado de servicio** | Situación operativa de la máquina: `EN_SERVICIO`, `EN_MANTENIMIENTO` o `FUERA_DE_SERVICIO`. |
 | **Incidencia** | Anomalía física u operativa registrada (fallo de entrega, atasco de monedas o fallo de devolución). |
+
+---
+
+<sub>Alcance de esta entrega: disciplina de Requisitos (RUP) para la Máquina Expendedora. Actores: `Comprador` y `Tecnico` (sin inicio de sesión). Medios de pago admitidos: monedas (sin billetes) y métodos de pago electrónicos. Los diagramas fuente PlantUML (`.puml`) se encuentran en `src/RUP/` y sus renders (`.svg`) en `src/images/RUP/`.</sub>
