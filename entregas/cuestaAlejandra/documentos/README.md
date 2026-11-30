@@ -26,7 +26,7 @@
 
 ## Diagrama de casos de uso
 
-[Casos de uso](26-27-idsw1-AC/entregas/cuestaAlejandra/images/casosDeUso.svg)
+[Casos de uso](https://github.com/Alejandracuesta/26-27-idsw1-AC/blob/entrega-003/entregas/cuestaAlejandra/images/casosDeUso.svg)
 
 ## Diagrama de contexto
 
@@ -35,13 +35,13 @@ Muestra en qué estado de la máquina se puede ejecutar el caso de uso:
 - **Disponible:** se puede comprar.
 - **Agotada:** ya no se puede comprar.
 
-[Contexto](26-27-idsw1-AC/entregas/cuestaAlejandra/images/diagramaContexto.svg)
+[Contexto](https://github.com/Alejandracuesta/26-27-idsw1-AC/blob/entrega-003/entregas/cuestaAlejandra/images/diagramaContexto.svg)
 
 ## Diagrama de estados — comprar Producto ()
 
 Muestra el caso de uso paso a paso: *Esperando Selección* → *Esperando Pago* → *Dispensando Producto* → *Devolviendo Cambio* (si sobra dinero). Si se cancela, va a *Devolviendo Dinero*.
 
-[Estados](26-27-idsw1-AC/entregas/cuestaAlejandra/images/diagramaEstados.svg)
+[Estados](https://github.com/Alejandracuesta/26-27-idsw1-AC/blob/entrega-003/entregas/cuestaAlejandra/images/diagramaEstados.svg)
 
 ## Definiciones
 
