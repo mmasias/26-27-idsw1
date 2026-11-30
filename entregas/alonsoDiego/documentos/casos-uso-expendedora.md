@@ -12,7 +12,6 @@
 
 ## 2. Catálogo de Casos de Uso
 
-Los casos de uso se modelan a nivel de negocio siguiendo la convención `verboEntidad()`, agrupando los distintos medios de pago y reacciones del sistema dentro del objetivo completo del actor:
 
 | Caso de uso | Actor | Acción |
 | :--- | :--- | :--- |
