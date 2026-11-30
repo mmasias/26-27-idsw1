@@ -26,12 +26,12 @@
 | Caso de uso | Paquete | Transición en contexto |
 | --- | --- | --- |
 | `consultarCatalogo()` | `Catalogo` | `REPOSO --> REPOSO` |
-| `seleccionarProducto()` | `Catalogo` | `REPOSO --> COMPRA_PENDIENTE` (fallo: `REPOSO`) |
-| `pagarConMonedas()` | `Pago` | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (parcial/fallo: `COMPRA_PENDIENTE`) |
+| `seleccionarProducto()` | `Catalogo` | `REPOSO --> PAGO_COMPLETADO`, `REPOSO --> COMPRA_PENDIENTE` o `REPOSO --> REPOSO` (fallo) |
+| `pagarConMonedas()` | `Pago` | `REPOSO --> REPOSO`, `COMPRA_PENDIENTE --> PAGO_COMPLETADO` o `COMPRA_PENDIENTE --> COMPRA_PENDIENTE` |
 | `pagarConMetodoElectronico()` | `Pago` | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (fallo: `COMPRA_PENDIENTE`) |
 | `dispensarProducto()` | `Entrega` | `PAGO_COMPLETADO --> REPOSO` o `PAGO_COMPLETADO --> CAMBIO_PENDIENTE` |
 | `devolverCambio()` | `Entrega` | `CAMBIO_PENDIENTE --> REPOSO` |
-| `cancelarCompra()` | `Pago` | `COMPRA_PENDIENTE --> REPOSO` |
+| `cancelarCompra()` | `Pago` | `COMPRA_PENDIENTE --> REPOSO` o `REPOSO --> REPOSO` |
 
 ---
 
@@ -63,17 +63,19 @@ Operación de solo lectura desde `REPOSO` que no modifica el estado de la máqui
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Seleccionar un producto disponible por su código e iniciar una compra en curso |
+| **Objetivo** | Seleccionar un producto disponible por su código, validar el saldo acumulado y habilitar la entrega o la cuota pendiente |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Catalogo` |
-| **Transición en contexto** | `REPOSO --> COMPRA_PENDIENTE` (self-loop `REPOSO --> REPOSO` en fallo) |
+| **Transición en contexto** | `REPOSO --> PAGO_COMPLETADO`, `REPOSO --> COMPRA_PENDIENTE` o `REPOSO --> REPOSO` (fallo) |
 
-Es la puerta de entrada desde `REPOSO` hacia `COMPRA_PENDIENTE`: reserva temporalmente una unidad del producto y habilita las opciones de pago (`pagarConMonedas()`, `pagarConMetodoElectronico()`) o cancelación (`cancelarCompra()`).
+Valida primero la disponibilidad del producto (`c1`) y a continuación comprueba si el saldo acumulado en monedas ya cubre el precio (`c2`):
 
-- **Asimetría de salidas**: si el código no existe, el stock es cero o el compartimento está bloqueado, el caso de uso termina por rama roja y hace self-loop a `REPOSO` sin iniciar sesión de compra.
+- **Saldo suficiente (`saldo >= precio` y cambio disponible)**: reserva el producto y pasa directamente a `PAGO_COMPLETADO` para dispensar sin pedir más monedas.
+- **Saldo insuficiente (`saldo < precio`)**: reserva el producto, presenta el saldo acumulado y el importe restante por cubrir, y abre `COMPRA_PENDIENTE` para completar el pago (`pagarConMonedas()`, `pagarConMetodoElectronico()`) o cancelar (`cancelarCompra()`).
+- **Fallo (rama roja)**: si el código no existe, el stock es cero, el compartimento está bloqueado o falta cambio exacto para el saldo ya introducido, retorna a `REPOSO` sin reservar el producto.
 - **Requisitos no funcionales**: validación y presentación en menos de 1 segundo; la reserva temporal mantiene consistencia del stock mientras dure la sesión.
-- **Relación con otros casos de uso**: continúa tras `consultarCatalogo()` y habilita `pagarConMonedas()`, `pagarConMetodoElectronico()` y `cancelarCompra()` en `COMPRA_PENDIENTE`.
+- **Relación con otros casos de uso**: puede invocarse tras `consultarCatalogo()` o tras acumular monedas con `pagarConMonedas()` desde `REPOSO`.
 
 ---
 
@@ -84,18 +86,18 @@ Es la puerta de entrada desde `REPOSO` hacia `COMPRA_PENDIENTE`: reserva tempora
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Cubrir el importe del producto seleccionado introduciendo monedas válidas |
+| **Objetivo** | Introducir monedas válidas para acumular saldo antes de elegir producto o cubrir de forma incremental la cuota restante |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
-| **Transición en contexto** | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (self-loop en saldo parcial o rechazo) |
+| **Transición en contexto** | `REPOSO --> REPOSO`, `COMPRA_PENDIENTE --> PAGO_COMPLETADO` o `COMPRA_PENDIENTE --> COMPRA_PENDIENTE` |
 
-La máquina únicamente admite monedas (no acepta billetes). En lugar de incluir bucles internos de reintento, cada introducción que deje el saldo por debajo del precio (o que sea rechazada) sale a `COMPRA_PENDIENTE`, desde donde el `Comprador` puede volver a invocar `pagarConMonedas()`, cambiar a `pagarConMetodoElectronico()` o invocar `cancelarCompra()`.
+La máquina únicamente admite monedas (no acepta billetes) y permite introducirlas tanto antes como después de elegir producto. Cada moneda válida con `saldo < precio` constituye un avance normal (rama **verde**) que vuelve a `COMPRA_PENDIENTE` mostrando el saldo acumulado y la cuota restante por cubrir (por ejemplo, para un producto de `1,50 €` tras meter `0,50 €`, el sistema solicita los `1,00 €` restantes), permitiendo seguir metiendo monedas, cambiar a pago electrónico o cancelar.
 
-- **Validación en dos niveles (`c1`, `c2`)**: primero se valida la moneda introducida (`c1`); si es válida, se evalúa si el saldo acumulado alcanza el precio y si el fondo de cambio cubre la diferencia (`c2`).
-- **Falta de cambio exacto**: si `saldo > precio` pero el fondo de cambio no puede cubrir la diferencia, se devuelve la última moneda introducida y permanece en `COMPRA_PENDIENTE`.
+- **Validación en dos niveles (`c1`, `c2`)**: primero se valida la moneda introducida (`c1`); si es válida, `c2` evalúa si hay producto seleccionado, si el saldo acumulado alcanza el precio y si el fondo de cambio cubre la diferencia.
+- **Errores (rama roja)**: únicamente se marcan en rojo las monedas no reconocidas/no admitidas o la falta de cambio exacto cuando `saldo > precio` (en cuyo caso se devuelve la última moneda introducida).
 - **Requisitos no funcionales**: precisión contable del 100 % y validación de cada moneda en menos de 2 segundos.
-- **Relación con otros casos de uso**: al cubrir el importe pasa a `PAGO_COMPLETADO` para ejecutar `dispensarProducto()`; si el comprador decide abortar antes de completar el pago, `cancelarCompra()` devuelve las monedas acumuladas.
+- **Relación con otros casos de uso**: desde `REPOSO` acumula saldo antes de `seleccionarProducto()`; desde `COMPRA_PENDIENTE` completa el importe hacia `PAGO_COMPLETADO` (`dispensarProducto()`), pudiendo cancelar en cualquier momento con `cancelarCompra()`.
 
 ---
 
@@ -177,11 +179,11 @@ Se ejecuta desde `CAMBIO_PENDIENTE` tras confirmar la entrega del producto cuand
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
-| **Transición en contexto** | `COMPRA_PENDIENTE --> REPOSO` |
+| **Transición en contexto** | `COMPRA_PENDIENTE --> REPOSO` o `REPOSO --> REPOSO` |
 
-Usa transiciones en **azul** para las cancelaciones explícitas del actor sin error del sistema; la rama **roja** queda reservada exclusivamente al fallo físico durante la devolución de las monedas.
+Usa transiciones en **azul** para las cancelaciones explícitas del actor sin error del sistema (tanto con un producto en curso desde `COMPRA_PENDIENTE` como para recuperar monedas ya introducidas en `REPOSO` antes de elegir producto); la rama **roja** queda reservada exclusivamente al fallo físico durante la devolución de las monedas.
 
 - **Sin monedas acumuladas (`c1`)**: si el saldo es cero, se libera la reserva del producto y vuelve directamente a `REPOSO`.
 - **Con monedas acumuladas (`c1` → `c2`)**: devuelve el 100 % de las monedas acumuladas antes de retornar a `REPOSO`; si falla la devolución física, registra una incidencia con el importe retenido y avisa al `Comprador`.
 - **Requisitos no funcionales**: la cancelación y devolución de monedas deben completarse en menos de 3 segundos.
-- **Relación con otros casos de uso**: es invocable desde `COMPRA_PENDIENTE` (abierto por `seleccionarProducto()`) y devuelve las monedas acumuladas por `pagarConMonedas()`.
+- **Relación con otros casos de uso**: es invocable desde `COMPRA_PENDIENTE` o desde `REPOSO` (con saldo > 0) y devuelve las monedas acumuladas por `pagarConMonedas()`.

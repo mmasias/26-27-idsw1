@@ -4,11 +4,18 @@ skinparam linetype polyline
 
 state COMPRA_PENDIENTE
 state REPOSO
+state REPOSO_SALIDA as "REPOSO"
 
 COMPRA_PENDIENTE -[#blue]-> cancelarCompra
 note on link
 [Producto seleccionado aún sin dispensar]
 <b>Comprador</b> solicita cancelar compra
+end note
+
+REPOSO -[#blue]-> cancelarCompra
+note on link
+[Sin producto seleccionado y saldo en monedas > 0]
+<b>Comprador</b> solicita devolución de monedas
 end note
 
 state cancelarCompra as "cancelarCompra()" {
@@ -32,24 +39,24 @@ state cancelarCompra as "cancelarCompra()" {
     c2 -[#blue]-> [*]
     note on link
     [devolución de monedas completada]
-    <b>Sistema</b> presenta confirmación de compra cancelada e importe devuelto
+    <b>Sistema</b> presenta confirmación de cancelación e importe devuelto
     end note
 
     c2 -[#red]-> [*]
     note on link
     [fallo físico en la devolución de monedas]
-    <b>Sistema</b> presenta mensaje de compra cancelada con importe pendiente de devolución
+    <b>Sistema</b> presenta mensaje de cancelación con importe pendiente de devolución
     end note
 }
 
-cancelarCompra -[#blue]-> REPOSO
+cancelarCompra -[#blue]-> REPOSO_SALIDA
 note on link
-reserva de producto liberada, monedas devueltas (si existían) y saldo de sesión en 0
+reserva liberada (si existía), monedas devueltas (si existían) y saldo de sesión en 0
 end note
 
-cancelarCompra -[#red]-> REPOSO
+cancelarCompra -[#red]-> REPOSO_SALIDA
 note on link
-reserva de producto liberada e incidencia registrada por importe retenido
+reserva liberada (si existía) e incidencia registrada por importe retenido
 end note
 
 @enduml

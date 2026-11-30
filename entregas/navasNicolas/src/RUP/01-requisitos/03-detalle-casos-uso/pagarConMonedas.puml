@@ -2,13 +2,21 @@
 
 skinparam linetype polyline
 
+state REPOSO
 state COMPRA_PENDIENTE
 state PAGO_COMPLETADO
 state COMPRA_PENDIENTE_SALIDA as "COMPRA_PENDIENTE"
+state REPOSO_SALIDA as "REPOSO"
+
+REPOSO -[#green]-> pagarConMonedas
+note on link
+[Máquina en servicio, sin producto seleccionado]
+<b>Comprador</b> solicita introducir moneda
+end note
 
 COMPRA_PENDIENTE -[#green]-> pagarConMonedas
 note on link
-[Producto seleccionado con precio fijado]
+[Producto seleccionado con precio fijado y saldo < precio]
 <b>Comprador</b> solicita pagar con monedas
 end note
 
@@ -20,7 +28,7 @@ state pagarConMonedas as "pagarConMonedas()" {
 
     [*] -[#green]-> EsperandoMoneda
     note on link
-    <b>Sistema</b> presenta importe pendiente por cubrir
+    <b>Sistema</b> presenta saldo acumulado e importe restante (si hay producto seleccionado)
     <b>Sistema</b> permite introducir moneda
     end note
 
@@ -39,19 +47,27 @@ state pagarConMonedas as "pagarConMonedas()" {
 
     c2 -[#green]-> [*]
     note on link
-    [saldo acumulado >= precio y fondo de cambio suficiente para la diferencia]
+    [sin producto seleccionado]
+    <b>Sistema</b> presenta saldo acumulado actualizado
+    <b>Sistema</b> permite seleccionar producto, introducir más monedas o cancelar
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [producto seleccionado y saldo acumulado < precio]
+    <b>Sistema</b> presenta saldo acumulado e importe restante por cubrir
+    <b>Sistema</b> permite introducir moneda, pagar con método electrónico o cancelar
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [producto seleccionado, saldo acumulado >= precio y fondo de cambio suficiente]
     <b>Sistema</b> presenta confirmación de importe cubierto
     end note
 
     c2 -[#red]-> [*]
     note on link
-    [saldo acumulado < precio]
-    <b>Sistema</b> presenta saldo acumulado e importe restante por cubrir
-    end note
-
-    c2 -[#red]-> [*]
-    note on link
-    [saldo acumulado > precio y fondo de cambio insuficiente para la diferencia]
+    [producto seleccionado, saldo acumulado > precio y fondo de cambio insuficiente]
     <b>Sistema</b> presenta mensaje de falta de cambio exacto
     end note
 }
@@ -61,9 +77,24 @@ note on link
 importe cubierto en monedas, listo para dispensar producto
 end note
 
+pagarConMonedas -[#green]-> COMPRA_PENDIENTE_SALIDA
+note on link
+saldo parcial acumulado (< precio), continúa esperando la cuota restante
+end note
+
+pagarConMonedas -[#green]-> REPOSO_SALIDA
+note on link
+saldo acumulado en monedas a la espera de selección de producto
+end note
+
 pagarConMonedas -[#red]-> COMPRA_PENDIENTE_SALIDA
 note on link
-moneda rechazada devuelta, saldo parcial acumulado o falta de cambio (última moneda devuelta)
+moneda rechazada o falta de cambio exacto (última moneda devuelta)
+end note
+
+pagarConMonedas -[#red]-> REPOSO_SALIDA
+note on link
+moneda no válida devuelta, sin cambios en el saldo
 end note
 
 @enduml

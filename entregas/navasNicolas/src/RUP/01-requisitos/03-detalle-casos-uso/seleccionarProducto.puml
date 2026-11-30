@@ -3,6 +3,7 @@
 skinparam linetype polyline
 
 state REPOSO
+state PAGO_COMPLETADO
 state COMPRA_PENDIENTE
 state REPOSO_SALIDA as "REPOSO"
 
@@ -15,7 +16,8 @@ end note
 state seleccionarProducto as "seleccionarProducto()" {
 
     state " " as EsperandoCodigo
-    state c <<choice>>
+    state c1 <<choice>>
+    state c2 <<choice>>
 
     [*] -[#green]-> EsperandoCodigo
     note on link
@@ -23,40 +25,62 @@ state seleccionarProducto as "seleccionarProducto()" {
     <b>Sistema</b> permite solicitar confirmar selección
     end note
 
-    EsperandoCodigo -[#green]-> c
+    EsperandoCodigo -[#green]-> c1
     note on link
     <b>Comprador</b> introduce código de producto
     <b>Comprador</b> solicita confirmar selección
     end note
 
-    c -[#green]-> [*]
-    note on link
-    [código existente, compartimento habilitado y stock > 0]
-    <b>Sistema</b> presenta nombre y precio del producto seleccionado
-    <b>Sistema</b> permite solicitar pago con monedas, pago electrónico o cancelación
-    end note
-
-    c -[#red]-> [*]
+    c1 -[#red]-> [*]
     note on link
     [código no existente en el catálogo]
     <b>Sistema</b> presenta mensaje de código no válido
     end note
 
-    c -[#red]-> [*]
+    c1 -[#red]-> [*]
     note on link
     [stock = 0 o compartimento bloqueado]
     <b>Sistema</b> presenta mensaje de producto agotado o no disponible
     end note
+
+    c1 -[#green]-> c2
+    note on link
+    [código existente, compartimento habilitado y stock > 0]
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [saldo acumulado >= precio y fondo de cambio suficiente para la diferencia]
+    <b>Sistema</b> presenta nombre, precio y confirmación de saldo suficiente
+    end note
+
+    c2 -[#green]-> [*]
+    note on link
+    [saldo acumulado < precio]
+    <b>Sistema</b> presenta nombre, precio, saldo acumulado e importe restante por cubrir
+    <b>Sistema</b> permite solicitar pago con monedas, pago electrónico o cancelación
+    end note
+
+    c2 -[#red]-> [*]
+    note on link
+    [saldo acumulado > precio y fondo de cambio insuficiente para la diferencia]
+    <b>Sistema</b> presenta mensaje de falta de cambio exacto
+    end note
 }
+
+seleccionarProducto -[#green]-> PAGO_COMPLETADO
+note on link
+producto reservado y saldo suficiente en monedas, listo para dispensar
+end note
 
 seleccionarProducto -[#green]-> COMPRA_PENDIENTE
 note on link
-producto reservado para la sesión de compra
+producto reservado; saldo insuficiente, espera cuota restante
 end note
 
 seleccionarProducto -[#red]-> REPOSO_SALIDA
 note on link
-código inválido o producto no disponible, sin cambios
+código inválido, producto no disponible o falta de cambio exacto, sin reserva
 end note
 
 @enduml

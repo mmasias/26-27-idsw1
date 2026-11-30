@@ -5,7 +5,8 @@ skinparam linetype polyline
 
 ' Diagrama de contexto del actor Comprador.
 ' Los estados son contextos de disponibilidad de casos de uso, no pantallas.
-' Cada rama de fallo con destino distinto al de éxito tiene su transición explícita.
+' Permite acumular monedas antes o después de seleccionar producto, validando el saldo
+' al seleccionar y en cada moneda introducida hasta cubrir el precio.
 
 state REPOSO
 state COMPRA_PENDIENTE
@@ -17,12 +18,21 @@ state CAMBIO_PENDIENTE
 ' Consulta de catálogo: siempre vuelve a REPOSO
 REPOSO --> REPOSO : consultarCatalogo()
 
-' Selección de producto: éxito abre COMPRA_PENDIENTE; código inválido o sin stock hace self-loop
+' Acumulación previa de monedas desde REPOSO (o devolución si cancela antes de elegir producto)
+REPOSO --> REPOSO : pagarConMonedas()
+REPOSO --> REPOSO : cancelarCompra()
+
+' Selección de producto:
+' - Si saldo >= precio y hay cambio disponible -> pasa directo a PAGO_COMPLETADO
+' - Si saldo < precio -> abre COMPRA_PENDIENTE solicitando la cuota restante
+' - Si código inválido, sin stock o falta cambio exacto -> self-loop en REPOSO
+REPOSO --> PAGO_COMPLETADO : seleccionarProducto()
 REPOSO --> COMPRA_PENDIENTE : seleccionarProducto()
 REPOSO --> REPOSO : seleccionarProducto()
 
-' Pago con monedas: si cubre el precio con cambio disponible pasa a PAGO_COMPLETADO;
-' si el saldo es parcial, la moneda no es válida o falta cambio, self-loop en COMPRA_PENDIENTE
+' Pago con monedas sobre compra pendiente:
+' - Si saldo >= precio y hay cambio -> PAGO_COMPLETADO
+' - Si saldo < precio (avance normal) o moneda inválida/falta cambio -> self-loop en COMPRA_PENDIENTE
 COMPRA_PENDIENTE --> PAGO_COMPLETADO : pagarConMonedas()
 COMPRA_PENDIENTE --> COMPRA_PENDIENTE : pagarConMonedas()
 

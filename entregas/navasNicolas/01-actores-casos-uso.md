@@ -22,8 +22,8 @@ Uno por actor en el que los estados no deben verse como pantallas, sino como **c
 
 ![Diagrama de contexto del Comprador](src/images/RUP/01-requisitos/01-actores-casos-uso/diagramaContextoComprador.svg)
 
-- **`REPOSO`** es el estado inicial cuando la máquina está en servicio: admite `consultarCatalogo()` (self-loop) y `seleccionarProducto()`, que abre `COMPRA_PENDIENTE` si el código es válido y tiene stock o hace self-loop en `REPOSO` si falla.
-- **`COMPRA_PENDIENTE`** habilita `pagarConMonedas()`, `pagarConMetodoElectronico()` y `cancelarCompra()`. Cuando el pago aún es parcial, la moneda no es válida, falta cambio o el pago electrónico es rechazado, el caso de uso permanece en `COMPRA_PENDIENTE` (self-loop explícito).
+- **`REPOSO`** es el estado inicial cuando la máquina está en servicio: admite `consultarCatalogo()`, `pagarConMonedas()` (acumular monedas antes de elegir producto), `cancelarCompra()` (recuperar monedas acumuladas antes de elegir producto) y `seleccionarProducto()`, que valida código/stock y el saldo acumulado: si ya alcanza el precio (`saldo >= precio` con cambio disponible) pasa directo a `PAGO_COMPLETADO`, si el saldo es insuficiente (`saldo < precio`) abre `COMPRA_PENDIENTE` solicitando la cuota restante, y si hay error hace self-loop en `REPOSO`.
+- **`COMPRA_PENDIENTE`** habilita `pagarConMonedas()`, `pagarConMetodoElectronico()` y `cancelarCompra()`. Al introducir monedas de forma incremental (`saldo < precio`), el caso de uso permanece en `COMPRA_PENDIENTE` mostrando el saldo acumulado y el importe restante hasta cubrir el precio (y también permanece en `COMPRA_PENDIENTE` si una moneda no es válida, falta cambio o el pago electrónico es rechazado).
 - **`PAGO_COMPLETADO`** ejecuta `dispensarProducto()` y retorna a `REPOSO` si el pago fue electrónico, con monedas exactas o si ocurre un error de entrega; si el pago fue con monedas y `saldo > precio`, pasa a `CAMBIO_PENDIENTE`.
 - **`CAMBIO_PENDIENTE`** ejecuta `devolverCambio()` en monedas y retorna a `REPOSO`.
 
