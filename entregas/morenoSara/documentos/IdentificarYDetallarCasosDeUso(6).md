@@ -1,8 +1,4 @@
 # 🥤 Especificación de Casos de Uso: Máquina Expendedora
-
-> **Disciplina:** Ingeniería de Requisitos (RUP)  
-> **Enfoque:** Modelado de comportamiento e interacción desde la perspectiva del actor **Comprador**.
-
 ---
 
 ## 1. Modelo de Casos de Uso
