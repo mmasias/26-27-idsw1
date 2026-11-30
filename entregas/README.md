@@ -18,6 +18,7 @@ El alcance de esta entrega se centra exclusivamente en el actor **Comprador** y 
 
 |![](images/actoresCasosUsoComprador.svg)|
 |-|
+|<div align=right><sup>Código fuente: [actoresCasosUsoComprador.puml](RUP/01-requisitos/01-actores-casos-uso/actoresCasosUsoComprador.puml)</sup></div>|
 
 </div>
 
@@ -31,6 +32,7 @@ El diagrama de estados detalla la conversación entre el **Comprador** (estados 
 
 |![](images/comprarProducto.svg)|
 |-|
+|<div align=right><sup>Código fuente: [comprarProducto.puml](RUP/01-requisitos/03-detalle-casos-uso/comprarProducto.puml)</sup></div>|
 
 </div>
 
