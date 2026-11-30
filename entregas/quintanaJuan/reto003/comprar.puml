@@ -1,0 +1,30 @@
+@startuml
+title Máquina expendedora · Caso de uso «Comprar»
+
+state "Elección del método de pago\n(efectivo por defecto)" as Metodo
+state "Esperando selección del producto\npara pago en efectivo" as ElegirEfectivo
+state "Producto seleccionado\nEsperando efectivo" as EsperandoEfectivo
+state "Esperando selección del producto\npara pago con tarjeta" as ElegirTarjeta
+state "Producto seleccionado\nEsperando pago con tarjeta" as EsperandoTarjeta
+state "Pago con tarjeta autorizado\nEsperando nueva selección del producto" as RepetirSeleccion
+state "Producto dispensado\nPendiente de recogida" as Recogida
+
+[*] --> Metodo
+
+Metodo --> ElegirEfectivo : Elegir efectivo
+Metodo --> EsperandoEfectivo : Seleccionar producto sin elegir método\n/ aplicar efectivo por defecto
+ElegirEfectivo --> EsperandoEfectivo : Seleccionar producto
+
+EsperandoEfectivo --> Metodo : Volver atrás\n/ descartar la selección y devolver el crédito
+EsperandoEfectivo --> EsperandoEfectivo : Introducir moneda [crédito insuficiente]\n/ mostrar importe pendiente
+EsperandoEfectivo --> Recogida : Introducir moneda [importe cubierto y cambio posible]\n/ dispensar producto y devolver cambio si procede
+EsperandoEfectivo --> EsperandoEfectivo : Introducir moneda [importe cubierto y cambio imposible]\n/ devolver crédito y solicitar importe exacto
+
+Metodo --> ElegirTarjeta : Elegir tarjeta
+ElegirTarjeta --> EsperandoTarjeta : Seleccionar producto
+EsperandoTarjeta --> EsperandoTarjeta : Presentar tarjeta [pago rechazado]\n/ informar y permitir reintento
+EsperandoTarjeta --> RepetirSeleccion : Presentar tarjeta [pago autorizado]
+RepetirSeleccion --> Recogida : Volver a seleccionar el mismo producto\n/ dispensar producto
+
+Recogida --> [*] : Recoger producto
+@enduml
