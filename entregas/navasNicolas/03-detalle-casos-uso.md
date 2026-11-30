@@ -25,13 +25,13 @@
 
 | Caso de uso | Paquete | Transición en contexto |
 | --- | --- | --- |
-| `consultarCatalogo()` | `Catalogo` | `REPOSO --> REPOSO` |
-| `seleccionarProducto()` | `Catalogo` | `REPOSO --> PAGO_COMPLETADO`, `REPOSO --> COMPRA_PENDIENTE` o `REPOSO --> REPOSO` (fallo) |
-| `pagarConMonedas()` | `Pago` | `REPOSO --> REPOSO`, `COMPRA_PENDIENTE --> PAGO_COMPLETADO` o `COMPRA_PENDIENTE --> COMPRA_PENDIENTE` |
-| `pagarConMetodoElectronico()` | `Pago` | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (fallo: `COMPRA_PENDIENTE`) |
+| `consultarCatalogo()` | `Catalogo` | `REPOSO --> REPOSO` o `SALDO_CARGADO --> SALDO_CARGADO` |
+| `seleccionarProducto()` | `Catalogo` | `REPOSO --> REPOSO`, `SALDO_CARGADO --> PAGO_COMPLETADO` o `SALDO_CARGADO --> SALDO_CARGADO` |
+| `pagarConMonedas()` | `Pago` | `REPOSO --> SALDO_CARGADO` (fallo: `REPOSO`) o `SALDO_CARGADO --> SALDO_CARGADO` |
+| `pagarConMetodoElectronico()` | `Pago` | `REPOSO --> SALDO_CARGADO` (fallo: `REPOSO`) o `SALDO_CARGADO --> SALDO_CARGADO` |
 | `dispensarProducto()` | `Entrega` | `PAGO_COMPLETADO --> REPOSO` o `PAGO_COMPLETADO --> CAMBIO_PENDIENTE` |
 | `devolverCambio()` | `Entrega` | `CAMBIO_PENDIENTE --> REPOSO` |
-| `cancelarCompra()` | `Pago` | `COMPRA_PENDIENTE --> REPOSO` o `REPOSO --> REPOSO` |
+| `cancelarCompra()` | `Pago` | `SALDO_CARGADO --> REPOSO` |
 
 ---
 
@@ -46,13 +46,13 @@
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Catalogo` |
-| **Transición en contexto** | `REPOSO --> REPOSO` |
+| **Transición en contexto** | `REPOSO --> REPOSO` o `SALDO_CARGADO --> SALDO_CARGADO` |
 
-Operación de solo lectura desde `REPOSO` que no modifica el estado de la máquina ni inicia una sesión de compra.
+Operación de solo lectura que no modifica el saldo ni el estado de la máquina, disponible tanto en `REPOSO` como con saldo ya cargado (`SALDO_CARGADO`).
 
-- **Catálogo vacío (rama roja)**: si ningún producto se encuentra activo en la máquina, presenta aviso de catálogo sin productos disponibles y retorna a `REPOSO`.
+- **Catálogo vacío (rama roja)**: si ningún producto se encuentra activo en la máquina, presenta aviso de catálogo sin productos disponibles y mantiene el estado actual.
 - **Requisitos no funcionales**: respuesta en menos de 1 segundo y disponibilidad sincronizada con el stock real de los compartimentos habilitados.
-- **Relación con otros casos de uso**: paso previo habitual a `seleccionarProducto()`.
+- **Relación con otros casos de uso**: paso previo habitual a `seleccionarProducto()`, `pagarConMonedas()` o `pagarConMetodoElectronico()`.
 
 ---
 
@@ -63,19 +63,22 @@ Operación de solo lectura desde `REPOSO` que no modifica el estado de la máqui
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Seleccionar un producto disponible por su código, validar el saldo acumulado y habilitar la entrega o la cuota pendiente |
+| **Objetivo** | Consultar el precio de un producto por su código antes de cargar saldo o confirmar la compra una vez cargado el saldo o habilitado el pago electrónico |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Catalogo` |
-| **Transición en contexto** | `REPOSO --> PAGO_COMPLETADO`, `REPOSO --> COMPRA_PENDIENTE` o `REPOSO --> REPOSO` (fallo) |
+| **Transición en contexto** | `REPOSO --> REPOSO`, `SALDO_CARGADO --> PAGO_COMPLETADO` o `SALDO_CARGADO --> SALDO_CARGADO` |
 
-Valida primero la disponibilidad del producto (`c1`) y a continuación comprueba si el saldo acumulado en monedas ya cubre el precio (`c2`):
+El comprador introduce el código en dos momentos: **antes de pagar** para conocer el importe y **después de cargar saldo o habilitar el método electrónico** para confirmar la compra y dispensar.
 
-- **Saldo suficiente (`saldo >= precio` y cambio disponible)**: reserva el producto y pasa directamente a `PAGO_COMPLETADO` para dispensar sin pedir más monedas.
-- **Saldo insuficiente (`saldo < precio`)**: reserva el producto, presenta el saldo acumulado y el importe restante por cubrir, y abre `COMPRA_PENDIENTE` para completar el pago (`pagarConMonedas()`, `pagarConMetodoElectronico()`) o cancelar (`cancelarCompra()`).
-- **Fallo (rama roja)**: si el código no existe, el stock es cero, el compartimento está bloqueado o falta cambio exacto para el saldo ya introducido, retorna a `REPOSO` sin reservar el producto.
-- **Requisitos no funcionales**: validación y presentación en menos de 1 segundo; la reserva temporal mantiene consistencia del stock mientras dure la sesión.
-- **Relación con otros casos de uso**: puede invocarse tras `consultarCatalogo()` o tras acumular monedas con `pagarConMonedas()` desde `REPOSO`.
+- **Validación de producto (`c1`)**: si el código no existe, el stock es cero o el compartimento está bloqueado (rama roja), avisa del error y mantiene el estado actual (`REPOSO` o `SALDO_CARGADO` conservando el saldo).
+- **Validación de saldo (`c2`)**:
+  - **Sin saldo cargado (`REPOSO`)**: muestra nombre y precio del producto y vuelve a `REPOSO` **sin reservarlo**; el comprador debe cargar monedas o habilitar el método electrónico y volver a introducir el código.
+  - **Con monedas insuficientes (`SALDO_CARGADO`, `saldo < precio`)**: muestra nombre, precio, saldo acumulado y la cuota restante por cubrir, permaneciendo en `SALDO_CARGADO` sin reservar el producto hasta que complete el importe y vuelva a marcar el código.
+  - **Con saldo suficiente o pago electrónico habilitado (`SALDO_CARGADO`)**: reserva el producto, confirma el cobro y pasa a `PAGO_COMPLETADO` para dispensar.
+  - **Falta de cambio exacto o importe no autorizado (rama roja)**: informa del problema y permanece en `SALDO_CARGADO` conservando el saldo cargado.
+- **Requisitos no funcionales**: validación y presentación en menos de 1 segundo.
+- **Relación con otros casos de uso**: se combina con `pagarConMonedas()` y `pagarConMetodoElectronico()`, y abre `PAGO_COMPLETADO` para ejecutar `dispensarProducto()`.
 
 ---
 
@@ -86,18 +89,18 @@ Valida primero la disponibilidad del producto (`c1`) y a continuación comprueba
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Introducir monedas válidas para acumular saldo antes de elegir producto o cubrir de forma incremental la cuota restante |
+| **Objetivo** | Introducir monedas válidas para cargar y acumular saldo de forma incremental antes de confirmar el código del producto |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
-| **Transición en contexto** | `REPOSO --> REPOSO`, `COMPRA_PENDIENTE --> PAGO_COMPLETADO` o `COMPRA_PENDIENTE --> COMPRA_PENDIENTE` |
+| **Transición en contexto** | `REPOSO --> SALDO_CARGADO` (fallo: `REPOSO`) o `SALDO_CARGADO --> SALDO_CARGADO` |
 
-La máquina únicamente admite monedas (no acepta billetes) y permite introducirlas tanto antes como después de elegir producto. Cada moneda válida con `saldo < precio` constituye un avance normal (rama **verde**) que vuelve a `COMPRA_PENDIENTE` mostrando el saldo acumulado y la cuota restante por cubrir (por ejemplo, para un producto de `1,50 €` tras meter `0,50 €`, el sistema solicita los `1,00 €` restantes), permitiendo seguir metiendo monedas, cambiar a pago electrónico o cancelar.
+La máquina únicamente admite monedas (no acepta billetes). Cada moneda válida se suma al saldo acumulado en `SALDO_CARGADO` (por ejemplo, `0,50 €` → `1,00 €` → `1,50 €`); una vez cargado el importe deseado, el comprador debe introducir el código del producto mediante `seleccionarProducto()` para confirmar la compra y dispensar.
 
-- **Validación en dos niveles (`c1`, `c2`)**: primero se valida la moneda introducida (`c1`); si es válida, `c2` evalúa si hay producto seleccionado, si el saldo acumulado alcanza el precio y si el fondo de cambio cubre la diferencia.
-- **Errores (rama roja)**: únicamente se marcan en rojo las monedas no reconocidas/no admitidas o la falta de cambio exacto cuando `saldo > precio` (en cuyo caso se devuelve la última moneda introducida).
+- **Moneda no válida (rama roja)**: si la moneda no es reconocida o su denominación no está admitida, se devuelve sin alterar el saldo acumulado.
+- **Cambio desde método electrónico previo**: si existía una preautorización electrónica activa en `SALDO_CARGADO`, introducir una moneda válida la anula para no mezclar medios de pago.
 - **Requisitos no funcionales**: precisión contable del 100 % y validación de cada moneda en menos de 2 segundos.
-- **Relación con otros casos de uso**: desde `REPOSO` acumula saldo antes de `seleccionarProducto()`; desde `COMPRA_PENDIENTE` completa el importe hacia `PAGO_COMPLETADO` (`dispensarProducto()`), pudiendo cancelar en cualquier momento con `cancelarCompra()`.
+- **Relación con otros casos de uso**: carga el saldo necesario para confirmar `seleccionarProducto()`; las monedas acumuladas se pueden recuperar en cualquier momento mediante `cancelarCompra()`.
 
 ---
 
@@ -108,18 +111,18 @@ La máquina únicamente admite monedas (no acepta billetes) y permite introducir
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Cubrir el importe exacto del producto seleccionado mediante un método de pago electrónico |
+| **Objetivo** | Habilitar mediante preautorización un método de pago electrónico para confirmar a continuación el código del producto |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
-| **Transición en contexto** | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (self-loop en fallo o rechazo) |
+| **Transición en contexto** | `REPOSO --> SALDO_CARGADO` (fallo: `REPOSO`) o `SALDO_CARGADO --> SALDO_CARGADO` |
 
-Permite abonar la compra mediante métodos de pago electrónicos (tarjeta contactless/chip, pago móvil o equivalente). No se modela ningún actor pasivo externo para el servicio de autorización financiera: su resultado (autorizado, rechazado o no disponible) se representa como condiciones de guarda en `c2`.
+Permite habilitar un método de pago electrónico (tarjeta contactless/chip, pago móvil o equivalente) mediante preautorización en `SALDO_CARGADO`, siguiendo el mismo flujo uniforme: tras habilitarlo, el comprador introduce el código del producto en `seleccionarProducto()` para ejecutar el cargo exacto y dispensar. No se modela ningún actor pasivo externo para el servicio de autorización financiera: su resultado se representa como condiciones de guarda en `c2`.
 
-- **Saldo previo en monedas**: si el `Comprador` había introducido monedas previamente antes de elegir pago electrónico, las monedas acumuladas se devuelven íntegramente para no mezclar medios de pago.
-- **Sin cargo en error**: lectura fallida, rechazo o indisponibilidad temporal mantienen el estado en `COMPRA_PENDIENTE` sin aplicar cargo alguno.
+- **Saldo previo en monedas**: si el `Comprador` había introducido monedas antes de habilitar el pago electrónico, las monedas acumuladas se devuelven íntegramente para no mezclar medios de pago.
+- **Sin cargo en error (rama roja)**: lectura fallida, rechazo o indisponibilidad temporal mantienen el estado anterior (`REPOSO` o `SALDO_CARGADO` con las monedas previas intactas) sin aplicar cargo alguno.
 - **Requisitos no funcionales**: resolución o expiración de la autorización en un máximo de 15 segundos; los datos sensibles del método de pago no se almacenan ni se presentan en claro.
-- **Relación con otros casos de uso**: al autorizarse el cargo pasa a `PAGO_COMPLETADO` para ejecutar `dispensarProducto()`, y comparte `COMPRA_PENDIENTE` con `pagarConMonedas()` y `cancelarCompra()`.
+- **Relación con otros casos de uso**: habilita `SALDO_CARGADO` para confirmar `seleccionarProducto()` o anular la preautorización con `cancelarCompra()`.
 
 ---
 
@@ -136,14 +139,14 @@ Permite abonar la compra mediante métodos de pago electrónicos (tarjeta contac
 | **Paquete** | `Entrega` |
 | **Transición en contexto** | `PAGO_COMPLETADO --> REPOSO` o `PAGO_COMPLETADO --> CAMBIO_PENDIENTE` |
 
-Se ejecuta desde `PAGO_COMPLETADO` y garantiza la atomicidad entre entrega física, descuento de stock y consolidación del pago.
+Se ejecuta desde `PAGO_COMPLETADO` tras confirmar el código en `seleccionarProducto()` y garantiza la atomicidad entre entrega física, descuento de stock y consolidación del pago.
 
 - **Entrega confirmada (`c1` → `c2`)**:
   - Si el pago fue con método electrónico o con monedas exactas (`saldo = precio`), la transacción finaliza y vuelve a `REPOSO`.
   - Si el pago fue con monedas y `saldo > precio`, pasa a `CAMBIO_PENDIENTE` para ejecutar `devolverCambio()`.
 - **Fallo de entrega (rama roja en `c1`)**: si la entrega física no se confirma, la venta no se consolida, no se descuenta stock, se registra una incidencia en el compartimento y se aplica reembolso automático (devolución de monedas o anulación del cargo electrónico), retornando a `REPOSO`.
 - **Requisitos no funcionales**: tiempo máximo de entrega de 10 segundos y atomicidad estricta entre confirmación física y cobro.
-- **Relación con otros casos de uso**: se ejecuta tras `pagarConMonedas()` o `pagarConMetodoElectronico()`, y da paso a `devolverCambio()` cuando queda cambio pendiente en monedas.
+- **Relación con otros casos de uso**: se ejecuta tras la confirmación en `seleccionarProducto()` y da paso a `devolverCambio()` cuando queda cambio pendiente en monedas.
 
 ---
 
@@ -164,7 +167,7 @@ Se ejecuta desde `CAMBIO_PENDIENTE` tras confirmar la entrega del producto cuand
 
 - **Fallo físico durante la entrega (rama roja)**: si ocurre un atasco o fallo al entregar las monedas de cambio, se registra una incidencia con el importe exacto no entregado y se presentan instrucciones de reclamación al `Comprador`.
 - **Requisitos no funcionales**: la suma de las monedas entregadas debe coincidir exactamente con `saldo - precio`.
-- **Relación con otros casos de uso**: se ejecuta tras `dispensarProducto()` y se apoya en la comprobación previa del fondo de cambio realizada por `pagarConMonedas()`.
+- **Relación con otros casos de uso**: se ejecuta tras `dispensarProducto()` y se apoya en la comprobación previa del fondo de cambio realizada en `seleccionarProducto()`.
 
 ---
 
@@ -175,15 +178,15 @@ Se ejecuta desde `CAMBIO_PENDIENTE` tras confirmar la entrega del producto cuand
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Anular la compra en curso antes de la entrega, liberar el producto y devolver las monedas acumuladas si existen |
+| **Objetivo** | Anular la operación antes de confirmar la dispensación, devolviendo las monedas acumuladas o anulando la preautorización electrónica |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
-| **Transición en contexto** | `COMPRA_PENDIENTE --> REPOSO` o `REPOSO --> REPOSO` |
+| **Transición en contexto** | `SALDO_CARGADO --> REPOSO` |
 
-Usa transiciones en **azul** para las cancelaciones explícitas del actor sin error del sistema (tanto con un producto en curso desde `COMPRA_PENDIENTE` como para recuperar monedas ya introducidas en `REPOSO` antes de elegir producto); la rama **roja** queda reservada exclusivamente al fallo físico durante la devolución de las monedas.
+Usa transiciones en **azul** para las cancelaciones explícitas del actor sin error del sistema; la rama **roja** queda reservada exclusivamente al fallo físico durante la devolución de las monedas.
 
-- **Sin monedas acumuladas (`c1`)**: si el saldo es cero, se libera la reserva del producto y vuelve directamente a `REPOSO`.
+- **Con pago electrónico habilitado (`c1`)**: anula la preautorización sin aplicar cargo alguno y vuelve a `REPOSO`.
 - **Con monedas acumuladas (`c1` → `c2`)**: devuelve el 100 % de las monedas acumuladas antes de retornar a `REPOSO`; si falla la devolución física, registra una incidencia con el importe retenido y avisa al `Comprador`.
 - **Requisitos no funcionales**: la cancelación y devolución de monedas deben completarse en menos de 3 segundos.
-- **Relación con otros casos de uso**: es invocable desde `COMPRA_PENDIENTE` o desde `REPOSO` (con saldo > 0) y devuelve las monedas acumuladas por `pagarConMonedas()`.
+- **Relación con otros casos de uso**: es invocable desde `SALDO_CARGADO` (abierto por `pagarConMonedas()` o `pagarConMetodoElectronico()`).

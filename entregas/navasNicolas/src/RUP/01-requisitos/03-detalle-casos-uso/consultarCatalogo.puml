@@ -3,11 +3,19 @@
 skinparam linetype polyline
 
 state REPOSO
+state SALDO_CARGADO
 state REPOSO_SALIDA as "REPOSO"
+state SALDO_CARGADO_SALIDA as "SALDO_CARGADO"
 
 REPOSO -[#green]-> consultarCatalogo
 note on link
-[Máquina en servicio]
+[Máquina en servicio, sin saldo cargado]
+<b>Comprador</b> solicita consultar catálogo
+end note
+
+SALDO_CARGADO -[#green]-> consultarCatalogo
+note on link
+[Máquina en servicio, con saldo cargado]
 <b>Comprador</b> solicita consultar catálogo
 end note
 
@@ -33,12 +41,22 @@ state consultarCatalogo as "consultarCatalogo()" {
 
 consultarCatalogo -[#green]-> REPOSO_SALIDA
 note on link
-catálogo presentado, sin cambios
+catálogo presentado desde reposo, sin cambios
+end note
+
+consultarCatalogo -[#green]-> SALDO_CARGADO_SALIDA
+note on link
+catálogo presentado conservando el saldo cargado
 end note
 
 consultarCatalogo -[#red]-> REPOSO_SALIDA
 note on link
 catálogo vacío, sin cambios
+end note
+
+consultarCatalogo -[#red]-> SALDO_CARGADO_SALIDA
+note on link
+catálogo vacío, conserva el saldo cargado
 end note
 
 @enduml

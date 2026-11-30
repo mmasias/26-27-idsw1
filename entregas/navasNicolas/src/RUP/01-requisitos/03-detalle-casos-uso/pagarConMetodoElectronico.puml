@@ -2,14 +2,21 @@
 
 skinparam linetype polyline
 
-state COMPRA_PENDIENTE
-state PAGO_COMPLETADO
-state COMPRA_PENDIENTE_SALIDA as "COMPRA_PENDIENTE"
+state REPOSO
+state SALDO_CARGADO
+state SALDO_CARGADO_SALIDA as "SALDO_CARGADO"
+state REPOSO_SALIDA as "REPOSO"
 
-COMPRA_PENDIENTE -[#green]-> pagarConMetodoElectronico
+REPOSO -[#green]-> pagarConMetodoElectronico
 note on link
-[Producto seleccionado con precio fijado]
-<b>Comprador</b> solicita pagar con método electrónico
+[Máquina en servicio, sin saldo cargado]
+<b>Comprador</b> solicita habilitar método de pago electrónico
+end note
+
+SALDO_CARGADO -[#green]-> pagarConMetodoElectronico
+note on link
+[Máquina en servicio, con monedas acumuladas]
+<b>Comprador</b> solicita habilitar método de pago electrónico
 end note
 
 state pagarConMetodoElectronico as "pagarConMetodoElectronico()" {
@@ -20,7 +27,6 @@ state pagarConMetodoElectronico as "pagarConMetodoElectronico()" {
 
     [*] -[#green]-> EsperandoMedioPago
     note on link
-    <b>Sistema</b> presenta importe a cobrar
     <b>Sistema</b> permite introducir método de pago electrónico
     end note
 
@@ -39,13 +45,14 @@ state pagarConMetodoElectronico as "pagarConMetodoElectronico()" {
 
     c2 -[#green]-> [*]
     note on link
-    [pago electrónico autorizado]
-    <b>Sistema</b> presenta confirmación de pago autorizado
+    [preautorización electrónica aprobada]
+    <b>Sistema</b> presenta confirmación de método de pago electrónico habilitado
+    <b>Sistema</b> permite introducir código de producto o cancelar
     end note
 
     c2 -[#red]-> [*]
     note on link
-    [pago electrónico rechazado]
+    [preautorización electrónica rechazada]
     <b>Sistema</b> presenta mensaje de pago rechazado
     end note
 
@@ -56,14 +63,19 @@ state pagarConMetodoElectronico as "pagarConMetodoElectronico()" {
     end note
 }
 
-pagarConMetodoElectronico -[#green]-> PAGO_COMPLETADO
+pagarConMetodoElectronico -[#green]-> SALDO_CARGADO_SALIDA
 note on link
-cargo autorizado; saldo en monedas previo devuelto si existía
+pago electrónico habilitado; monedas previas devueltas si existían, listo para marcar el código del producto
 end note
 
-pagarConMetodoElectronico -[#red]-> COMPRA_PENDIENTE_SALIDA
+pagarConMetodoElectronico -[#red]-> REPOSO_SALIDA
 note on link
-sin cargo aplicado, sigue en compra pendiente
+sin cargo ni preautorización aplicada, permanece en reposo
+end note
+
+pagarConMetodoElectronico -[#red]-> SALDO_CARGADO_SALIDA
+note on link
+sin cargo aplicado, conserva saldo previo en monedas
 end note
 
 @enduml

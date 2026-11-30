@@ -15,9 +15,9 @@ Especificación de la disciplina de **Requisitos (RUP)** para una **Máquina Exp
 
 | Comprador | Técnico |
 | --- | --- |
-| Consulta el catálogo y selecciona un producto por código | Cambia el modo de servicio entre `EN_SERVICIO` y `EN_MANTENIMIENTO` |
-| Paga con monedas o con método de pago electrónico, o cancela la compra | Repone stock, gestiona el catálogo, administra monedas y consulta registros |
-| Retira el producto dispensado y el cambio en monedas si aplica | Diagnostica el sistema y resuelve incidencias físicas u operativas |
+| Consulta el catálogo o introduce el código de un producto para ver su precio | Cambia el modo de servicio entre `EN_SERVICIO` y `EN_MANTENIMIENTO` |
+| Carga saldo con monedas o habilita un método de pago electrónico (o cancela) | Repone stock, gestiona el catálogo, administra monedas y consulta registros |
+| Vuelve a introducir el código ya con saldo cargado y retira producto y cambio | Diagnostica el sistema y resuelve incidencias físicas u operativas |
 
 ## Ciclo de compra (`Comprador`)
 

@@ -3,98 +3,65 @@
 skinparam linetype polyline
 
 state REPOSO
-state COMPRA_PENDIENTE
-state PAGO_COMPLETADO
-state COMPRA_PENDIENTE_SALIDA as "COMPRA_PENDIENTE"
+state SALDO_CARGADO
+state SALDO_CARGADO_SALIDA as "SALDO_CARGADO"
 state REPOSO_SALIDA as "REPOSO"
 
 REPOSO -[#green]-> pagarConMonedas
 note on link
-[Máquina en servicio, sin producto seleccionado]
+[Máquina en servicio, saldo = 0]
 <b>Comprador</b> solicita introducir moneda
 end note
 
-COMPRA_PENDIENTE -[#green]-> pagarConMonedas
+SALDO_CARGADO -[#green]-> pagarConMonedas
 note on link
-[Producto seleccionado con precio fijado y saldo < precio]
-<b>Comprador</b> solicita pagar con monedas
+[Máquina en servicio, con saldo previo cargado]
+<b>Comprador</b> solicita introducir moneda
 end note
 
 state pagarConMonedas as "pagarConMonedas()" {
 
     state " " as EsperandoMoneda
-    state c1 <<choice>>
-    state c2 <<choice>>
+    state c <<choice>>
 
     [*] -[#green]-> EsperandoMoneda
     note on link
-    <b>Sistema</b> presenta saldo acumulado e importe restante (si hay producto seleccionado)
+    <b>Sistema</b> presenta saldo acumulado actual
     <b>Sistema</b> permite introducir moneda
     end note
 
-    EsperandoMoneda -[#green]-> c1
+    EsperandoMoneda -[#green]-> c
     note on link
     <b>Comprador</b> introduce moneda
     end note
 
-    c1 -[#red]-> [*]
+    c -[#green]-> [*]
+    note on link
+    [moneda reconocida y denominación admitida]
+    <b>Sistema</b> presenta saldo acumulado actualizado
+    <b>Sistema</b> permite introducir más monedas, seleccionar producto o cancelar
+    end note
+
+    c -[#red]-> [*]
     note on link
     [moneda no reconocida o denominación no admitida]
     <b>Sistema</b> presenta mensaje de moneda no válida
     end note
-
-    c1 -[#green]-> c2
-
-    c2 -[#green]-> [*]
-    note on link
-    [sin producto seleccionado]
-    <b>Sistema</b> presenta saldo acumulado actualizado
-    <b>Sistema</b> permite seleccionar producto, introducir más monedas o cancelar
-    end note
-
-    c2 -[#green]-> [*]
-    note on link
-    [producto seleccionado y saldo acumulado < precio]
-    <b>Sistema</b> presenta saldo acumulado e importe restante por cubrir
-    <b>Sistema</b> permite introducir moneda, pagar con método electrónico o cancelar
-    end note
-
-    c2 -[#green]-> [*]
-    note on link
-    [producto seleccionado, saldo acumulado >= precio y fondo de cambio suficiente]
-    <b>Sistema</b> presenta confirmación de importe cubierto
-    end note
-
-    c2 -[#red]-> [*]
-    note on link
-    [producto seleccionado, saldo acumulado > precio y fondo de cambio insuficiente]
-    <b>Sistema</b> presenta mensaje de falta de cambio exacto
-    end note
 }
 
-pagarConMonedas -[#green]-> PAGO_COMPLETADO
+pagarConMonedas -[#green]-> SALDO_CARGADO_SALIDA
 note on link
-importe cubierto en monedas, listo para dispensar producto
-end note
-
-pagarConMonedas -[#green]-> COMPRA_PENDIENTE_SALIDA
-note on link
-saldo parcial acumulado (< precio), continúa esperando la cuota restante
-end note
-
-pagarConMonedas -[#green]-> REPOSO_SALIDA
-note on link
-saldo acumulado en monedas a la espera de selección de producto
-end note
-
-pagarConMonedas -[#red]-> COMPRA_PENDIENTE_SALIDA
-note on link
-moneda rechazada o falta de cambio exacto (última moneda devuelta)
+moneda aceptada y saldo actualizado (si existía pago electrónico habilitado, se anula); listo para más monedas o marcar código
 end note
 
 pagarConMonedas -[#red]-> REPOSO_SALIDA
 note on link
-moneda no válida devuelta, sin cambios en el saldo
+moneda no válida devuelta, saldo permanece en 0
+end note
+
+pagarConMonedas -[#red]-> SALDO_CARGADO_SALIDA
+note on link
+moneda no válida devuelta, conserva el saldo previo
 end note
 
 @enduml
