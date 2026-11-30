@@ -76,11 +76,11 @@ state comprarProducto as "comprarProducto()" {
     <b>Sistema</b> presenta producto y cambio si corresponde
     end note
 
-    c_validacion -[#red]-> EsperandoProductoFinal
+    c_validacion -[#red]-> [*]
     note on link
     [Sin stock o saldo insuficiente]
     <b>Sistema</b> presenta mensaje de error
-    <b>Sistema</b> permite solicitar otro producto o cancelación
+    <b>Sistema</b> presenta devolución de saldo
     end note
 }
 
@@ -88,7 +88,12 @@ state SISTEMA_DISPONIBLE_SALIDA as "SISTEMA_DISPONIBLE"
 
 comprarProducto -[#green]-> SISTEMA_DISPONIBLE_SALIDA
 note on link
-producto entregado, stock actualizado
+producto entregado, stock actualizado y cambio devuelto
+end note
+
+comprarProducto -[#red]-> SISTEMA_DISPONIBLE_SALIDA
+note on link
+compra fallida, saldo devuelto
 end note
 
 comprarProducto -[#blue]-> SISTEMA_DISPONIBLE_SALIDA

@@ -5,9 +5,9 @@ left to right direction
 actor Comprador
 
 usecase comprarProducto as "comprarProducto()"
-usecase consultarPrecio as "consultarPrecio()"
+usecase consultarPrecioDeProducto as "consultarPrecioDeProducto()"
 
 Comprador -- comprarProducto
-Comprador -- consultarPrecio
+Comprador -- consultarPrecioDeProducto
 
 @enduml
