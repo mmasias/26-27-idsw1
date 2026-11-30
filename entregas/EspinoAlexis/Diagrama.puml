@@ -1,0 +1,136 @@
+@startuml
+skinparam state {
+  BackgroundColor #F4F4F4
+  BorderColor #666666
+}
+
+state "MAQUINA_EN_REPOSO" as ReposInicial
+state "MAQUINA_EN_REPOSO" as ReposFinal
+
+' Consulta previa de precios (antes de elegir método de pago)
+ReposInicial -[#purple]-> ReposInicial
+note on link
+  **Comprador** teclea número de producto (sin elegir pago)
+  **Sistema** muestra precios según cada método de pago
+end note
+
+' Inicio del flujo de compra
+ReposInicial -[#green]-> comprarProducto
+note on link
+  **Comprador** selecciona botón del método de pago
+  **Sistema** solicita número del producto deseado
+end note
+
+state "comprarProducto()" as comprarProducto {
+  state esperandoProducto1 as " "
+  state checkStock <<choice>>
+  state esperandoPago as " "
+  state pagoValido <<choice>>
+  state esperandoProducto2 as " "
+  state checkImporte <<choice>>
+  state checkEntrega <<choice>>
+
+  [*] -[#green]-> esperandoProducto1
+
+  ' Paso 2: Primera introducción del número de producto
+  esperandoProducto1 -[#green]-> checkStock
+  note on link
+    **Comprador** teclea número del producto
+  end note
+
+  esperandoProducto1 -[#blue]-> [*]
+  note on link
+    **Comprador** pulsa cancelar
+  end note
+
+  checkStock -[#green]-> esperandoPago
+  note on link
+    [Código válido y con stock]
+    **Sistema** muestra importe según método elegido
+    **Sistema** solicita pago y habilita cancelar
+  end note
+
+  checkStock -[#red]-> [*]
+  note on link
+    [Código inválido o sin existencias]
+    **Sistema** muestra "Sin existencias" / "Código inválido"
+  end note
+
+  ' Paso 3: Realizar pago
+  esperandoPago -[#green]-> pagoValido
+  note on link
+    **Comprador** abona el importe (tarjeta o efectivo)
+  end note
+
+  esperandoPago -[#blue]-> [*]
+  note on link
+    **Comprador** pulsa cancelar
+  end note
+
+  pagoValido -[#green]-> esperandoProducto2
+  note on link
+    [Pago verificado y aprobado]
+    **Sistema** solicita nuevamente número del producto
+  end note
+
+  pagoValido -[#red]-> [*]
+  note on link
+    [Pago rechazado / moneda no válida]
+    **Sistema** muestra rechazo y expulsa efectivo
+  end note
+
+  ' Paso 4 y 5: Segunda introducción del producto y verificación de monto
+  esperandoProducto2 -[#green]-> checkImporte
+  note on link
+    **Comprador** teclea nuevamente número del producto
+  end note
+
+
+  checkImporte -[#green]-> checkEntrega
+  note on link
+    [Monto pagado == coste del producto]
+    **Sistema** acciona mecanismo dispensador
+  end note
+
+  checkImporte -[#red]-> [*]
+  note on link
+    [Monto pagado != coste del producto]
+    **Sistema** muestra "Importes diferentes" y reembolsa
+  end note
+
+  ' Paso 6 y 7: Verificación de entrega y cambio
+  checkEntrega -[#green]-> [*]
+  note on link
+    [Sensores confirman caída del producto]
+    **Sistema** libera cambio (si efectivo > precio)
+    **Comprador** retira producto (y cambio)
+  end note
+
+  checkEntrega -[#orange]-> [*]
+  note on link
+    [Producto atascado en carril]
+    **Sistema** anula venta y devuelve importe íntegro
+  end note
+}
+
+' Transiciones de salida hacia el estado de reposo
+comprarProducto -[#green]-> ReposFinal
+note on link
+  compra exitosa, stock descontado
+end note
+
+comprarProducto -[#red]-> ReposFinal
+note on link
+  error (stock / pago / importes diferentes), sin cambios
+end note
+
+comprarProducto -[#blue]-> ReposFinal
+note on link
+  cancelada por comprador, dinero devuelto
+end note
+
+comprarProducto -[#orange]-> ReposFinal
+note on link
+  fallo de dispensación, reembolso emitido
+end note
+@enduml
