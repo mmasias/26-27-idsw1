@@ -1,12 +1,14 @@
 @startuml
-[*] --> EnEspera
+title Diagrama de Estados - Comprobar precios
 
-EnEspera --> Consultando : Consulta producto
-Consultando --> Disponible : Hay stock
-Consultando --> Agotado : Sin stock
+[*] --> EnEspera : Máquina operativa
 
-Disponible --> EnEspera : Fin consulta
-Agotado --> EnEspera : Fin consulta
+EnEspera --> Consultando : Cliente selecciona producto
+Consultando --> MostrandoPrecio : [Stock > 0] / Mostrar precio
+Consultando --> MostrandoAgotado : [Stock == 0] / Mostrar "Agotado"
 
-EnEspera --> [*]
+MostrandoPrecio --> EnEspera : Fin consulta / Timeout
+MostrandoAgotado --> EnEspera : Fin consulta / Timeout
+
+EnEspera --> [*] : Apagado
 @enduml
