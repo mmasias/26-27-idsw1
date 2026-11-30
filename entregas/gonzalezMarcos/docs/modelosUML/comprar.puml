@@ -1,0 +1,48 @@
+@startuml comprar
+hide empty description
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam stateBorderColor #334155
+skinparam stateBackgroundColor #EFF6FF
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.5
+skinparam nodesep 65
+skinparam ranksep 45
+
+title comprar() — interacción del comprador con la máquina
+
+state "Producto indicado" as Producto
+state "Esperando el pago" as Espera
+state "Acumulando monedas" as Efectivo
+state "Pago con tarjeta" as Tarjeta
+state "Producto entregado" as Entrega
+state "Devolución solicitada" as Devolucion
+state "Máquina disponible para otra compra\nSin producto seleccionado · saldo a cero" as Disponible
+
+[*] -[#2563EB]-> Producto : **Comprador** introduce el número del producto
+Producto -[#15803D]-> Espera : [Número válido y producto disponible]\n**Máquina** muestra el producto y su precio\ny permite pagar en efectivo o con tarjeta
+Producto --> Producto : [Número incorrecto o producto agotado]\n**Máquina** informa del problema\n**Comprador** introduce otro número
+
+Efectivo -[#2563EB]-> Devolucion : [El saldo aún no cubre el precio]\n**Comprador** solicita la devolución del dinero
+Devolucion -[#15803D]-> Disponible : **Máquina** devuelve el importe acumulado,\ndeja el saldo a cero y borra la selección\nLa compra termina sin entregar el producto
+
+Espera --> Efectivo : **Comprador** introduce una moneda\n**Máquina** suma su importe al saldo
+Espera -[#2563EB]-> Tarjeta : **Comprador** presenta la tarjeta
+
+Efectivo --> Efectivo : [Falta dinero]\n**Máquina** muestra cuánto falta\n**Comprador** introduce otra moneda\n**Máquina** actualiza el saldo
+Efectivo -[#15803D]-> Entrega : [El saldo alcanza o supera el precio]\n**Máquina** indica que el importe es suficiente\ny entrega el producto
+Tarjeta -[#15803D]-> Espera : [Tarjeta rechazada]\n**Máquina** informa del rechazo\ny permite volver a pagar
+Tarjeta -[#15803D]-> Entrega : [Pago aceptado]\n**Máquina** cobra el precio exacto\ny entrega el producto
+
+Entrega -[#15803D]-> Disponible : **Máquina** devuelve el cambio\nsi se ha pagado de más en efectivo\nCon tarjeta no hay cambio
+Disponible --> [*]
+
+legend bottom
+  <color:#2563EB>Azul: acción del comprador.</color>
+  <color:#15803D>Verde: respuesta de la máquina.</color>
+  Gris: intercambio entre ambos o fin de la compra.
+  La devolución recupera todo el saldo; el cambio solo devuelve el sobrante.
+endlegend
+@enduml

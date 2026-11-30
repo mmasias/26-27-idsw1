@@ -1,0 +1,25 @@
+@startuml casosDeUso
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 16
+skinparam ArrowColor #334155
+skinparam actorBorderColor #334155
+skinparam usecaseBorderColor #334155
+skinparam usecaseBackgroundColor #EFF6FF
+skinparam rectangleBorderColor #334155
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #B8A56A
+
+title Caso de uso del comprador
+actor Comprador
+rectangle "Máquina expendedora\nVista del comprador" {
+    usecase "comprar()" as Comprar
+}
+Comprador -- Comprar
+legend bottom
+  El reponedor es otro actor del sistema.
+  Sus casos de uso quedan fuera de esta vista.
+endlegend
+@enduml
