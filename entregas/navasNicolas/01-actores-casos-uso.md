@@ -50,4 +50,4 @@ Cada diagrama representa los contextos de disponibilidad de casos de uso por act
   - `pagarEnEfectivo()` y `pagarConTarjeta()` incorporan `dispensarProducto()` mediante `<<include>>` al completarse el pago.
   - `devolverCambio()` extiende a `dispensarProducto()` mediante `<<extend>>` bajo la condición `pago en efectivo y saldo > precio` (punto de extensión: *tras confirmar entrega*).
   - `cancelarCompra()` extiende a `realizarPago()` mediante `<<extend>>` bajo la condición `solicitud de cancelación` (punto de extensión: *durante espera de pago*).
-- **Alcance del detalle**: en `04-detalle-casos-uso.md` se detallan los 7 casos de uso concretos del actor `Comprador`.
+- **Alcance del detalle**: en `03-detalle-casos-uso.md` se detallan los 7 casos de uso concretos del actor `Comprador`.
