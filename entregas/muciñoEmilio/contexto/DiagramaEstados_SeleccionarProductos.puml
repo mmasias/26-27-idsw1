@@ -1,0 +1,48 @@
+@startuml
+title Seleccionar Productos - Comprador
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #F4F4F4
+    BorderColor #555555
+    ArrowColor #0000FF
+    FontColor #000000
+    RoundCorner 12
+}
+skinparam note {
+    BackgroundColor #FFFACD
+    BorderColor #888888
+    FontColor #000000
+}
+
+state "REPOSO" as Repo_Sel
+state "COMPRA_PENDIENTE" as Pend_Sel
+
+state "seleccionarProducto()" as SelProd {
+    state C_Sel1 <<choice>>
+    state "Producto disponible" as SelOK
+    state "Producto no disponible" as SelFail
+
+    [*] --> C_Sel1
+    C_Sel1 --> SelOK : [código válido y stock > 0]
+    C_Sel1 --> SelFail : [inválido o sin stock]
+    SelOK --> [*]
+    SelFail --> [*]
+}
+
+Repo_Sel --> SelProd : [sin reserva activa]
+note on link
+  <b>Comprador</b> selecciona producto o código
+end note
+
+SelProd --> Pend_Sel : [producto disponible y stock > 0]
+note on link
+  <b>Sistema</b> reserva unidad y muestra resumen
+end note
+
+SelProd --> Repo_Sel : [producto agotado o no disponible]
+note on link
+  <b>Sistema</b> muestra aviso y mantiene REPOSO
+end note
+
+@enduml

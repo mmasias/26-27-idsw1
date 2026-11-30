@@ -1,0 +1,58 @@
+@startuml
+title Pagar con Monedas - Comprador
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #F4F4F4
+    BorderColor #555555
+    ArrowColor #0000FF
+    FontColor #000000
+    RoundCorner 12
+}
+skinparam note {
+    BackgroundColor #FFFACD
+    BorderColor #888888
+    FontColor #000000
+}
+
+state "COMPRA_PENDIENTE" as Pend_Pag
+state "PAGO_COMPLETO" as PagoOK
+
+state "pagarConMonedas()" as PagMon {
+    state C_Mon1 <<choice>>
+    state C_Mon2 <<choice>>
+    state "Moneda rechazada" as MonRech
+    state "Pago incompleto" as PagoParcial
+    state "Cambio no disponible" as SinCambio
+    state "Importe y cambio validados" as PagoValido
+
+    [*] --> C_Mon1
+    C_Mon1 --> MonRech : [moneda no válida]
+    C_Mon1 --> C_Mon2 : [moneda válida]
+    C_Mon2 --> PagoParcial : [saldo < precio]
+    C_Mon2 --> PagoValido : [saldo = precio]
+    C_Mon2 --> SinCambio : [saldo > precio y sin cambio]
+    C_Mon2 --> PagoValido : [saldo > precio y cambio disponible]
+    MonRech --> [*]
+    PagoParcial --> [*]
+    SinCambio --> [*]
+    PagoValido --> [*]
+}
+
+Pend_Pag --> PagMon
+note on link
+  [Compra pendiente o pago en curso]
+  <b>Comprador</b> inserta moneda en monedero
+end note
+
+PagMon --> Pend_Pag : [moneda rechazada, pago incompleto o sin cambio]
+note on link
+  <b>Sistema</b> devuelve moneda o actualiza saldo/aviso
+end note
+
+PagMon --> PagoOK : [importe y cambio validados]
+note on link
+  <b>Sistema</b> confirma pago y entrega cambio si aplica
+end note
+
+@enduml
