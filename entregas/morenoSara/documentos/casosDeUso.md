@@ -86,7 +86,7 @@ El siguiente diagrama modela la lógica interna completa del caso de uso. Utiliz
 
 <div align="center">
 
-| ![Diagrama de Estados Detallado](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/images/diagramaEstados.svg?raw=true)<hr>[📄 Ver código fuente (`diagramaEstados.puml`)](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/modelosUML/diagramaEstados.puml) |
+| ![Diagrama de Estados Detallado](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/images/diagramaEstados.svg?raw=true)<hr>[📄 Ver código fuente ](https://github.com/Sara-Moreno-Andrade/26-27-idsw1-Sara-Moreno/blob/entrega-003/entregas/morenoSara/modelosUML/diagramaEstados.puml) |
 | :-: |
 
 </div>
