@@ -1,0 +1,180 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam stateBackgroundColor #EEEEEE
+skinparam stateBorderColor #AAAAAA
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #AAAAAA
+skinparam defaultFontSize 15
+skinparam nodesep 90
+skinparam ranksep 100
+state "MAQUINA_DISPONIBLE" as A
+state "MAQUINA_DISPONIBLE" as B
+state "MAQUINA_NO_DISPONIBLE" as F
+state "comprar()" as OP {
+ state "PRODUCTOS_PRESENTADOS" as L
+ state "MEDIO_DE_PAGO" as M
+ state "PAGO_EN_EFECTIVO" as P
+ state "PAGO_CON_TARJETA" as T
+ state "PAGO_VALIDADO" as C
+ state "ENTREGA_EN_CURSO" as E
+ state "PRODUCTO_ENTREGADO" as D
+ state "CAMBIO_PENDIENTE" as K
+ state "COMPRA_COMPLETADA" as X
+ state "DEVOLUCION_PENDIENTE" as R
+ state "COMPRA_CANCELADA / RECHAZADA" as Y
+ state "INCIDENCIA_REGISTRADA" as I
+[*] -[#258b36]-> L
+note on link
+  **Sistema** presenta productos, precios y disponibilidad.
+  **Sistema** muestra los productos agotados como no disponibles.
+  **Sistema** permite consultar y seleccionar un producto.
+end note
+L -[#258b36]-> M
+note on link
+  **Comprador** selecciona producto.
+  **Sistema** comprueba stock y muestra precio.
+  [Disponible] Solicita medio de pago.
+  **Sistema** presenta el nombre y el importe total del producto.
+  **Comprador** puede continuar o cancelar la selección.
+end note
+L -[#d63333]-> L
+note on link
+  [Agotado o selección inválida]
+  **Sistema** informa y permite elegir otro producto.
+  **Sistema** no solicita ningún pago por el producto agotado.
+end note
+M -[#258b36]-> P
+note on link
+  **Comprador** elige efectivo.
+  **Sistema** solicita introducir dinero.
+  **Sistema** muestra el importe pendiente y las monedas admitidas.
+end note
+M -[#258b36]-> T
+note on link
+  **Comprador** elige tarjeta.
+  **Sistema** solicita presentar tarjeta.
+  **Sistema** muestra el importe exacto que se cargará.
+end note
+P -[#d63333]-> P
+note on link
+  **Comprador** introduce dinero.
+  **Sistema** devuelve monedas no aceptadas;
+  si falta importe, solicita completar el pago.
+  **Sistema** actualiza el saldo con cada moneda aceptada.
+  **Comprador** puede introducir más dinero o cancelar.
+end note
+T -[#d63333]-> T
+note on link
+  [Rechazado, cancelado o no procesado]
+  **Sistema** informa y permite reintentar.
+  Comprueba si hubo cargo antes de repetir.
+  **Sistema** informa si el pago no ha podido confirmarse.
+  **Comprador** puede reintentar cuando no exista un cargo pendiente.
+end note
+P -[#258b36]-> C
+note on link
+  [Importe suficiente y cambio disponible]
+  **Sistema** valida pago y calcula cambio.
+  **Sistema** calcula la diferencia entre saldo y precio.
+  **Sistema** reserva el cambio necesario antes de continuar.
+end note
+T -[#258b36]-> C
+note on link
+  **Comprador** presenta tarjeta.
+  [Autorizado] **Sistema** valida el pago.
+  **Sistema** solicita autorización por el importe mostrado.
+  **Sistema** confirma que no se requiere devolución de cambio.
+end note
+T -[#3155d8]-> M
+note on link
+  [Sin cargo] **Comprador** cambia medio de pago.
+  **Sistema** vuelve a presentar los medios de pago disponibles.
+end note
+C -[#258b36]-> E
+note on link
+  **Comprador** confirma compra.
+  **Sistema** verifica stock e inicia entrega.
+  **Sistema** presenta el producto y el importe antes de confirmar.
+  **Sistema** no inicia la entrega si el producto ya no está disponible.
+end note
+E -[#258b36]-> D
+note on link
+  [Entrega confirmada]
+  **Sistema** registra venta y actualiza stock.
+  **Comprador** recoge producto.
+  **Sistema** comprueba que el producto ha llegado al dispensador.
+  **Sistema** descuenta una unidad del inventario.
+end note
+D -[#258b36]-> K
+note on link
+  [Efectivo con sobrante]
+  **Sistema** presenta el cambio.
+  **Sistema** calcula el importe sobrante y prepara su devolución.
+end note
+K -[#258b36]-> X
+note on link
+  **Sistema** entrega cambio.
+  **Comprador** recoge cambio.
+  **Sistema** comprueba si ha entregado todo el cambio previsto.
+end note
+D -[#258b36]-> X
+note on link
+  [Tarjeta o efectivo exacto]
+  **Sistema** informa de compra finalizada.
+  **Sistema** indica que no existe ningún importe pendiente de devolver.
+end note
+M -[#3155d8]-> R
+note on link
+  **Comprador** cancela antes de confirmar.
+  **Sistema** gestiona devolución si procede.
+  **Sistema** interrumpe la operación sin entregar el producto.
+end note
+P -[#d63333]-> R
+note on link
+  [Cambio insuficiente]
+  **Sistema** informa y devuelve importe.
+  **Sistema** permite elegir tarjeta después de devolver el efectivo.
+end note
+C -[#3155d8]-> R
+note on link
+  **Comprador** cancela antes de la entrega.
+  **Sistema** anula el pago o solicita su devolución, según corresponda.
+end note
+E -[#d63333]-> R
+note on link
+  [Producto no entregado]
+  **Sistema** gestiona devolución íntegra.
+  **Sistema** informa de que no se cobrará un producto no entregado.
+end note
+R -[#3155d8]-> Y
+note on link
+  [Devolución completada o sin cargo]
+  **Sistema** informa de cancelación o rechazo.
+  **Sistema** confirma el resultado de la devolución al comprador.
+end note
+R -[#d63333]-> I
+note on link
+  [Devolución no completada]
+  **Sistema** registra incidencia y ofrece asistencia.
+  **Sistema** informa del importe pendiente y de cómo solicitar ayuda.
+end note
+K -[#d63333]-> I
+note on link
+  [Fallo al devolver cambio] **Sistema** registra importe pendiente.
+  **Sistema** informa al comprador de la cantidad que falta por devolver.
+end note
+L -[#3155d8]-> R : Comprador cancela
+P -[#3155d8]-> R : Comprador cancela
+T -[#3155d8]-> R : Comprador cancela
+R -[#258b36]-> M : [Falta de cambio y devolución completada]
+X -[#258b36]-> [*]
+Y -[#3155d8]-> [*]
+I -[#d63333]-> [*]
+}
+A -[#258b36]-> OP : **Comprador** solicita comprar
+OP -[#258b36]-> B : Compra completada
+OP -[#3155d8]-> B : Compra cancelada o rechazada sin incidencia
+OP -[#d63333]-> F : Incidencia que impide operar
+@enduml
