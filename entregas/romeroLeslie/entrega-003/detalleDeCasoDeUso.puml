@@ -1,0 +1,87 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+state EN_ESPERA
+
+EN_ESPERA --> comprarProducto
+note on link
+  **Comprador** inicia compra
+end note
+
+state "comprarProducto()" as comprarProducto {
+  state " " as S_SEL
+  state " " as S_PAGO
+  state " " as S_REC
+  state " " as S_FIN
+
+  state c_sel <<choice>>
+  state c_pago <<choice>>
+  state c_recogida <<choice>>
+
+  [*] --> S_SEL
+  note on link
+    **Sistema** solicita número de producto
+  end note
+
+  S_SEL --> c_sel
+  note on link
+    **Comprador** introduce número, borra o cancela
+  end note
+
+  c_sel --> S_SEL : [borra selección]\n«extend» borrarSeleccion()
+  note on link
+    **Sistema** limpia selección
+    y vuelve a solicitar número
+  end note
+
+  c_sel --> S_FIN : [cancela]\n«extend» cancelarPedido()
+  note on link
+    **Sistema** cancela la operación
+  end note
+
+  c_sel --> S_PAGO : [producto válido]\n«include» seleccionarProducto()
+  note on link
+    **Sistema** valida stock, muestra precio
+    y solicita pago
+  end note
+
+  S_PAGO --> c_pago
+  note on link
+    **Comprador** realiza pago o cancela
+  end note
+
+  c_pago --> S_FIN : [cancela]\n«extend» cancelarPedido()
+  note on link
+    **Sistema** anula la operación y devuelve saldo
+    («extend» **recibirDevolucion()** si hay dinero introducido)
+  end note
+
+  c_pago --> S_REC : [pago completado]\n«include» realizarPago()
+  note on link
+    **Sistema** dispensa producto y entrega cambio
+    («extend» **recibirDevolucion()** si sobra efectivo)
+  end note
+
+  S_REC --> c_recogida
+  note on link
+    **Comprador** actúa ante la entrega
+  end note
+
+  c_recogida --> S_FIN : [recoge]\n«include» recogerProducto()
+  note on link
+    **Sistema** finaliza la compra
+  end note
+
+  c_recogida --> S_FIN : [no recoge]
+  note on link
+    **Sistema** cierra la operación
+  end note
+
+  S_FIN --> [*]
+}
+
+comprarProducto --> EN_ESPERA
+@enduml
