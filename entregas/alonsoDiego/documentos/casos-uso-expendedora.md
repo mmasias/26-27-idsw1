@@ -1,8 +1,5 @@
 # Actores y Casos de Uso · Máquinas Expendedoras (Planta -2)
 
-Documentación de requisitos correspondiente a la interacción del comprador con las máquinas expendedoras de la planta -2.
-
----
 
 ## 1. Actor identificado
 
@@ -89,26 +86,7 @@ Los casos de uso se modelan a nivel de negocio siguiendo la convención `verboEn
 - **Postcondiciones:**
   - **Éxito:** La selección queda anulada, el saldo introducido se devuelve íntegramente al `Comprador` y la máquina vuelve a `MAQUINA_EN_REPOSO`.
 
----
 
-## 4. Diagrama de Contexto (`Comprador`)
-
-Contextos de disponibilidad de los casos de uso según el estado de la operación:
-
-- **`MAQUINA_EN_REPOSO` → `PRODUCTO_SELECCIONADO`**: mediante `consultarPrecio()` con un código válido (si falla, permanece en `MAQUINA_EN_REPOSO`).
-- **`PRODUCTO_SELECCIONADO` → `MAQUINA_EN_REPOSO`**: al finalizar con éxito `comprarProducto()` o al ejecutar `cancelarCompra()`.
-- **`PRODUCTO_SELECCIONADO` → `PRODUCTO_SELECCIONADO`**: si `comprarProducto()` falla por transacción rechazada o saldo insuficiente.
-
-<div align="center">
-
-| Diagrama de Contexto del Actor `Comprador` |
-| :---: |
-| ![Diagrama de contexto](../imagenes/diagrama-contexto.svg) |
-| <sup><i>[Código fuente PlantUML](../modelosUML/diagramaContextoComprador.puml)</i></sup> |
-
-</div>
-
----
 
 ## 5. Diagrama de Estados de la Máquina Expendedora
 
