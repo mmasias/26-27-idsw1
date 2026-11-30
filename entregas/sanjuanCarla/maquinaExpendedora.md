@@ -21,26 +21,6 @@
   * **2a. Producto agotado:** Si un carril no dispone de unidades, el sistema muestra el indicador "Agotado" junto al código y precio correspondiente.
 * **Postcondiciones:** El cliente conoce el precio, el código y la disponibilidad del producto.
 
-#### Diagrama de Estados: CU-01 Comprobar precios
-
-```mermaid
-stateDiagram-v2
-    [*] --> EnEspera : Máquina operativa
-    EnEspera --> ConsultandoCatalogo : Cliente observa vitrina / toca pantalla
-    ConsultandoCatalogo --> MostrandoDisponibilidad : Sistema consulta estado de carriles
-    
-    state MostrandoDisponibilidad {
-        [*] --> EvaluarStock
-        EvaluarStock --> ProductoDisponible : Stock > 0 (Muestra código y precio)
-        EvaluarStock --> ProductoAgotado : Stock == 0 (Muestra aviso "Agotado")
-    }
-    
-    MostrandoDisponibilidad --> EnEspera : Cliente finaliza consulta
-    EnEspera --> [*]
-```
-
----
-
 ### CU-02: Comprar producto
 
 * **Actor:** Cliente.
@@ -60,30 +40,3 @@ stateDiagram-v2
   * **4a. Fallo mecánico en la entrega:** Si el sensor óptico detecta que el producto no cayó a la bandeja tras activar el motor, el sistema reembolsa el importe al cliente.
 * **Postcondiciones:** El cliente recibe su producto, el stock del artículo disminuye en una unidad y la venta queda registrada.
 
-#### Diagrama de Estados: CU-02 Comprar producto
-
-```mermaid
-stateDiagram-v2
-    [*] --> EnEspera
-    EnEspera --> ValidandoSeleccion : Cliente introduce código
-    
-    ValidandoSeleccion --> EnEspera : Código inválido o sin stock
-    ValidandoSeleccion --> EsperandoPago : Código válido y con stock
-    
-    EsperandoPago --> EsperandoPago : Introduce efectivo parcial
-    EsperandoPago --> CancelandoOperacion : Cliente pulsa Cancelar / Pago rechazado / Sin cambio
-    EsperandoPago --> ProcesandoEntrega : Pago completado (Efectivo >= Precio o Tarjeta OK)
-    
-    CancelandoOperacion --> EnEspera : Devuelve dinero ingresado (si aplica)
-    
-    ProcesandoEntrega --> DevolviendoPorFallo : Sensor no detecta caída del producto
-    DevolviendoPorFallo --> EnEspera : Reembolsa importe al cliente
-    
-    ProcesandoEntrega --> DispensandoProducto : Sensor confirma caída (Descuenta stock)
-    DispensandoProducto --> DevolviendoCambio : Efectivo ingresado > Precio
-    DispensandoProducto --> EsperandoRetirada : Pago exacto
-    
-    DevolviendoCambio --> EsperandoRetirada : Expulsa monedas sobrantes
-    EsperandoRetirada --> EnEspera : Cliente recoge producto (y cambio)
-    EnEspera --> [*]
-```
