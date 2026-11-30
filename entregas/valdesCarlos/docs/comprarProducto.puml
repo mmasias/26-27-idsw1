@@ -1,0 +1,23 @@
+@startuml
+
+skinparam shadowing false
+skinparam monochrome true
+hide empty description
+
+state "comprarProducto()" as Compra {
+
+    state "Esperando pago" as Pago
+    state "Entregando producto" as Entrega
+
+    [*] --> Pago : Comprador selecciona producto\nSistema muestra precio
+
+    Pago --> Pago : Pago insuficiente o rechazado
+
+    Pago --> Entrega : Comprador paga en efectivo o tarjeta\n[Pago válido]
+
+    Entrega --> [*] : Sistema dispensa producto\nSistema devuelve cambio si procede
+
+    Pago --> [*] : Comprador cancela\nSistema devuelve saldo
+}
+
+@enduml

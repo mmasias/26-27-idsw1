@@ -1,0 +1,14 @@
+@startuml
+
+left to right direction
+
+hide empty description
+skinparam shadowing false
+
+state MAQUINA_DISPONIBLE
+
+[*] --> MAQUINA_DISPONIBLE
+
+MAQUINA_DISPONIBLE --> MAQUINA_DISPONIBLE : comprarProducto()
+
+@enduml
