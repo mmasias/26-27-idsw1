@@ -1,0 +1,45 @@
+@startuml contexto-comprar
+
+title Contexto de comprar()
+
+left to right direction
+hide empty description
+skinparam linetype polyline
+
+state MAQUINA_DISPONIBLE {
+
+    state SIN_SALDO
+    state TARJETA_SOLICITADA
+    state CON_SALDO
+
+    [*] --> SIN_SALDO
+
+    SIN_SALDO -[#gray,dashed]-> CON_SALDO : introducir moneda
+    SIN_SALDO -[#gray,dashed]-> TARJETA_SOLICITADA : elegir producto sin saldo\n[se presenta el precio]
+
+    TARJETA_SOLICITADA -[#gray,dashed]-> TARJETA_SOLICITADA : introducir moneda [queda retenida]\nintroducir tarjeta [rechazada]
+    TARJETA_SOLICITADA -[#gray,dashed]-> CON_SALDO : introducir tarjeta [aceptada: saldo = precio]\ncancelar tarjeta (*) [con monedas retenidas]
+    TARJETA_SOLICITADA -[#gray,dashed]-> SIN_SALDO : cancelar tarjeta (*)\n[sin monedas retenidas]
+
+    CON_SALDO -[#gray,dashed]-> CON_SALDO : introducir moneda [se suma al saldo]\ncancelar tarjeta (*) [con monedas retenidas]
+    CON_SALDO -[#gray,dashed]-> SIN_SALDO : cancelar tarjeta (*)\n[sin monedas retenidas]
+}
+
+state comprar as "<b>comprar()</b>"
+
+CON_SALDO -[#green]-> comprar : introducir código de producto
+comprar -[#green]-> SIN_SALDO : producto entregado\n[sin monedas retenidas]
+comprar -[#green]-> CON_SALDO : producto entregado con tarjeta\n[con monedas retenidas (**)]
+comprar -[#red]-> CON_SALDO : sin venta\n[el saldo se mantiene]
+
+legend right
+Gris discontinuo: acciones del Comprador que no son caso de uso
+Verde / rojo: caso de uso comprar(), con venta / sin venta
+[ ]: respuesta o condición de la máquina
+(*) Supuesto: al cancelar la tarjeta se anula el cobro
+y se devuelve el dinero.
+(**) Supuesto: tras una venta con tarjeta, las monedas
+retenidas pasan a ser el nuevo saldo.
+endlegend
+
+@enduml
