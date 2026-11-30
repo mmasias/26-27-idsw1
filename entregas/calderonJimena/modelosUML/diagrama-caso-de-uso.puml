@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+
+actor Vendedor
+
+rectangle "Máquina dispensadora" {
+    usecase "Comprar producto" as CP
+    usecase "Consultar precio" as CPr
+    usecase "Seleccionar idioma" as SI
+    usecase "Consultar información de contacto" as CIC
+}
+
+Vendedor -- CP
+Vendedor -- CPr
+Vendedor -- SI
+Vendedor -- CIC
+
+@enduml

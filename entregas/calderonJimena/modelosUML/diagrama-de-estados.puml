@@ -1,0 +1,95 @@
+@startuml comprarProducto
+
+skinparam linetype polyline
+
+state comprarProducto as "comprarProducto()" {
+
+    state SeleccionandoMetodo
+    state SeleccionandoProductoTarjeta
+    state SeleccionandoProductoEfectivo
+    state IntroduciendoDinero
+    state ProcesandoPago
+    state cMetodo <<choice>>
+    state cPago <<choice>>
+    state cEfectivo <<choice>>
+
+    [*] -[#green]-> SeleccionandoMetodo
+    note on link
+    <b>Sistema</b> permite seleccionar método de pago
+    end note
+
+    SeleccionandoMetodo -[#green]-> cMetodo
+
+    cMetodo -[#green]-> SeleccionandoProductoTarjeta
+    note on link
+    [Pago con tarjeta]
+    <b>Vendedor</b> selecciona método de pago con tarjeta
+    <b>Vendedor</b> introduce número de producto (dos dígitos)
+    <b>Sistema</b> presenta precio del producto
+    end note
+
+    cMetodo -[#green]-> SeleccionandoProductoEfectivo
+    note on link
+    [Pago en efectivo]
+    <b>Vendedor</b> introduce número de producto (dos dígitos)
+    <b>Sistema</b> presenta precio del producto
+    end note
+
+    SeleccionandoProductoTarjeta -[#green]-> ProcesandoPago
+    note on link
+    <b>Vendedor</b> solicita pagar con tarjeta
+    end note
+
+    ProcesandoPago -[#green]-> cPago
+
+    cPago -[#green]-> [*]
+    note on link
+    [Pago aceptado]
+    <b>Sistema</b> presenta producto
+    end note
+
+    cPago -[#red]-> [*]
+    note on link
+    [Fallo de conexión]
+    <b>Sistema</b> presenta mensaje de error
+    <b>Sistema</b> devuelve importe a la tarjeta
+    end note
+
+    SeleccionandoProductoEfectivo -[#green]-> IntroduciendoDinero
+    note on link
+    <b>Vendedor</b> introduce monedas
+    end note
+
+    IntroduciendoDinero -[#green]-> cEfectivo
+    note on link
+    <b>Sistema</b> comprueba el importe introducido
+    end note
+
+    cEfectivo -[#green]-> [*]
+    note on link
+    [Dinero suficiente]
+    <b>Sistema</b> presenta producto
+    <b>Sistema</b> presenta cambio si corresponde
+    end note
+
+    cEfectivo -[#red]-> IntroduciendoDinero
+    note on link
+    [Dinero insuficiente]
+    <b>Sistema</b> presenta aviso de dinero insuficiente
+    <b>Vendedor</b> continúa introduciendo monedas
+    end note
+}
+
+state MAQUINA_DISPONIBLE
+
+comprarProducto -[#green]-> MAQUINA_DISPONIBLE
+note on link
+compra realizada
+end note
+
+comprarProducto -[#red]-> MAQUINA_DISPONIBLE
+note on link
+compra no realizada
+end note
+
+@enduml
