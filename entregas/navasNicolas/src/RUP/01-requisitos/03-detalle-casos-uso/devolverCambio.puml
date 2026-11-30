@@ -2,12 +2,12 @@
 
 skinparam linetype polyline
 
-state PAGO_COMPLETADO
+state CAMBIO_PENDIENTE
 state REPOSO
 
-PAGO_COMPLETADO -[#green]-> devolverCambio
+CAMBIO_PENDIENTE -[#green]-> devolverCambio
 note on link
-[Extensión de dispensarProducto(): pago en efectivo y saldo > precio]
+[Producto entregado, pago con monedas y saldo > precio]
 end note
 
 state devolverCambio as "devolverCambio()" {
@@ -18,20 +18,20 @@ state devolverCambio as "devolverCambio()" {
 
     c -[#green]-> [*]
     note on link
-    [entrega física del cambio completada]
+    [entrega física de las monedas de cambio completada]
     <b>Sistema</b> presenta el importe de cambio entregado
     end note
 
     c -[#red]-> [*]
     note on link
-    [fallo físico o atasco durante la entrega del cambio]
+    [fallo físico o atasco durante la entrega de monedas]
     <b>Sistema</b> presenta mensaje con el importe pendiente e instrucciones de reclamación
     end note
 }
 
 devolverCambio -[#green]-> REPOSO
 note on link
-cambio entregado (saldo - precio), fondo de cambio actualizado y saldo de sesión en 0
+cambio entregado en monedas (saldo - precio), fondo de cambio actualizado y saldo de sesión en 0
 end note
 
 devolverCambio -[#red]-> REPOSO

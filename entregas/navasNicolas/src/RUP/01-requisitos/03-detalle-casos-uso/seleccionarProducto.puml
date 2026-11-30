@@ -33,7 +33,7 @@ state seleccionarProducto as "seleccionarProducto()" {
     note on link
     [código existente, compartimento habilitado y stock > 0]
     <b>Sistema</b> presenta nombre y precio del producto seleccionado
-    <b>Sistema</b> permite solicitar pago en efectivo, pago con tarjeta o cancelación
+    <b>Sistema</b> permite solicitar pago con monedas, pago electrónico o cancelación
     end note
 
     c -[#red]-> [*]

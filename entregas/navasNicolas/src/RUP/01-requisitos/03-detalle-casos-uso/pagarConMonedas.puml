@@ -1,4 +1,4 @@
-@startuml pagarEnEfectivo
+@startuml pagarConMonedas
 
 skinparam linetype polyline
 
@@ -6,33 +6,33 @@ state COMPRA_PENDIENTE
 state PAGO_COMPLETADO
 state COMPRA_PENDIENTE_SALIDA as "COMPRA_PENDIENTE"
 
-COMPRA_PENDIENTE -[#green]-> pagarEnEfectivo
+COMPRA_PENDIENTE -[#green]-> pagarConMonedas
 note on link
 [Producto seleccionado con precio fijado]
-<b>Comprador</b> solicita pagar en efectivo
+<b>Comprador</b> solicita pagar con monedas
 end note
 
-state pagarEnEfectivo as "pagarEnEfectivo()" {
+state pagarConMonedas as "pagarConMonedas()" {
 
-    state " " as EsperandoEfectivo
+    state " " as EsperandoMoneda
     state c1 <<choice>>
     state c2 <<choice>>
 
-    [*] -[#green]-> EsperandoEfectivo
+    [*] -[#green]-> EsperandoMoneda
     note on link
     <b>Sistema</b> presenta importe pendiente por cubrir
-    <b>Sistema</b> permite introducir moneda o billete
+    <b>Sistema</b> permite introducir moneda
     end note
 
-    EsperandoEfectivo -[#green]-> c1
+    EsperandoMoneda -[#green]-> c1
     note on link
-    <b>Comprador</b> introduce moneda o billete
+    <b>Comprador</b> introduce moneda
     end note
 
     c1 -[#red]-> [*]
     note on link
-    [efectivo no reconocido o denominación no admitida]
-    <b>Sistema</b> presenta mensaje de efectivo no válido
+    [moneda no reconocida o denominación no admitida]
+    <b>Sistema</b> presenta mensaje de moneda no válida
     end note
 
     c1 -[#green]-> c2
@@ -56,14 +56,14 @@ state pagarEnEfectivo as "pagarEnEfectivo()" {
     end note
 }
 
-pagarEnEfectivo -[#green]-> PAGO_COMPLETADO
+pagarConMonedas -[#green]-> PAGO_COMPLETADO
 note on link
-importe cubierto; incluye dispensarProducto()
+importe cubierto en monedas, listo para dispensar producto
 end note
 
-pagarEnEfectivo -[#red]-> COMPRA_PENDIENTE_SALIDA
+pagarConMonedas -[#red]-> COMPRA_PENDIENTE_SALIDA
 note on link
-efectivo rechazado devuelto, saldo parcial acumulado o falta de cambio (último efectivo devuelto)
+moneda rechazada devuelta, saldo parcial acumulado o falta de cambio (última moneda devuelta)
 end note
 
 @enduml

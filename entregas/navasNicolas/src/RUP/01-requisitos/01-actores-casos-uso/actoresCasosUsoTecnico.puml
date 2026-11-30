@@ -3,7 +3,7 @@
 left to right direction
 
 ' Vista de Tecnico (mantenimiento, diagnóstico e incidencias).
-' iniciarSesion() lo invoca PersonalNoAutenticado; el rol Tecnico existe tras validar credenciales.
+' En la identificación de casos de uso solo se listan los casos de uso por actor (sin include ni extend).
 
 actor PersonalNoAutenticado
 actor Tecnico
@@ -11,7 +11,6 @@ actor Tecnico
 package Acceso {
   usecase iniciarSesion as "iniciarSesion()"
   usecase cerrarSesion as "cerrarSesion()"
-  usecase abrirPanelTecnico as "abrirPanelTecnico()"
 }
 
 package Mantenimiento {
@@ -22,8 +21,6 @@ package Mantenimiento {
 
 PersonalNoAutenticado -- iniciarSesion
 Tecnico -- cerrarSesion
-abrirPanelTecnico ..> iniciarSesion : <<extend>>\n(condición: rol == Tecnico)\n(punto: tras validación exitosa)
-
 Tecnico -- cambiarModoServicio
 Tecnico -- diagnosticarSistema
 Tecnico -- resolverIncidencia

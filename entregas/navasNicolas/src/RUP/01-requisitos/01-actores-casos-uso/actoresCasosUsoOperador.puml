@@ -2,8 +2,8 @@
 
 left to right direction
 
-' Vista de Operador (reposición y administración de catálogo/efectivo).
-' iniciarSesion() lo invoca PersonalNoAutenticado; el rol Operador existe tras validar credenciales.
+' Vista de Operador (reposición y administración de catálogo y monedas).
+' En la identificación de casos de uso solo se listan los casos de uso por actor (sin include ni extend).
 
 actor PersonalNoAutenticado
 actor Operador
@@ -11,7 +11,6 @@ actor Operador
 package Acceso {
   usecase iniciarSesion as "iniciarSesion()"
   usecase cerrarSesion as "cerrarSesion()"
-  usecase abrirPanelOperador as "abrirPanelOperador()"
 }
 
 package Reposicion {
@@ -20,18 +19,15 @@ package Reposicion {
 }
 
 package CajaYRegistros {
-  usecase gestionarEfectivo as "gestionarEfectivo()"
+  usecase gestionarMonedas as "gestionarMonedas()"
   usecase consultarRegistros as "consultarRegistros()"
 }
 
 PersonalNoAutenticado -- iniciarSesion
 Operador -- cerrarSesion
-abrirPanelOperador ..> iniciarSesion : <<extend>>\n(condición: rol == Operador)\n(punto: tras validación exitosa)
-
-reponerStock -- Operador
-gestionarCatalogo -- Operador
-
-Operador -- gestionarEfectivo
+Operador -- reponerStock
+Operador -- gestionarCatalogo
+Operador -- gestionarMonedas
 Operador -- consultarRegistros
 
 @enduml

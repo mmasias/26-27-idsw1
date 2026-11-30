@@ -10,6 +10,7 @@ skinparam linetype polyline
 state REPOSO
 state COMPRA_PENDIENTE
 state PAGO_COMPLETADO
+state CAMBIO_PENDIENTE
 
 [*] --> REPOSO
 
@@ -20,20 +21,25 @@ REPOSO --> REPOSO : consultarCatalogo()
 REPOSO --> COMPRA_PENDIENTE : seleccionarProducto()
 REPOSO --> REPOSO : seleccionarProducto()
 
-' Pago en efectivo: si cubre el precio con cambio disponible pasa a PAGO_COMPLETADO;
-' si el saldo es parcial, el efectivo no es válido o falta cambio, self-loop en COMPRA_PENDIENTE
-COMPRA_PENDIENTE --> PAGO_COMPLETADO : pagarEnEfectivo()
-COMPRA_PENDIENTE --> COMPRA_PENDIENTE : pagarEnEfectivo()
+' Pago con monedas: si cubre el precio con cambio disponible pasa a PAGO_COMPLETADO;
+' si el saldo es parcial, la moneda no es válida o falta cambio, self-loop en COMPRA_PENDIENTE
+COMPRA_PENDIENTE --> PAGO_COMPLETADO : pagarConMonedas()
+COMPRA_PENDIENTE --> COMPRA_PENDIENTE : pagarConMonedas()
 
-' Pago con tarjeta: si es autorizado pasa a PAGO_COMPLETADO;
+' Pago con método electrónico: si es autorizado pasa a PAGO_COMPLETADO;
 ' si es rechazado o falla la lectura/servicio, self-loop en COMPRA_PENDIENTE
-COMPRA_PENDIENTE --> PAGO_COMPLETADO : pagarConTarjeta()
-COMPRA_PENDIENTE --> COMPRA_PENDIENTE : pagarConTarjeta()
+COMPRA_PENDIENTE --> PAGO_COMPLETADO : pagarConMetodoElectronico()
+COMPRA_PENDIENTE --> COMPRA_PENDIENTE : pagarConMetodoElectronico()
 
 ' Cancelación explícita del Comprador antes de dispensar
 COMPRA_PENDIENTE --> REPOSO : cancelarCompra()
 
-' Entrega del producto (incluido tras completar pago; devolverCambio() extiende cuando saldo > precio)
+' Entrega del producto: vuelve a REPOSO si no hay cambio pendiente (o en error),
+' o pasa a CAMBIO_PENDIENTE si el pago fue con monedas y saldo > precio
 PAGO_COMPLETADO --> REPOSO : dispensarProducto()
+PAGO_COMPLETADO --> CAMBIO_PENDIENTE : dispensarProducto()
+
+' Devolución de cambio en monedas
+CAMBIO_PENDIENTE --> REPOSO : devolverCambio()
 
 @enduml

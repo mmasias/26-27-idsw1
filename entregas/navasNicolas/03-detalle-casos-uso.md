@@ -22,10 +22,10 @@
 | --- | --- | --- |
 | `consultarCatalogo()` | `Catalogo` | `REPOSO --> REPOSO` |
 | `seleccionarProducto()` | `Catalogo` | `REPOSO --> COMPRA_PENDIENTE` (fallo: `REPOSO`) |
-| `pagarEnEfectivo()` | `Pago` | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (parcial/fallo: `COMPRA_PENDIENTE`) |
-| `pagarConTarjeta()` | `Pago` | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (fallo: `COMPRA_PENDIENTE`) |
-| `dispensarProducto()` | `Entrega` | `PAGO_COMPLETADO --> REPOSO` |
-| `devolverCambio()` | `Entrega` | Extensión de `dispensarProducto()` (`PAGO_COMPLETADO --> REPOSO`) |
+| `pagarConMonedas()` | `Pago` | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (parcial/fallo: `COMPRA_PENDIENTE`) |
+| `pagarConMetodoElectronico()` | `Pago` | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (fallo: `COMPRA_PENDIENTE`) |
+| `dispensarProducto()` | `Entrega` | `PAGO_COMPLETADO --> REPOSO` o `PAGO_COMPLETADO --> CAMBIO_PENDIENTE` |
+| `devolverCambio()` | `Entrega` | `CAMBIO_PENDIENTE --> REPOSO` |
 | `cancelarCompra()` | `Pago` | `COMPRA_PENDIENTE --> REPOSO` |
 
 ---
@@ -64,55 +64,55 @@ Operación de solo lectura desde `REPOSO` que no modifica el estado de la máqui
 | **Paquete** | `Catalogo` |
 | **Transición en contexto** | `REPOSO --> COMPRA_PENDIENTE` (self-loop `REPOSO --> REPOSO` en fallo) |
 
-Es la puerta de entrada desde `REPOSO` hacia `COMPRA_PENDIENTE`: reserva temporalmente una unidad del producto y habilita las opciones de pago (`pagarEnEfectivo()`, `pagarConTarjeta()`) o cancelación (`cancelarCompra()`).
+Es la puerta de entrada desde `REPOSO` hacia `COMPRA_PENDIENTE`: reserva temporalmente una unidad del producto y habilita las opciones de pago (`pagarConMonedas()`, `pagarConMetodoElectronico()`) o cancelación (`cancelarCompra()`).
 
 - **Asimetría de salidas**: si el código no existe, el stock es cero o el compartimento está bloqueado, el caso de uso termina por rama roja y hace self-loop a `REPOSO` sin iniciar sesión de compra.
 - **Requisitos no funcionales**: validación y presentación en menos de 1 segundo; la reserva temporal mantiene consistencia del stock mientras dure la sesión.
-- **Relación con otros casos de uso**: continúa tras `consultarCatalogo()` y habilita `pagarEnEfectivo()`, `pagarConTarjeta()` y `cancelarCompra()` en `COMPRA_PENDIENTE`.
+- **Relación con otros casos de uso**: continúa tras `consultarCatalogo()` y habilita `pagarConMonedas()`, `pagarConMetodoElectronico()` y `cancelarCompra()` en `COMPRA_PENDIENTE`.
 
 ---
 
-## 3. `pagarEnEfectivo()`
+## 3. `pagarConMonedas()`
 
-![Especificación de pagarEnEfectivo()](src/images/RUP/01-requisitos/03-detalle-casos-uso/pagarEnEfectivo.svg)
+![Especificación de pagarConMonedas()](src/images/RUP/01-requisitos/03-detalle-casos-uso/pagarConMonedas.svg)
 
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Cubrir el importe del producto seleccionado introduciendo monedas o billetes válidos |
+| **Objetivo** | Cubrir el importe del producto seleccionado introduciendo monedas válidas |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
 | **Transición en contexto** | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (self-loop en saldo parcial o rechazo) |
 
-Especialización de `realizarPago()`. En lugar de incluir bucles internos de reintento, cada introducción que deje el saldo por debajo del precio (o que sea rechazada) sale a `COMPRA_PENDIENTE`, desde donde el `Comprador` puede volver a invocar `pagarEnEfectivo()`, cambiar a `pagarConTarjeta()` o invocar `cancelarCompra()`.
+La máquina únicamente admite monedas (no acepta billetes). En lugar de incluir bucles internos de reintento, cada introducción que deje el saldo por debajo del precio (o que sea rechazada) sale a `COMPRA_PENDIENTE`, desde donde el `Comprador` puede volver a invocar `pagarConMonedas()`, cambiar a `pagarConMetodoElectronico()` o invocar `cancelarCompra()`.
 
-- **Validación en dos niveles (`c1`, `c2`)**: primero se valida la pieza introducida (`c1`); si es válida, se evalúa si el saldo acumulado alcanza el precio y si el fondo de cambio cubre la diferencia (`c2`).
-- **Falta de cambio exacto**: si `saldo > precio` pero el fondo de cambio no puede cubrir la diferencia, se devuelve el último efectivo introducido y permanece en `COMPRA_PENDIENTE`.
-- **Requisitos no funcionales**: precisión contable del 100 % y validación de cada pieza en menos de 2 segundos.
-- **Relación con otros casos de uso**: especializa `realizarPago()`, incluye `dispensarProducto()` al cubrir el importe y puede activar la extensión `devolverCambio()` si `saldo > precio`; si el comprador decide abortar, `cancelarCompra()` devuelve el saldo acumulado.
+- **Validación en dos niveles (`c1`, `c2`)**: primero se valida la moneda introducida (`c1`); si es válida, se evalúa si el saldo acumulado alcanza el precio y si el fondo de cambio cubre la diferencia (`c2`).
+- **Falta de cambio exacto**: si `saldo > precio` pero el fondo de cambio no puede cubrir la diferencia, se devuelve la última moneda introducida y permanece en `COMPRA_PENDIENTE`.
+- **Requisitos no funcionales**: precisión contable del 100 % y validación de cada moneda en menos de 2 segundos.
+- **Relación con otros casos de uso**: al cubrir el importe pasa a `PAGO_COMPLETADO` para ejecutar `dispensarProducto()`; si el comprador decide abortar antes de completar el pago, `cancelarCompra()` devuelve las monedas acumuladas.
 
 ---
 
-## 4. `pagarConTarjeta()`
+## 4. `pagarConMetodoElectronico()`
 
-![Especificación de pagarConTarjeta()](src/images/RUP/01-requisitos/03-detalle-casos-uso/pagarConTarjeta.svg)
+![Especificación de pagarConMetodoElectronico()](src/images/RUP/01-requisitos/03-detalle-casos-uso/pagarConMetodoElectronico.svg)
 
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Cubrir el importe exacto del producto seleccionado mediante pago electrónico |
+| **Objetivo** | Cubrir el importe exacto del producto seleccionado mediante un método de pago electrónico |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
 | **Transición en contexto** | `COMPRA_PENDIENTE --> PAGO_COMPLETADO` (self-loop en fallo o rechazo) |
 
-Especialización de `realizarPago()`. No se modela ningún actor pasivo externo para el servicio de autorización financiera: su resultado (autorizado, rechazado o no disponible) se representa como condiciones de guarda en `c2`.
+Permite abonar la compra mediante métodos de pago electrónicos (tarjeta contactless/chip, pago móvil o equivalente). No se modela ningún actor pasivo externo para el servicio de autorización financiera: su resultado (autorizado, rechazado o no disponible) se representa como condiciones de guarda en `c2`.
 
-- **Saldo previo en efectivo**: si el `Comprador` había introducido efectivo parcial antes de elegir pago electrónico, el saldo previo en efectivo se devuelve íntegramente para no mezclar medios de pago.
+- **Saldo previo en monedas**: si el `Comprador` había introducido monedas previamente antes de elegir pago electrónico, las monedas acumuladas se devuelven íntegramente para no mezclar medios de pago.
 - **Sin cargo en error**: lectura fallida, rechazo o indisponibilidad temporal mantienen el estado en `COMPRA_PENDIENTE` sin aplicar cargo alguno.
-- **Requisitos no funcionales**: resolución o expiración de la autorización en un máximo de 15 segundos; los datos sensibles del medio de pago no se almacenan ni se presentan en claro.
-- **Relación con otros casos de uso**: especializa `realizarPago()`, incluye `dispensarProducto()` al autorizarse el cargo y comparte `COMPRA_PENDIENTE` con `cancelarCompra()`.
+- **Requisitos no funcionales**: resolución o expiración de la autorización en un máximo de 15 segundos; los datos sensibles del método de pago no se almacenan ni se presentan en claro.
+- **Relación con otros casos de uso**: al autorizarse el cargo pasa a `PAGO_COMPLETADO` para ejecutar `dispensarProducto()`, y comparte `COMPRA_PENDIENTE` con `pagarConMonedas()` y `cancelarCompra()`.
 
 ---
 
@@ -123,18 +123,20 @@ Especialización de `realizarPago()`. No se modela ningún actor pasivo externo 
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Entregar físicamente el producto adquirido, consolidar la venta y cerrar la sesión de compra |
-| **Tipo** | Primario, esencial (`<<include>>` de `pagarEnEfectivo()` y `pagarConTarjeta()`) |
+| **Objetivo** | Entregar físicamente el producto adquirido, consolidar la venta y cerrar la entrega |
+| **Tipo** | Primario, esencial |
 | **Nivel** | Subfunción / cierre de transacción |
 | **Paquete** | `Entrega` |
-| **Transición en contexto** | `PAGO_COMPLETADO --> REPOSO` |
+| **Transición en contexto** | `PAGO_COMPLETADO --> REPOSO` o `PAGO_COMPLETADO --> CAMBIO_PENDIENTE` |
 
-Caso de uso incluido automáticamente al entrar en `PAGO_COMPLETADO`. Garantiza la atomicidad entre entrega física, descuento de stock y consolidación del pago.
+Se ejecuta desde `PAGO_COMPLETADO` y garantiza la atomicidad entre entrega física, descuento de stock y consolidación del pago.
 
-- **Punto de extensión (*tras confirmar entrega*)**: cuando la entrega física se confirma (`c1`), el pago fue en efectivo y `saldo > precio` (`c2`), se dispara la extensión `devolverCambio()`.
-- **Fallo de entrega (rama roja en `c1`)**: si la entrega física no se confirma, la venta no se consolida, no se descuenta stock, se registra una incidencia en el compartimento y se aplica reembolso automático (devolución de efectivo o anulación del cargo electrónico).
+- **Entrega confirmada (`c1` → `c2`)**:
+  - Si el pago fue con método electrónico o con monedas exactas (`saldo = precio`), la transacción finaliza y vuelve a `REPOSO`.
+  - Si el pago fue con monedas y `saldo > precio`, pasa a `CAMBIO_PENDIENTE` para ejecutar `devolverCambio()`.
+- **Fallo de entrega (rama roja en `c1`)**: si la entrega física no se confirma, la venta no se consolida, no se descuenta stock, se registra una incidencia en el compartimento y se aplica reembolso automático (devolución de monedas o anulación del cargo electrónico), retornando a `REPOSO`.
 - **Requisitos no funcionales**: tiempo máximo de entrega de 10 segundos y atomicidad estricta entre confirmación física y cobro.
-- **Relación con otros casos de uso**: incluido por `pagarEnEfectivo()` y `pagarConTarjeta()`; extendido por `devolverCambio()` cuando `saldo > precio`.
+- **Relación con otros casos de uso**: se ejecuta tras `pagarConMonedas()` o `pagarConMetodoElectronico()`, y da paso a `devolverCambio()` cuando queda cambio pendiente en monedas.
 
 ---
 
@@ -145,17 +147,17 @@ Caso de uso incluido automáticamente al entrar en `PAGO_COMPLETADO`. Garantiza 
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Entregar al comprador la diferencia entre el efectivo introducido y el precio del producto adquirido |
-| **Tipo** | Primario, esencial (`<<extend>>` de `dispensarProducto()`) |
+| **Objetivo** | Entregar al comprador en monedas la diferencia entre el saldo introducido y el precio del producto adquirido |
+| **Tipo** | Primario, esencial |
 | **Nivel** | Subfunción |
 | **Paquete** | `Entrega` |
-| **Transición en contexto** | Extensión en `PAGO_COMPLETADO --> REPOSO` |
+| **Transición en contexto** | `CAMBIO_PENDIENTE --> REPOSO` |
 
-Extiende a `dispensarProducto()` en el punto de extensión *tras confirmar entrega* únicamente bajo la condición `pago en efectivo y saldo > precio`. No es invocable de forma aislada; `dispensarProducto()` es completo sin esta extensión cuando el pago es exacto o con tarjeta (`<<extend>>`, no `<<include>>`).
+Se ejecuta desde `CAMBIO_PENDIENTE` tras confirmar la entrega del producto cuando el pago fue con monedas y `saldo > precio`.
 
-- **Fallo físico durante la entrega (rama roja)**: si ocurre un atasco o fallo al entregar las monedas/billetes, se registra una incidencia con el importe exacto no entregado y se presentan instrucciones de reclamación al `Comprador`.
-- **Requisitos no funcionales**: la suma de denominaciones entregadas debe coincidir exactamente con `saldo - precio`.
-- **Relación con otros casos de uso**: extiende a `dispensarProducto()` y se apoya en la comprobación previa del fondo de cambio realizada por `pagarEnEfectivo()`.
+- **Fallo físico durante la entrega (rama roja)**: si ocurre un atasco o fallo al entregar las monedas de cambio, se registra una incidencia con el importe exacto no entregado y se presentan instrucciones de reclamación al `Comprador`.
+- **Requisitos no funcionales**: la suma de las monedas entregadas debe coincidir exactamente con `saldo - precio`.
+- **Relación con otros casos de uso**: se ejecuta tras `dispensarProducto()` y se apoya en la comprobación previa del fondo de cambio realizada por `pagarConMonedas()`.
 
 ---
 
@@ -166,15 +168,15 @@ Extiende a `dispensarProducto()` en el punto de extensión *tras confirmar entre
 | Atributo | Valor |
 | --- | --- |
 | **Actor** | `Comprador` |
-| **Objetivo** | Anular la compra en curso antes de la entrega, liberar el producto y devolver el saldo en efectivo si existe |
-| **Tipo** | Primario, esencial (`<<extend>>` de `realizarPago()`) |
+| **Objetivo** | Anular la compra en curso antes de la entrega, liberar el producto y devolver las monedas acumuladas si existen |
+| **Tipo** | Primario, esencial |
 | **Nivel** | Objetivo de usuario |
 | **Paquete** | `Pago` |
 | **Transición en contexto** | `COMPRA_PENDIENTE --> REPOSO` |
 
-Usa transiciones en **azul** para las cancelaciones explícitas del actor sin error del sistema; la rama **roja** queda reservada exclusivamente al fallo físico durante la devolución del efectivo.
+Usa transiciones en **azul** para las cancelaciones explícitas del actor sin error del sistema; la rama **roja** queda reservada exclusivamente al fallo físico durante la devolución de las monedas.
 
-- **Sin efectivo acumulado (`c1`)**: si el saldo es cero, se libera la reserva del producto y vuelve directamente a `REPOSO`.
-- **Con efectivo acumulado (`c1` → `c2`)**: devuelve el 100 % del saldo acumulado antes de retornar a `REPOSO`; si falla la devolución física, registra una incidencia con el importe retenido y avisa al `Comprador`.
-- **Requisitos no funcionales**: la cancelación y devolución del saldo deben completarse en menos de 3 segundos.
-- **Relación con otros casos de uso**: extiende a `realizarPago()`, es invocable desde `COMPRA_PENDIENTE` (abierto por `seleccionarProducto()`) y devuelve el saldo acumulado por `pagarEnEfectivo()`.
+- **Sin monedas acumuladas (`c1`)**: si el saldo es cero, se libera la reserva del producto y vuelve directamente a `REPOSO`.
+- **Con monedas acumuladas (`c1` → `c2`)**: devuelve el 100 % de las monedas acumuladas antes de retornar a `REPOSO`; si falla la devolución física, registra una incidencia con el importe retenido y avisa al `Comprador`.
+- **Requisitos no funcionales**: la cancelación y devolución de monedas deben completarse en menos de 3 segundos.
+- **Relación con otros casos de uso**: es invocable desde `COMPRA_PENDIENTE` (abierto por `seleccionarProducto()`) y devuelve las monedas acumuladas por `pagarConMonedas()`.

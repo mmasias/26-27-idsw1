@@ -4,10 +4,11 @@ skinparam linetype polyline
 
 state PAGO_COMPLETADO
 state REPOSO
+state CAMBIO_PENDIENTE
 
 PAGO_COMPLETADO -[#green]-> dispensarProducto
 note on link
-[Pago cubierto o autorizado -- incluido tras realizarPago()]
+[Pago cubierto con monedas o autorizado electrónicamente]
 end note
 
 state dispensarProducto as "dispensarProducto()" {
@@ -27,15 +28,14 @@ state dispensarProducto as "dispensarProducto()" {
 
     c2 -[#green]-> [*]
     note on link
-    [pago con tarjeta o pago en efectivo exacto (saldo = precio)]
+    [pago electrónico o pago con monedas exacto (saldo = precio)]
     <b>Sistema</b> presenta aviso para retirar el producto
     end note
 
     c2 -[#green]-> [*]
     note on link
-    [pago en efectivo con saldo > precio]
+    [pago con monedas y saldo > precio]
     <b>Sistema</b> presenta aviso para retirar el producto y el cambio
-    <b>punto de extensión:</b> tras confirmar entrega
     end note
 
     c1 -[#red]-> [*]
@@ -47,12 +47,17 @@ state dispensarProducto as "dispensarProducto()" {
 
 dispensarProducto -[#green]-> REPOSO
 note on link
-producto entregado, stock - 1, venta consolidada (extiende devolverCambio() si saldo > precio)
+producto entregado, stock - 1, venta consolidada (sin cambio pendiente)
+end note
+
+dispensarProducto -[#green]-> CAMBIO_PENDIENTE
+note on link
+producto entregado, stock - 1, venta consolidada (cambio pendiente en monedas)
 end note
 
 dispensarProducto -[#red]-> REPOSO
 note on link
-venta anulada, incidencia registrada en compartimento y reembolso aplicado (efectivo o anulación de cargo)
+venta anulada, incidencia registrada en compartimento y reembolso aplicado (monedas o anulación de cargo)
 end note
 
 @enduml

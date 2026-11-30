@@ -3,7 +3,7 @@
 left to right direction
 
 ' Vista de Comprador -- solo actores activos (sin actores pasivos externos ni Tiempo).
-' El reparto por actor es la fuente de verdad, siguiendo el formato de pyCelda.
+' En la identificación de casos de uso solo se listan los casos de uso por actor (sin include ni extend).
 
 actor Comprador
 
@@ -13,9 +13,8 @@ package Catalogo {
 }
 
 package Pago {
-  usecase realizarPago as "realizarPago()" <<abstract>>
-  usecase pagarEnEfectivo as "pagarEnEfectivo()"
-  usecase pagarConTarjeta as "pagarConTarjeta()"
+  usecase pagarConMonedas as "pagarConMonedas()"
+  usecase pagarConMetodoElectronico as "pagarConMetodoElectronico()"
   usecase cancelarCompra as "cancelarCompra()"
 }
 
@@ -24,18 +23,12 @@ package Entrega {
   usecase devolverCambio as "devolverCambio()"
 }
 
-consultarCatalogo -- Comprador
-seleccionarProducto -- Comprador
-
-Comprador -- realizarPago
+Comprador -- consultarCatalogo
+Comprador -- seleccionarProducto
+Comprador -- pagarConMonedas
+Comprador -- pagarConMetodoElectronico
 Comprador -- cancelarCompra
-
-pagarEnEfectivo --|> realizarPago
-pagarConTarjeta --|> realizarPago
-
-pagarEnEfectivo ..> dispensarProducto : <<include>>
-pagarConTarjeta ..> dispensarProducto : <<include>>
-devolverCambio ..> dispensarProducto : <<extend>>\n(condición: pago en efectivo y saldo > precio)\n(punto: tras confirmar entrega)
-cancelarCompra ..> realizarPago : <<extend>>\n(condición: solicitud de cancelación)\n(punto: durante espera de pago)
+Comprador -- dispensarProducto
+Comprador -- devolverCambio
 
 @enduml

@@ -1,4 +1,4 @@
-@startuml pagarConTarjeta
+@startuml pagarConMetodoElectronico
 
 skinparam linetype polyline
 
@@ -6,13 +6,13 @@ state COMPRA_PENDIENTE
 state PAGO_COMPLETADO
 state COMPRA_PENDIENTE_SALIDA as "COMPRA_PENDIENTE"
 
-COMPRA_PENDIENTE -[#green]-> pagarConTarjeta
+COMPRA_PENDIENTE -[#green]-> pagarConMetodoElectronico
 note on link
 [Producto seleccionado con precio fijado]
-<b>Comprador</b> solicita pagar con tarjeta
+<b>Comprador</b> solicita pagar con método electrónico
 end note
 
-state pagarConTarjeta as "pagarConTarjeta()" {
+state pagarConMetodoElectronico as "pagarConMetodoElectronico()" {
 
     state " " as EsperandoMedioPago
     state c1 <<choice>>
@@ -21,12 +21,12 @@ state pagarConTarjeta as "pagarConTarjeta()" {
     [*] -[#green]-> EsperandoMedioPago
     note on link
     <b>Sistema</b> presenta importe a cobrar
-    <b>Sistema</b> permite introducir medio de pago electrónico
+    <b>Sistema</b> permite introducir método de pago electrónico
     end note
 
     EsperandoMedioPago -[#green]-> c1
     note on link
-    <b>Comprador</b> introduce medio de pago electrónico
+    <b>Comprador</b> introduce método de pago electrónico
     end note
 
     c1 -[#red]-> [*]
@@ -56,12 +56,12 @@ state pagarConTarjeta as "pagarConTarjeta()" {
     end note
 }
 
-pagarConTarjeta -[#green]-> PAGO_COMPLETADO
+pagarConMetodoElectronico -[#green]-> PAGO_COMPLETADO
 note on link
-cargo autorizado; saldo en efectivo previo devuelto si existía; incluye dispensarProducto()
+cargo autorizado; saldo en monedas previo devuelto si existía
 end note
 
-pagarConTarjeta -[#red]-> COMPRA_PENDIENTE_SALIDA
+pagarConMetodoElectronico -[#red]-> COMPRA_PENDIENTE_SALIDA
 note on link
 sin cargo aplicado, sigue en compra pendiente
 end note
