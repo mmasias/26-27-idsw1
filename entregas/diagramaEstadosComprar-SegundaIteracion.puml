@@ -1,0 +1,111 @@
+@startuml
+
+title Máquina expendedora - Segunda iteración del caso de uso comprar()
+
+hide empty description
+top to bottom direction
+
+skinparam shadowing false
+skinparam nodesep 55
+skinparam ranksep 50
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowThickness 1.5
+skinparam backgroundColor white
+
+skinparam state {
+    BackgroundColor #FAFAFA
+    BorderColor #444444
+    FontColor #222222
+}
+
+' ESTADOS PRINCIPALES
+
+state "Esperando selección" as Inicio
+state "Esperando pago\nen efectivo" as Efectivo
+state "Esperando pago\ncon tarjeta" as Tarjeta
+state "Esperando nueva\nselección del producto" as Seleccion
+
+state "Dispensando producto" as Dispensa
+state "Esperando recogida\ndel producto" as Recogida
+state "Compra completada" as Exito #E8F5E9
+
+' DECISIONES DEL SISTEMA
+
+state ComprobarMetodo <<choice>>
+state ComprobarEfectivo <<choice>>
+state ComprobarTarjeta <<choice>>
+state ComprobarDispensa <<choice>>
+
+' RESULTADOS ALTERNATIVOS Y ERRORES
+
+state "Compra cancelada" as Cancelada #E3F2FD
+state "Pago rechazado" as Rechazado #FFEBEE
+state "Producto no entregado" as Error #FFEBEE
+state "Gestionando devolución" as Devolucion #FFEBEE
+
+' INICIO DE LA COMPRA
+
+[*] --> Inicio : Efectivo por defecto
+
+Inicio -[#228B22]-> Inicio : Solicita método de pago\n/ establece método
+
+Inicio -[#228B22]-> ComprobarMetodo : Introduce producto
+
+ComprobarMetodo -[#228B22]-> Efectivo : [Efectivo]
+ComprobarMetodo -[#228B22]-> Tarjeta : [Tarjeta]
+
+' PAGO EN EFECTIVO
+
+Efectivo -[#228B22]-> ComprobarEfectivo : Introduce dinero
+
+ComprobarEfectivo -[#1565C0]-> Efectivo : [Importe insuficiente]
+ComprobarEfectivo -[#228B22]-> Dispensa : [Importe suficiente]
+
+Efectivo -[#1565C0]-> Inicio : Solicita volver atrás\n[Sin efectivo]
+
+' PAGO CON TARJETA
+
+Tarjeta -[#228B22]-> ComprobarTarjeta : Presenta tarjeta
+
+ComprobarTarjeta -[#228B22]-> Seleccion : [Pago aceptado]
+ComprobarTarjeta -[#C62828]-> Rechazado : [Pago rechazado]
+
+Rechazado -[#1565C0]-> Tarjeta : Solicita reintentar
+
+Seleccion -[#228B22]-> Dispensa : Introduce nuevamente\nel producto
+
+' CANCELACIÓN
+
+Efectivo -[#1565C0]-> Cancelada : Solicita cancelar\n[Sin efectivo]
+Tarjeta -[#1565C0]-> Cancelada : Solicita cancelar\n[Sin pago aceptado]
+
+' DISPENSACIÓN
+
+Dispensa -[#228B22]-> ComprobarDispensa
+
+ComprobarDispensa -[#228B22]-> Recogida : [Entrega correcta]
+ComprobarDispensa -[#C62828]-> Error : [Fallo de entrega]
+
+' FINALIZACIÓN CORRECTA
+
+Recogida -[#228B22]-> Exito : Recoge producto
+Exito -[#228B22]-> [*]
+
+' FINALIZACIÓN ALTERNATIVA
+
+Cancelada -[#1565C0]-> [*]
+
+' FINALIZACIÓN CON ERROR
+
+Error -[#C62828]-> Devolucion
+Devolucion -[#C62828]-> [*]
+
+legend bottom
+    <color:#228B22>━━━━</color> La compra avanza y se entrega el producto
+    <color:#1565C0>━━━━</color> El comprador abandona la compra
+    <color:#C62828>━━━━</color> Error detectado en la máquina
+endlegend
+
+@enduml

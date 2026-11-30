@@ -1,0 +1,74 @@
+@startuml
+title Máquina expendedora · Caso de uso <Comprar>
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontColor #222222
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundCorner 20
+skinparam ArrowColor #555555
+skinparam ArrowFontColor #222222
+skinparam nodesep 55
+skinparam ranksep 45
+
+skinparam state {
+    BackgroundColor #F7F7F7
+    BorderColor #8898A6
+    FontColor #222222
+    StartColor #222222
+    EndColor #222222
+
+    BackgroundColor<<Efectivo>> #F2FBF6
+    BorderColor<<Efectivo>> #3DA675
+
+    BackgroundColor<<Tarjeta>> #F3F7FD
+    BorderColor<<Tarjeta>> #508DD2
+}
+
+hide stereotype
+
+state "Esperando selección\nPor defecto: efectivo" as Seleccion
+
+state "Esperando pago\nen efectivo" as PagoEfectivo <<Efectivo>>
+
+state "Esperando producto\nMétodo: tarjeta" as ProductoTarjeta <<Tarjeta>>
+
+state "Esperando pago\ncon tarjeta" as PagoTarjeta <<Tarjeta>>
+
+state "Validando pago" as Validacion <<Tarjeta>>
+
+state "Esperando nueva\nselección de producto" as NuevaSeleccion <<Tarjeta>>
+
+state "Dispensando producto" as Dispensando
+
+state "Producto disponible" as Disponible
+
+[*] --> Seleccion
+
+Seleccion --> PagoEfectivo : Selecciona producto
+
+PagoEfectivo -[#3DA675]-> Dispensando : Introduce importe suficiente
+
+PagoEfectivo -[#CB943E]up-> Seleccion : Solicita volver atrás
+
+Seleccion -[#508DD2]-> ProductoTarjeta : Selecciona tarjeta
+
+ProductoTarjeta -[#508DD2]-> PagoTarjeta : Selecciona producto
+
+PagoTarjeta -[#508DD2]-> Validacion : Presenta tarjeta
+
+Validacion -[#508DD2]-> NuevaSeleccion : Pago aceptado
+
+NuevaSeleccion -[#508DD2]-> Dispensando : Selecciona otra vez el producto
+
+Dispensando --> Disponible : Producto dispensado
+
+Disponible --> [*] : Recoge producto
+
+legend bottom
+    <color:#3DA675>●</color> Efectivo
+    <color:#508DD2>●</color> Tarjeta
+    <color:#CB943E>●</color> Retroceso
+endlegend
+@enduml
