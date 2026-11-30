@@ -1,0 +1,56 @@
+@startuml
+title Cancelar Compra - Comprador
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #F4F4F4
+    BorderColor #555555
+    ArrowColor #0000FF
+    FontColor #000000
+    RoundCorner 12
+}
+skinparam note {
+    BackgroundColor #FFFACD
+    BorderColor #888888
+    FontColor #000000
+}
+
+state "COMPRA_PENDIENTE" as Pend_Can
+state "REPOSO" as Repo_Can
+
+state "cancelarCompra()" as CanComp {
+    state C_Can1 <<choice>>
+    state "Sin saldo" as CanSinSaldo
+    state "Devolución OK" as CanDevOK
+    state "Fallo devolución" as CanDevFail
+
+    [*] --> C_Can1
+    C_Can1 --> CanSinSaldo : [saldo = 0]
+    C_Can1 --> CanDevOK : [saldo > 0 y devolución OK]
+    C_Can1 --> CanDevFail : [saldo > 0 y fallo físico]
+    CanSinSaldo --> [*]
+    CanDevOK --> [*]
+    CanDevFail --> [*]
+}
+
+Pend_Can --> CanComp : [compra pendiente sin dispensar]
+note on link
+  <b>Comprador</b> solicita cancelar compra
+end note
+
+CanComp --> Repo_Can : [saldo = 0]
+note on link
+  <b>Sistema</b> anula reserva, limpia compra y vuelve a REPOSO
+end note
+
+CanComp --> Repo_Can : [saldo > 0 y devolución correcta]
+note on link
+  <b>Sistema</b> anula reserva, devuelve monedas y deja saldo en 0
+end note
+
+CanComp --> Repo_Can : [saldo > 0 y fallo físico en devolución]
+note on link
+  <b>Sistema</b> anula reserva, registra incidencia por importe retenido y vuelve a REPOSO
+end note
+
+@enduml
