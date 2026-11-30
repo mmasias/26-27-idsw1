@@ -30,10 +30,9 @@ Representar el comportamiento de una máquina expendedora durante el proceso de 
 
 ### comprarProducto()
 
-![Diagrama de estados](diagramaEstadosComprador.svg)
+![Diagrama de estados](./orejaPaula/DiagramaEstadosComprador.svg)
 
-[Código fuente](diagramaEstadosComprador.puml)
-
+[Código fuente](./orejaPaula/diagramaEstadosComprador.puml)
 ## Flujo principal
 
 | Comprador | Sistema |
