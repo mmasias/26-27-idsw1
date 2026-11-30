@@ -1,0 +1,143 @@
+@startuml comprar
+
+skinparam linetype polyline
+
+state comprar as "comprar()" {
+
+    state " " as InicioCompra
+    state " " as EvaluandoEntrada
+    state " " as ProductoIntroducido
+    state " " as EsperandoPagoV1
+    state " " as MetodoIntroducido
+    state " " as ReferenciaIntroducida
+    state " " as EsperandoPagoV2
+    state " " as SaldoConfirmado
+
+    [*] -[#green]-> InicioCompra
+    note on link
+    <b>Cliente</b> solicita comprar
+    end note
+
+    InicioCompra -[#green]-> EvaluandoEntrada
+    note on link
+    <b>Sistema</b>
+    • Permite introducir número de producto
+    • Permite introducir método de pago
+    • Permite solicitar cancelar
+    end note
+
+    EvaluandoEntrada -[#green]-> ProductoIntroducido
+    note on link
+    <b>Cliente</b> introduce número de producto
+    <b>Sistema</b>
+    • Muestra precio del producto
+    • Permite introducir método de pago
+    • Permite solicitar cancelar
+    end note
+
+    ProductoIntroducido -[#green]-> EsperandoPagoV1
+    note on link
+    <b>Cliente</b> introduce método de pago
+    <b>Sistema</b>
+    • Permite introducir pago
+    • Permite solicitar cancelar
+    end note
+
+    EsperandoPagoV1 -[#green]-> EsperandoPagoV1
+    note on link
+    <b>Cliente</b> introduce pago (importe acumulado menor al precio)
+    <b>Sistema</b>
+    • Muestra saldo acumulado
+    • Permite introducir pago
+    • Permite solicitar cancelar
+    end note
+
+    EsperandoPagoV1 -[#green]-> [*]
+    note on link
+    <b>Cliente</b> introduce pago (importe acumulado mayor o igual al precio)
+    <b>Sistema</b>
+    • Presenta producto
+    • Presenta cambio (si importe supera precio)
+    end note
+
+    EvaluandoEntrada -[#green]-> MetodoIntroducido
+    note on link
+    <b>Cliente</b> introduce método de pago
+    <b>Sistema</b>
+    • Permite introducir número de producto
+    • Permite solicitar cancelar
+    end note
+
+    MetodoIntroducido -[#green]-> ReferenciaIntroducida
+    note on link
+    <b>Cliente</b> introduce número de producto
+    <b>Sistema</b>
+    • Permite introducir pago
+    • Permite solicitar cancelar
+    end note
+
+    ReferenciaIntroducida -[#green]-> EsperandoPagoV2
+    note on link
+    <b>Cliente</b> introduce pago
+    <b>Sistema</b>
+    • Muestra saldo acumulado
+    • Permite introducir pago
+    • Permite solicitar finalizar pago
+    • Permite solicitar cancelar
+    end note
+
+    EsperandoPagoV2 -[#green]-> EsperandoPagoV2
+    note on link
+    <b>Cliente</b> introduce pago
+    <b>Sistema</b>
+    • Muestra saldo acumulado
+    • Permite introducir pago
+    • Permite solicitar finalizar pago
+    • Permite solicitar cancelar
+    end note
+
+    EsperandoPagoV2 -[#green]-> SaldoConfirmado
+    note on link
+    <b>Cliente</b> solicita finalizar pago
+    <b>Sistema</b>
+    • Muestra saldo confirmado
+    • Permite introducir número de producto
+    • Permite solicitar cancelar
+    end note
+
+    SaldoConfirmado -[#green]-> [*]
+    note on link
+    <b>Cliente</b> introduce número de producto (precio menor o igual al saldo)
+    <b>Sistema</b>
+    • Presenta producto
+    • Presenta cambio (si saldo supera precio)
+    end note
+
+    SaldoConfirmado -[#green]-> [*]
+    note on link
+    <b>Cliente</b> introduce número de producto (precio mayor al saldo)
+    <b>Sistema</b>
+    • Muestra aviso de saldo no correspondiente
+    • Presenta importe introducido
+    end note
+
+    comprar -[#green]-> [*]
+    note on link
+    <b>Cliente</b> solicita cancelar O transcurren 30 segundos sin interacción del cliente
+    <b>Sistema</b>
+    • Muestra aviso de operación cancelada
+    • Presenta importe introducido (si hubo ingreso previo)
+    end note
+}
+
+comprar -[#green]-> EXPENDEDORA_DISPONIBLE
+note on link
+completarCompra()
+end note
+
+comprar -[#green]-> EXPENDEDORA_DISPONIBLE
+note on link
+cancelarCompra()
+end note
+
+@enduml
