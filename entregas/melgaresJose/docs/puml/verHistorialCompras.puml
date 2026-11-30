@@ -16,10 +16,6 @@ state verHistorialCompras as "verHistorialCompras()" {
     end note
 
     MostrandoHistorial -[#green]-> MostrandoHistorial
-    note on link
-    <b>Reponedor</b> filtra por fecha o producto
-    <b>Sistema</b> actualiza listado filtrado
-    end note
 
     MostrandoHistorial -[#green]-> [*]
     note on link
