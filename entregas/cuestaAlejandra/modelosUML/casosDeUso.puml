@@ -1,0 +1,28 @@
+@startuml casos_uso_comprar
+title Casos de Uso - comprar Producto ()
+
+left to right direction
+
+actor "Comprador" as Comprador
+
+rectangle "Máquina Expendedora" {
+  usecase "comprar Producto ()" as UC_Comprar
+
+  usecase "seleccionar Producto ()" as UC_Seleccionar
+  usecase "introducir Dinero ()" as UC_Introducir
+  usecase "dispensar Producto ()" as UC_Dispensar
+
+  usecase "devolver Cambio ()" as UC_DevolverCambio
+  usecase "cancelar Compra ()" as UC_Cancelar
+
+  UC_Comprar ..> UC_Seleccionar : <<include>>
+  UC_Comprar ..> UC_Introducir : <<include>>
+  UC_Comprar ..> UC_Dispensar : <<include>>
+
+  UC_DevolverCambio ..> UC_Comprar : <<extend>>\n[crédito > precio]
+  UC_Cancelar ..> UC_Comprar : <<extend>>\n[el comprador cancela]
+}
+
+Comprador --> UC_Comprar
+
+@enduml
