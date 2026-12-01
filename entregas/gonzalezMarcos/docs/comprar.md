@@ -2,53 +2,70 @@
 
 [Volver al resumen](../README.md)
 
-## Descripción
+## Información del caso de uso
 
-El comprador indica qué producto quiere y paga su precio. La máquina le entrega el producto y devuelve el cambio si corresponde.
+El comprador solicita un producto y paga su precio. El sistema es la máquina expendedora completa.
 
-| | |
+| Campo | Descripción |
 | --- | --- |
-| **Actor** | Comprador. |
-| **Objetivo** | Comprar un producto de comida o bebida. |
-| **Antes de empezar** | La máquina está disponible, sin producto seleccionado y con el saldo a cero. |
-| **Al completar la compra** | La máquina ha entregado el producto y el cambio, si lo hay, y queda disponible para otra compra. |
-| **Si se solicita la devolución** | La máquina devuelve el efectivo acumulado, deja el saldo a cero y borra el producto seleccionado. La compra termina y la máquina vuelve al estado inicial. |
+| Nombre | `comprar()` |
+| Actor principal | Comprador. |
+| Objetivo | Obtener un producto de comida o bebida. |
+| Precondición | Máquina disponible, sin producto seleccionado y con el saldo a cero. |
+| Postcondición de éxito | Producto entregado y cambio devuelto, si corresponde. Máquina disponible para otra compra. |
+| Postcondición de cancelación | Dinero devuelto, selección borrada y saldo a cero. No se entrega el producto. |
 
-## Conversación entre el comprador y la máquina
+## Diagrama de especificación
 
-Este es el recorrido de una compra con monedas que se completa correctamente.
+El detalle sigue la estructura del ejemplo [iniciarSesion() del profesor](https://github.com/mmasias/pySigHor/blob/main/RUP/00-casos-uso/02-detalle/iniciarSesion/especificacion.puml): la conversación aparece dentro del caso de uso, con las intervenciones en notas sobre las flechas y las condiciones en las salidas de los rombos.
 
-| Comprador | Máquina expendedora |
-| --- | --- |
-| Introduce el número del producto. | |
-| | Muestra el producto y su precio. Permite pagar en efectivo o con tarjeta. |
-| Introduce una moneda. | |
-| | Suma su importe al saldo y muestra cuánto falta para alcanzar el precio. |
-| Introduce más monedas mientras falta dinero. | Actualiza el saldo con cada moneda. |
-| | Cuando el saldo alcanza o supera el precio, indica que el importe es suficiente y entrega el producto. |
-| | Devuelve el cambio si se ha introducido más dinero del necesario. |
-| | Queda disponible para otra compra. |
+Los recuadros interiores marcan momentos de la conversación; no son otros casos de uso. Las flechas rojas permiten volver a intentarlo cuando el producto no está disponible, falta dinero o se rechaza la tarjeta.
 
-Si la primera moneda cubre el precio, no hace falta introducir más. Añadir monedas hasta completar el importe es parte normal del pago.
-
-**Con tarjeta:** el comprador presenta la tarjeta. Si se acepta el pago, la máquina cobra el precio exacto y entrega el producto, sin devolver cambio.
-
-## Otras situaciones
-
-| Situación | ¿Qué ocurre? |
-| --- | --- |
-| El número no existe o el producto está agotado. | La máquina informa del problema y permite introducir otro número. |
-| La tarjeta es rechazada. | La máquina informa del rechazo y permite volver a intentar el pago. |
-| El comprador solicita la devolución mientras está introduciendo monedas y aún no ha completado el pago. | La máquina devuelve el importe acumulado, deja el saldo a cero y borra la selección. Vuelve al estado inicial sin entregar el producto. |
-
-La máquina dispone de un botón para devolver las monedas. Aquí se describe la acción como «solicitar la devolución». No es lo mismo que recibir el cambio: se recupera todo el saldo acumulado antes de completar el pago.
-
-Solicitar la devolución cancela esta compra. Si el comprador quiere comprar después, tiene que empezar de nuevo introduciendo el número del producto.
-
-## Diagrama de detalle
-
-El diagrama distingue las acciones del comprador (azul) de las respuestas de la máquina (verde). Muestra cómo se acumulan las monedas, el pago con tarjeta y las alternativas de la tabla anterior. La devolución termina la compra y deja la máquina en su estado inicial.
-
-![Detalle de comprar()](imagenes/comprar.svg)
+![Especificación de comprar()](imagenes/comprar.svg)
 
 [Ver SVG](imagenes/comprar.svg) · [Fuente PlantUML](diagramasUML/comprar.puml)
+
+## Conversación detallada
+
+### Flujo principal: compra con monedas
+
+| Interviene | Interacción |
+| --- | --- |
+| Comprador | Solicita comprar. |
+| Sistema | Permite introducir el número del producto. |
+| Comprador | Introduce el número. |
+| Sistema | Si el número es válido y hay producto, muestra el producto, el precio, el saldo y la cantidad pendiente. Permite introducir monedas o pagar con tarjeta. |
+| Comprador | Introduce una moneda. |
+| Sistema | Si falta dinero, muestra el saldo actualizado y cuánto falta. Permite introducir otra moneda o solicitar la devolución. |
+| Comprador | Introduce otra moneda si es necesario. Este intercambio se repite hasta alcanzar el precio. |
+| Sistema | Cuando el saldo alcanza o supera el precio, indica que es suficiente, entrega el producto y devuelve el cambio si lo hay. |
+| Sistema | Vuelve al estado inicial, sin selección y con el saldo a cero. |
+
+«Solicita comprar» expresa el inicio de la conversación; no supone un botón ni una confirmación adicional. En la máquina, el comprador comienza introduciendo el número del producto.
+
+### Alternativa: pago con tarjeta
+
+Después de conocer el producto y el precio, y sin haber introducido monedas:
+
+| Interviene | Interacción |
+| --- | --- |
+| Comprador | Presenta la tarjeta. |
+| Sistema | Si el pago se acepta, confirma el importe exacto y entrega el producto. No devuelve cambio y vuelve al estado inicial. |
+| Sistema | Si el pago se rechaza, muestra el rechazo y permite volver a pagar. No entrega el producto. |
+
+### Alternativa: número incorrecto o producto agotado
+
+El sistema muestra el problema y permite introducir otro número. La conversación vuelve a la selección del producto, antes de pagar.
+
+### Alternativa: devolución del dinero
+
+Mientras el saldo no alcanza el precio:
+
+| Interviene | Interacción |
+| --- | --- |
+| Comprador | Solicita la devolución del dinero. |
+| Sistema | Devuelve todo el saldo acumulado y vuelve al estado inicial: borra la selección y deja el saldo a cero, sin entregar el producto. |
+
+La máquina tiene un botón para esta devolución, pero el detalle describe la solicitud del comprador. Esta acción cancela la compra; para comprar después hay que empezar de nuevo.
+
+La devolución recupera **todo el saldo** antes de completar el pago. El cambio devuelve **solo el sobrante** después de comprar.

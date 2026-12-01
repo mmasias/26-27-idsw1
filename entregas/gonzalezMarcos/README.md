@@ -25,6 +25,8 @@ El sistema es la máquina expendedora completa. En esta vista se mantienen los d
 
 - [Detalle de `comprar()`](docs/comprar.md): conversación entre comprador y máquina y alternativas básicas.
 - [Diagrama de casos de uso del comprador](docs/imagenes/casosDeUso.svg) · [Fuente PlantUML](docs/diagramasUML/casosDeUso.puml).
-- [Diagrama de estados de `comprar()`](docs/imagenes/comprar.svg) · [Fuente PlantUML](docs/diagramasUML/comprar.puml).
+- [Diagrama de especificación de `comprar()`](docs/imagenes/comprar.svg) · [Fuente PlantUML](docs/diagramasUML/comprar.puml).
 
 ![Caso de uso del comprador](docs/imagenes/casosDeUso.svg)
+
+El detallado toma como referencia la estructura de [iniciarSesion() de pySigHor](https://github.com/mmasias/pySigHor/tree/main/RUP/00-casos-uso/02-detalle/iniciarSesion), con la conversación dentro del caso de uso y las condiciones representadas mediante rombos.
