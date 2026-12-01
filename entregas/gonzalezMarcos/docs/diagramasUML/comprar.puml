@@ -1,0 +1,117 @@
+@startuml comprar
+
+skinparam linetype polyline
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+hide empty description
+
+state comprar as "comprar()" {
+    state " " as SolicitandoCompra
+    state " " as IndicandoProducto
+    state " " as Pagando
+    state " " as EntregandoProducto
+    state producto <<choice>>
+    state saldo <<choice>>
+    state tarjeta <<choice>>
+
+    [*] -[#green]-> SolicitandoCompra
+    note on link
+      <b>Comprador</b> solicita comprar
+    end note
+
+    SolicitandoCompra -[#green]-> IndicandoProducto
+    note on link
+      <b>Sistema</b> permite introducir
+      • número del producto
+    end note
+
+    IndicandoProducto -[#green]-> producto
+    note on link
+      <b>Comprador</b> introduce
+      • número del producto
+    end note
+
+    producto -[#red]-> IndicandoProducto
+    note on link
+      [Número incorrecto o producto agotado]
+      <b>Sistema</b> muestra el problema
+      y permite introducir otro número
+    end note
+
+    producto -[#green]-> Pagando
+    note on link
+      [Número válido y producto disponible]
+      <b>Sistema</b> muestra
+      • producto y precio
+      • saldo y cantidad pendiente
+      Permite introducir monedas
+      o pagar con tarjeta
+    end note
+
+    Pagando -[#green]-> saldo
+    note on link
+      <b>Comprador</b> introduce una moneda
+    end note
+
+    saldo -[#red]-> Pagando
+    note on link
+      [Saldo menor que el precio]
+      <b>Sistema</b> muestra el saldo actualizado
+      y la cantidad pendiente
+      Permite introducir otra moneda
+      o solicitar la devolución
+    end note
+
+    saldo -[#green]-> EntregandoProducto
+    note on link
+      [Saldo igual o mayor que el precio]
+      <b>Sistema</b> muestra que el importe
+      es suficiente
+    end note
+
+    Pagando -[#green]-> tarjeta
+    note on link
+      [Sin efectivo acumulado]
+      <b>Comprador</b> presenta la tarjeta
+    end note
+
+    tarjeta -[#red]-> Pagando
+    note on link
+      [Pago rechazado]
+      <b>Sistema</b> muestra el rechazo
+      y permite volver a pagar
+    end note
+
+    tarjeta -[#green]-> EntregandoProducto
+    note on link
+      [Pago aceptado]
+      <b>Sistema</b> confirma el pago
+      por el precio exacto
+    end note
+
+    EntregandoProducto -[#green]-> [*]
+    note on link
+      <b>Sistema</b> entrega el producto
+      y devuelve el cambio, si corresponde
+      Con tarjeta no hay cambio
+    end note
+
+    Pagando -[#green]-> [*]
+    note on link
+      [Hay saldo y aún no alcanza el precio]
+      <b>Comprador</b> solicita la devolución
+      <b>Sistema</b> devuelve todo el saldo
+      La compra termina sin entregar el producto
+    end note
+}
+
+comprar -[#green]-> MAQUINA_DISPONIBLE
+note on link
+  <b>Sistema</b> vuelve al estado inicial
+  • sin producto seleccionado
+  • saldo a cero
+end note
+
+@enduml
