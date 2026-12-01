@@ -69,3 +69,26 @@ Mientras el saldo no alcanza el precio:
 La máquina tiene un botón para esta devolución, pero el detalle describe la solicitud del comprador. Esta acción cancela la compra; para comprar después hay que empezar de nuevo.
 
 La devolución recupera **todo el saldo** antes de completar el pago. El cambio devuelve **solo el sobrante** después de comprar.
+
+## Reglas de la compra
+
+| Regla | Aplicación |
+| --- | --- |
+| Una unidad por compra | Para obtener otro producto se empieza una nueva compra. |
+| Pago con monedas | El saldo debe alcanzar o superar el precio. Se devuelve la diferencia si sobra dinero. |
+| Pago con tarjeta | Se cobra el precio exacto del producto. No se devuelve cambio. |
+| Un medio de pago | En esta propuesta no se combina el saldo de monedas con el pago con tarjeta. Para cambiar a tarjeta después de introducir monedas, se solicita la devolución y se empieza de nuevo. |
+| Volver al principio | Tanto la compra completada como la devolución del saldo dejan la máquina sin selección y con el saldo a cero. |
+
+### Situación pendiente de comprobar: producto no entregado
+
+Si se ha pagado pero el producto no llega a salir, la compra no se considera completada. Se propone que el sistema informe del problema y permita solicitar la devolución del importe pagado.
+
+Este fallo es distinto de cancelar antes de pagar. Habría que comprobar cómo lo resuelve la máquina, especialmente si permite devolver un pago con tarjeta. Por eso el diagrama no da por hecho un reembolso automático ni representa todavía ese recorrido.
+
+## Referencias del detalle
+
+- [iniciarSesion() de pySigHor](https://github.com/mmasias/pySigHor/tree/main/RUP/00-casos-uso/02-detalle/iniciarSesion): estructura de la conversación y del diagrama.
+- [Entrega de Ricardo Rubio](https://github.com/ricardorubio1310/26-27-idsw1/blob/7ac7671e46db4a0d2f1b8cdc86c46f266dfd708a/entregas/rubioRicardo/Detallado.md): referencia para explicitar las reglas de compra y considerar el producto no entregado.
+
+La entrega de referencia comienza con saldo disponible. Aquí se mantiene el funcionamiento descrito para nuestra máquina: primero se introduce el número del producto y después se paga. Tampoco se presupone que las monedas introducidas durante un pago con tarjeta se guarden para otra compra.

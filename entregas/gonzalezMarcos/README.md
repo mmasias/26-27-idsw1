@@ -23,10 +23,13 @@ El sistema es la máquina expendedora completa. En esta vista se mantienen los d
 
 ## Documentación y diagramas
 
-- [Detalle de `comprar()`](docs/comprar.md): conversación entre comprador y máquina y alternativas básicas.
+- [Detalle de `comprar()`](docs/comprar.md): conversación entre comprador y máquina, alternativas y reglas de compra.
 - [Diagrama de casos de uso del comprador](docs/imagenes/casosDeUso.svg) · [Fuente PlantUML](docs/diagramasUML/casosDeUso.puml).
 - [Diagrama de especificación de `comprar()`](docs/imagenes/comprar.svg) · [Fuente PlantUML](docs/diagramasUML/comprar.puml).
 
 ![Caso de uso del comprador](docs/imagenes/casosDeUso.svg)
 
-El detallado toma como referencia la estructura de [iniciarSesion() de pySigHor](https://github.com/mmasias/pySigHor/tree/main/RUP/00-casos-uso/02-detalle/iniciarSesion), con la conversación dentro del caso de uso y las condiciones representadas mediante rombos.
+## Referencias
+
+- [iniciarSesion() de pySigHor](https://github.com/mmasias/pySigHor/tree/main/RUP/00-casos-uso/02-detalle/iniciarSesion): conversación dentro del caso de uso y condiciones representadas mediante rombos.
+- [Entrega de Ricardo Rubio](https://github.com/ricardorubio1310/26-27-idsw1/blob/7ac7671e46db4a0d2f1b8cdc86c46f266dfd708a/entregas/rubioRicardo/Detallado.md): reglas explícitas de compra y consideración del producto no entregado. Se adaptan al funcionamiento descrito aquí, con selección antes del pago.
